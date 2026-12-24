@@ -5,7 +5,7 @@ export default async function handler(req, res) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-goog-api-key": process.env.GEMINI_API_KEY
+        "x-goog-api-key": process.env.GeminiAPIKey
       },
       body: JSON.stringify({
         contents: [{ parts: [{ text: req.body.message }] }]
