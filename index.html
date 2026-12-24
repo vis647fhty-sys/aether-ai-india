@@ -1580,17 +1580,37 @@
     return `Hey ${first}! ${brand} ko DM karne ke liye shukriya 😊 Details: ${kb}. Batao kaise help karoon?`;
   }
 
-  function runIGReply(chat) {
+  async function askAI(userText, chat) {
+    const kb = document.getElementById('ig-kb').value.trim();
+    const tone = document.getElementById('ig-tone').value;
+    const message = `You reply to Instagram DMs for aether ai.india. Tone: ${tone}. Info: ${kb}. Reply briefly in the customer's language. Do not invent offers or prices. Customer ${chat.name} wrote: ${userText}`;
+    try {
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message }) });
+      const d = await r.json();
+      if (r.ok && d.reply) return d.reply;
+      showToast('AI error: ' + (d.error || r.status));
+    } catch (e) {
+      showToast('AI se connect nahi ho paya');
+    }
+    return null;
+  }
+
+  async function runIGReply(chat) {
     const lastUser = [...chat.messages].reverse().find(m => m.from === 'user');
-    if (!lastUser) return;
+    if (!lastUser || chat.busy) return;
+    chat.busy = true;
+    const text = await askAI(lastUser.text, chat);
+    chat.busy = false;
+    if (!text) return;
     let cost = 2, note = 'IG Auto-Reply';
     if (state.igFreeLeft > 0) { state.igFreeLeft -= 1; cost = 0; note = 'IG Auto-Reply (Daily Free)'; }
     if (!spendCredits(cost, `${note} (${chat.handle})`)) return;
     const meta = analyzeDM(lastUser.text);
     chat.intent = meta.intent; chat.lead = meta.lead;
-    chat.messages.push({ from: 'ai', text: draftAIReply(lastUser.text, chat), time: nowLabel() });
+    chat.messages.push({ from: 'ai', text, time: nowLabel() });
     chat.unread = false; state.igRepliesSent += 1;
     saveState(); syncChrome(); renderInstagram();
+    saveState();
     showToast(`aether ai replied to ${chat.handle}`);
   }
 
