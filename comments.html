@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram कमेंट</title>
+<style>
+body{font-family:sans-serif;background:#0b1020;color:#fff;margin:0;padding:14px}
+input,textarea,button{font-size:16px;border-radius:10px;padding:10px;border:1px solid #475569;background:#111827;color:#fff;box-sizing:border-box}
+textarea,input{width:100%;margin:6px 0}
+button{background:#2563eb;border:0;margin-right:6px}
+.c{background:#1e293b;border-radius:12px;padding:12px;margin:10px 0}
+</style>
+</head>
+<body>
+<h2>Instagram कमेंट</h2>
+<input id="pw" type="password" placeholder="अपना पासवर्ड">
+<button id="load">कमेंट दिखाओ</button>
+<p id="msg"></p>
+<div id="list"></div>
+<script>
+const $ = id => document.getElementById(id);
+async function api(url, body) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (url === '/api/comments') headers['x-app-password'] = $('pw').value;
+  const r = await fetch(url, body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers });
+  const d = await r.json();
+  if (!r.ok || d.error) throw new Error(d.error || r.status);
+  return d;
+}
+function button(text, fn) {
+  const b = document.createElement('button');
+  b.textContent = text;
+  b.onclick = async () => {
+    b.disabled = true;
+    try { await fn(); } catch (e) { alert(e.message); }
+    b.disabled = false;
+  };
+  return b;
+}
+$('load').onclick = async () => {
+  $('msg').textContent = 'लोड हो रहा है…';
+  $('list').textContent = '';
+  try {
+    const d = await api('/api/comments');
+    const all = (d.data || []).flatMap(p => (p.comments?.data || []).map(c => ({ ...c, post: p.caption || '' })));
+    $('msg').textContent = all.length + ' कमेंट';
+    all.forEach(c => {
+      const box = document.createElement('div');
+      box.className = 'c';
+      const t = document.createElement('p');
+      t.textContent = '@' + c.username + ': ' + c.text;
+      const a = document.createElement('textarea');
+      a.placeholder = 'जवाब';
+      box.append(t, a,
+        button('AI सुझाव', async () => {
+          const s = await api('/api/chat', { message: 'Write one short, polite reply in the same language to this Instagram comment. Only the reply. Do not promise money, gifts or offers. Post: ' + c.post + '\nComment: ' + c.text });
+          a.value = s.reply || '';
+        }),
+        button('भेजें', async () => {
+          if (!a.value.trim()) return;
+          await api('/api/comments', { id: c.id, message: a.value.trim() });
+          box.textContent = 'जवाब भेज दिया ✅';
+        }));
+      $('list').append(box);
+    });
+  } catch (e) { $('msg').textContent = 'Error: ' + e.message; }
+};
+</script>
+</body>
+</html>
