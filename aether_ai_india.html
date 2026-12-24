@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>aether ai.india — भारत की सोच, भविष्य की तकनीक</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .aether-grad-text {
+      background: linear-gradient(90deg, #00e5ff, #38bdf8, #818cf8, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .aether-grad-bg {
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 52%, #8b5cf6 100%);
+    }
+    .aether-hero {
+      background:
+        radial-gradient(circle at 14% 20%, rgba(0, 229, 255, 0.22), transparent 46%),
+        radial-gradient(circle at 86% 18%, rgba(139, 92, 246, 0.24), transparent 48%),
+        radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.14), transparent 52%),
+        linear-gradient(135deg, #050914 0%, #091228 52%, #110b29 100%);
+    }
+    .aether-glow-border {
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.28), 0 12px 32px -12px rgba(56, 189, 248, 0.28);
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter { animation: riseIn 0.24s ease-out; }
+    @keyframes slowFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .slow-float { animation: slowFloat 4s ease-in-out infinite; }
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(0, 229, 255, 0); }
+    }
+    .pulse-ring { animation: pulseRing 2.2s infinite; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6 pb-10 space-y-4">
+
+    <!-- ==================== TOP COMMAND BAR ==================== -->
+    <header class="sticky top-0 z-30 pt-2.5 pb-2 bg-[var(--background)]/95 backdrop-blur-md space-y-2.5 border-b border-[var(--border)]">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Brand with User's Uploaded Logo -->
+        <button type="button" data-nav="dashboard" class="flex items-center gap-2.5 text-left cursor-pointer group min-w-0">
+          <div class="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-sky-400/40 shadow-md" style="background:#070b18;">
+            <img id="brand-icon-img" src="data:image/webp;base64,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" alt="aether ai.india logo" class="w-full h-full object-cover" />
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base font-black tracking-tight truncate aether-grad-text">aether ai.india</span>
+              <span class="hidden sm:inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--success)]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)] pulse-ring"></span>
+                CLOUD
+              </span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate">भारत की सोच, भविष्य की तकनीक</div>
+          </div>
+        </button>
+
+        <!-- Right Status & Credits -->
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="top-plan-pill" class="hidden sm:inline-block text-xs font-extrabold uppercase px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">FREE</span>
+          <button type="button" data-nav="pricing" class="flex items-center gap-2 pl-2.5 pr-1.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-sky-400/60 transition cursor-pointer">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+            </svg>
+            <span id="top-credits" class="text-xs font-black tabular">500</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full text-white aether-grad-bg">+ Add</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Floating Pill Navigation -->
+      <nav id="top-nav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 whitespace-nowrap"></nav>
+    </header>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-4 right-4 z-50 max-w-sm px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-2xl text-xs font-semibold flex items-center gap-2">
+      <span id="toast-dot" class="w-2 h-2 rounded-full bg-[var(--success)] shrink-0"></span>
+      <span id="toast-msg">Ready</span>
+    </div>
+
+    <!-- Lightbox Modal for Photos -->
+    <div id="lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(3, 7, 18, 0.88); backdrop-filter: blur(8px);">
+      <div class="relative max-w-2xl w-full rounded-2xl overflow-hidden border border-sky-400/30 bg-[#070b18] shadow-2xl">
+        <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[70vh] object-contain bg-black" />
+        <div class="p-3 flex items-center justify-between gap-2 text-xs text-slate-200 border-t border-white/10">
+          <span id="lightbox-caption" class="truncate font-semibold"></span>
+          <div class="flex items-center gap-2 shrink-0">
+            <a id="lightbox-dl" href="#" download="aether-ai.png" class="px-3 py-1.5 rounded-lg font-bold text-white aether-grad-bg">Download PNG</a>
+            <button id="lightbox-close" type="button" class="px-3 py-1.5 rounded-lg font-bold border border-white/20 hover:bg-white/10 cursor-pointer">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB: OVERVIEW ==================== -->
+    <section id="view-dashboard" class="view-enter space-y-5">
+      <!-- Premium Hero Showcase with Full Uploaded Logo -->
+      <div class="aether-hero aether-glow-border rounded-3xl p-5 sm:p-7 text-white relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center relative z-10">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-400/35 bg-cyan-400/10 text-xs font-bold text-cyan-200">
+              <span>✨ India's Next-Gen AI Creator Suite</span>
+              <span class="px-1.5 py-0.5 rounded bg-cyan-400/20 text-white">500 Free Credits</span>
+            </div>
+            <div class="space-y-1.5">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+                Create with <span class="aether-grad-text">aether ai.india</span>
+              </h1>
+              <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+                1-Minute Cloud Videos, AI Photos, Motion Graphics, Reel Scripts &amp; Voiceover, aur smart Instagram DM Auto-Pilot — sab ek hi futuristic studio mein.
+              </p>
+            </div>
+
+            <!-- Quick Universal Prompt Bar -->
+            <div class="flex flex-col sm:flex-row gap-2 max-w-2xl p-1.5 rounded-2xl bg-slate-950/70 border border-white/15">
+              <input id="quick-prompt" type="text" placeholder="Kya banana hai? e.g. 1-min motivational reel ya neon poster..."
+                class="flex-1 min-w-0 px-3.5 py-2.5 bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none" />
+              <div class="flex gap-1.5 shrink-0">
+                <button id="quick-go-video" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-extrabold text-white aether-grad-bg cursor-pointer hover:opacity-90 transition">
+                  Video
+                </button>
+                <button id="quick-go-photo" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white cursor-pointer transition">
+                  Photo
+                </button>
+              </div>
+            </div>
+
+            <!-- Credit Progress -->
+            <div class="flex flex-wrap items-center gap-4 pt-1 text-xs">
+              <div class="flex-1 min-w-[200px] max-w-sm space-y-1">
+                <div class="flex justify-between text-slate-300 tabular">
+                  <span class="font-semibold">Starter / Plan Balance</span>
+                  <span><strong id="hero-credits" class="text-cyan-300">500</strong> / <span id="hero-cap">500</span> cr</span>
+                </div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div id="hero-credit-bar" class="h-full rounded-full aether-grad-bg transition-all duration-300" style="width:100%;"></div>
+                </div>
+              </div>
+              <button type="button" data-nav="pricing" class="text-xs font-bold text-cyan-300 hover:text-white underline cursor-pointer">
+                View Free &amp; Pro Plans →
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Uploaded Logo Card -->
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="slow-float w-48 h-48 sm:w-56 sm:h-56 rounded-3xl overflow-hidden border border-cyan-300/35 shadow-2xl" style="background:#070b18; box-shadow: 0 0 48px rgba(0, 229, 255, 0.22);">
+              <img id="hero-full-logo" src="data:image/webp;base64,UklGRjYtAABXRUJQVlA4ICotAACQvgCdASpoAWgBPjEYikOiIaERqyzsIAMEsbdwuF89Vr2oRzXrfm+cNYH77/dP07/ef2o6wax/MN8s/aP9x/gf3d/yfxC/5ntx+8r3CP1X/5H91/JT4qv2q+B/7H+ov+s/4n/m/4L9//lk/1//M/wHvD/az2Bf5B/a/v/+ID2Rf259gn+h/3n0yf23+Df+qf6r/0f6v9//oO/o/9o/635//IB6AHoAdbn1lvx0/cj2d/Gfr/7/+SP7o6R/8l+533v8qv7V+3X3d+6Dxl4BH47/Nv7p+Q/9x/7X/V9aDw87X+gj7VfQP71/fv2p/v/wr/U/5b8lPdP7P/7v8mfoA/lH82/wP9r/cL+4f//7B/3n+08af7t/z/15+AL+V/0//Of4D92/9N8kn+7/pPzD9xP6J/kv+l/ov89/6f9B9hf8q/qP+n/wf70/5b///+P7y/YL+7/s2/toPN476nPaIfYrFr9CjRaP8HWJBk/eHT48Kw2ZvsFjaMApQLUl0DxRL45zymdXipAajYswT5wgXVCOS66XRjImnz9oYYSUauJuuVvh8Jk99bt0kOu37QRRDuuayioPrAOl51jLmzdANndzT/a9P+NPW9rvPfI8o7i+G5xRHRwZh0xrg8KDgwLrvr8ZEtZoNJtd1Ze6AWDNNzRYO24yVRKMdFPMrStyJ+zyuyOk5feAL9Y3EUH+SfhS6cSL5dbjR0lF+/na8jX1Za/hdOMvD32Uo1cwL85c6P2+P9R43YNrYDIJMLOTq8wgHih0/ruWmO2kFuKLkPlfCwiqirk80luG78oq0QYhWQt9deRDk6HqTx7u1w45Ps3mRo6f5BytKzYy97OcwCziVRwGUxw9TOZEIoEJt/y5azBg3/Hdhh9WReZfdl30W6PTeFmmt38kOweSEi6IbWKeXs0ISo3qvxFLpei9vLfVQ3OKOmp91zIDq7PAFB0p4LbBtj4u0nv8/tH7b9fuit1PAyrhCedKzV5+PBoH+JjxDen/4VLsyAwkoWxqefN99bb+wwoHBkb+MY+ivsQ6v8+0Jeb8T93DzwlXQSck2I75RcHa2bzW3noz/zcfYsbyUpRkBhJQtiouAgbAnqlj9BVUjjdXTAc5vmLXEHRWuL/zze5HLAMRbyh+0G/REoeeTmB5vYLCBlVkHA4HU7Y7iPzD1OvIo/KhSggI4CWlU1jcE/LXwnWVWRJbILvza97yAJqDWXnhcOcmFSMUCejmMxoEJ3Q+hzV/knzoIwts/m/okuIJ92E2kOfVGnCK9RXlAGJE8Ywm3FcXUev7pZNsA/1eZ+Cyhlf7WZqcuuQX4Le1WynJ9qeHyPkQRNnLDAwEQhOMRy0xGEGxZTjLEASLZOcWMcMbaZK6azPolf2oHvKyrtpFeWTOXofnFlXAWMG8mKOQ5WzblMCY23aHVS65XMzTA7rGs1/MUXBh9ax+LRBvDtpBTkfrKTiGluOapFUGBNUOPXX6X2qzo68rx/YQNZ5eoJvhbf3ks/ZuBIJJ8tuaswJed+FABopIoH7KBbNLOwEk+8n9AoX0yFevEEeH1ZzZfPjR8Ir6hlRvWa/Dk+vuMgupj5daQWcTOWz/YE1UXGrM6NZT2v5WgRAs4kYM+VA5GVdGB/mzwfW/ryXzZfRMct4zEG83xCw0mICabHclPQAINXbqN2reKKs2Gl7Hhk+wOAvInwuORss3F9BhLjUdvRJQpKop8DyCrnKf7+0cLAnrO9J+SN/RZnTdoua/ZjcJvpLsHHbvFtkd9eGHeSUzpsRJMODKDkvHWjYRiZesQK+hMziFieLSz7V+d/qUC1H8KXwfcAxFjcIIur16KSlOylQFVoUOixIdiGPbMlCzY1YfWknvMfDNiVUKnEEaRvf7BZw/Hrh+ZBIbDv+kuOBKa4nI5AX+bD8PYI+Zmb7IKQ758JaWulcDG9Xnjo4PdYfEOpIXApzBtA5uC8NrIbf/ISzPQm5DBgCxav4EnlyJ3fuCraSIASO0bQAtKe87ie7fu7uy0hQo5xRpFHqUC2db0fb+LSCziRhJQpQLZPq4fAAA/v+13X5c3XyHRJ0i4T4DoXwV03Shr/H0Tavwz7oj7qElCAJLBbc76WhlArqlYeI+zKCM3Sz858nU019ZDG/3pHABC1JCr9OHg5OHICqO2nwzEqJybDUAAnrdEfdNyYiTmgJqzAzDNeta8Vkq2p6ljobv4yi3g/lgr91Y665ZiwSR9BjSr/e6AXYyL/4+PZnzhTTILNF/UjWuhtoKstA1vp8YMR9A73bWuBsk2abRJ7l7zIJYw8Zl/IktwmeN1IrxJemcZfm/ZGyyHdRaE+LhX5qMfafKigWyW+ZBFKMa3pYMqAzCj0YdAawLFjcFI2pEpLEFou35BZ4D6XXaydquLHKGlTz2ZYZXzFCdtwNMio5mnup3JKoQ/5lOMIyD4rmft7BgtMui0zA/TQrui4YMcvTVMzOsJldmLRBZz9OChwfV6TvN3lTyX7E1HKznqO+B/+iOAI6V3U6DSPMTtW4oPdpK3q8+taCZdf2+w5hdDMZpjVxsei3uBbzVQS78/9EqfazQDwi/RkT0XfYOrX9yEuq429YNoAMbrru1ZQP29MRp6LAFZYYo0GoltxFgMmUuAeK1uYGPTDkJj4QTzezf1iCdtyYkwGN+IJ9TnEKMIdbAWOfM0/YXx7u+YUh4hJOzjGQQvTD/eD3/GoSBgX9fhyfHWSu3LQ5maTdZnxYLlJt/uxqZgVLJetfgUVzO1KNKC/eXjz8j51muLLK12zcOgMRoMn/z3wgp83Upnem5Z0432GZl0VorV5F2eCkiiExW7LmRgYWr1i6/lzgcKtUov/01uV5L3rNSTL7qZ2gR/rXyWUkd7wsAAuDLeUaHs8IrsgfkoWZPtHnM3ceof89gJyYAjN1jpfx8XigsevICV31xP9F5gIaXXuOlcAexyTDlbEsr5F/p+fIXocphUUAej4xtxspqc4ctPH1OCVYV4ePgmYQjRQ18aqjAj1/9Z1Q/D8qcfoI9bAR8xX+aVfyaR4uhLzHab3HtOSjcfwFCH4jRkLtHrv78cx/+RQECp/h2qObxS78q5LXE6g9MSBuD9uFjZe5DaU6HogFSm4RNujeDR5Z9mP3dM36HvZlGaUyTLYc/wSKhrUXDW6oy87POWYg1UyPJDlK64cW6eWPq1Hc5x0M3LmI7f6jGhzE41P0iO0IMPfYcPOV4Zl8j9KKtq9t5rZlqr/ocjBS6mPMuwnln8tQilm8+fTQCSxILc+5RdTtcQRDMLjkS7MC+J/wPWkWim9ZGTftFE3MnFx4ThGUkizHoWkTtdhBnuLzMPXpZaNp5ixeSndf8Srp02sZ/iLhMuBHDH0w3qLujrd3u6sUl1MoQkD78rF4Ek+/OQtej1T9O19HyLG7XKs0j1WyvKh0h9x5gpleBRwidWTPVfxPIjmT3zXyP1waQSQhgvVf53P9YChejv2V0Sm6QTjRwMjV8NZh9zpcXb1C6H83KMuNigAj+ovsG7kFHhIV4W49xH/yBwBDAELNgS6NvmUyA81YeWu/fCOkA9ZrUtV2O5apfgf+p93n/ZdrI9UQ4q/njuF6ck82Tb4VL68RZsBnR8rNg5vlpZUmpVUCyxzzKHnE3B4O8rP9thgiDSPsX6KiLEDOTcSw6RdIUKIsu9KGOeyGEptosUsdVQBadIaB+0EC5wyA+QbbTy1AMbuvxH6k00zEtkxr+5SNQ+JQfDbPOxQB5lw3dWulfk5P3G6NNrIPmRXVgRzKcPyBgGMiyvIaAOTg7GJEhSlmmY3dlcs17UfUymfaDjnr4bzASCFMSOVsVmL2oKPxZpZU0OEGQFBkzHHmP4HQXbUqfUW/0OPlKzfhWOc1mpw+RSFvBDoMMMFZIFV9zn4JYYchyhXvmqkLSBCYbaucl012hkjPblq3CGU11arCEmwQOUKJ1Z2RHn8k4JUpGjzDOynMRLQ6pD6D+DDkZKtDqb11M5a+mVX4+IO2XOMMv8g03ZBsWWPdpl2XtJ6Ut62pnxAM/1j0RLTP5mjbQSgCxTVPPRU1252SVCkbgCS2fRH+bOv08S7xk20R7Lk+9+3igRWku3uUr2vc6tUnqAN8PaHpUEX/ypZiIAZVgPEh4js/DNRvz4Y8BiX9kK421/Qv4k1/+4VCEhl9Nbcf/cTi3j9xs2eub+HnqPCw5ZVdR6P4jvo3EpNBGUOrhJFyCJsxOq82EnbsLmMxIp7M91cLB3fq6tRmZ+YyFDrnVHthI+zkWOJw5KYaWQneFtbIfDcjbw1UF3lKY3+Z25QD97jOJHqS/VzxZBAgfVF0ynPnBA1AqNQi7GpIEDyILJ8U3Tsj+9gDPdQi3jFO5qhX4i9wvWqL+u3JtHQBsj8IQw9Yz+N/9RPQaGxoN5L1xVBWWvF0UOMi5GtTgi5sNWMDAnAfq1vkd1a1WH33VPVQ8WZxpszrKfsT0FKDI/2ve3mnJ+EUn/SzNrqYl5aAX7n3yglh7JhMGBh5rNjGz8TU0IIr4nRnNfiv5bNoTq5u06Dh+z+pyCKvzey+sZN5mQhBmxVGDsyKHLgpSbcaRB2dO6HKrcG9LKvihEhDIxjq8jgj7TlZzvx8QAAJ4ECePO/8mSrAQsb4UaanxlziQ6wHaxSyJKt4+0Tq0Hw6SvTuY1QSbztG1GwWgnNQSxxtBLHzuYUpWB8LqR6+F2mt3RfBGqnmhBn5QVwTVE/+6Uw1MwVa5NoehCybvFhh3GiR+h0/zQXMWtkWtx6Ir6ZMUPFDZkvZ/asl2yJdpvMLaCS4OlvWTWhjNU0my3klBPOIQG60dspyJdfQRULV/GzN1pGEegl64lQNP8jeJkX+4aQ+sImCB3NLZnJNNiG9X8l2zI260heup8myMDIlpzBdq7qJYTBcSTF8BCAk+tVyABjoxzB7UWLMWQKC59W23wQOvZr9vv+R5NzpEwNaOhYg33JK701L43wuMR6eqPJkyID5wQ9jX27gbweWbe+HhU6o16GAfcJ+Rz7aB398cKI3894A0j/ySdMPY2FGwwzGuhRFG+8FOWxpRML7m6PFtBLSz2uVu8auPgf2qzK68DpnU+bCSDl5yQ60YCrhrLsOfcoxhDgWOCcH53ayh2EZLxXBXgXMFt4Uj3sg4mGusDAQjrUw+lWhqhB10gusY8TJ2yeByoIGWcYnEsAcaqqQzdi37GRgdW4OBw4NIAjDcmY8qO35N9yQdNYagZiS1FBc25js0l3qawA1RDhPrSk+zAykVJM1AQUAbl3ERtAJak+0BeEIJ0S3cWDab7NEIfG4MWiiqda+6Oj6uKx69KZNUcTdVGC0DF7T6Y95DbSYg4wsohX920ThBxQ1mdr3+OzZ3gGAxqh+7GMK8Hqskp1pi1a/GK4pY56ljhPSJ1+8HCMLFQ88/6ll29UPAIKzYkhEZJIJHqQPyNwpUeMLOfWuHbrgmXxk/Y3AzvHvi0rDAC4z2B5scNrvkXvEAV4JZPWVfo6vFhzLZdAqjAZc7tAPQvcdoXXMs4Hh7Zfr00n6n60P5PirBxKAAu2NqYyajKOH3X32c/fUSWF9Y286+C1s0Wr39Hjbwadpj8EAjS/sE0UslFfpKWBWIk5gIC2n00+GhC+vhz0ommmaM3YKFWyFD9EF+20eQCLPo5AIr3eGVL3LlHeQ6bKzxuzd0jlLdHEZefWt9tyWw90QOJlk+nwNdCv8lf+Bz56nHnEbAjIf/g2t+3Jl3jJlO0MWtXoooLVCiuBP7KX/6Q1TfYwQgpZ0+AbGCPFNYke7dDin4/exN3aeWuCGIrpQ/oA3Kq39owOO0v37I+/V7lyEOLDm64h+DogZgKfhYhmKwGSFen2CVNxwlB8rQAvQrbJRK8Nlp+W2HczesusEoykUmkwkX0TLqPPGGzBulV4ZBmiOUA6z/Ljl0hJ1PFRgUnB8zspbTEkp/bdS9WhhpD8KAQj7U/jOPwPA2KNoyrUSRDh7UBGF2vQU/z9WhyP4tPfJzTOiD5f4iAWLQDTF7DwjQCuwWOzm0Mk+7GvmVI7w+OcNtX9nctDehMMPN79rri99qyuc/kO0/dDvqrBP39zmpQJ4hqE3jG5M77biMwSewrZ5b+f9Rb/p3FrQUFI/IuGgiIApCV32H5Lv3ONZd6H99P5MHkY7PI5060DPT8HLOkK+yn6py5xP9HLmkHFvLc8m1cNHWE07yy4BdCAS5TsgSPl3ibN6dIHlg0ybafBG9iAHmYhLQuPzw7pIbdD/+B0p9KC1vhUC+XEOmr2QkgUjM+dNGrRYIinQgw4VKEqKXeYh2EciP66XKdop4Wm5HUxC4M/d5bV8BZxhpERakX+nW7i+ZHyPGNWZPltJhXi/B5+yy+4dtj0rcjxsRVqtVmcol4WomEOmxaAd0tyao6mbfrwgj/OH+PQDCeUwjF8Nizwf/h0qFoSR3YV1JhVEApVRvo+vN+xf74/XE3Vmf5f7Fm4M4un8Yj7jU3zvVEV+COOx8Z8fxL4Je9YexmHIu7zGdKpxMQp8XAkuh5RWFv+CQsspQUp+6qt82V/SMuTwHuTqygQ88RY9RC6C1yYPxrQvDcJRTh0/g6TMTexqu+RVIKc3sHzuyB8gkBV1zaQC9KHwB5lPAglvJ3qHKva4/sPsotNrDAuYkYIDjY2se7NSdVDbMCiN0aMU+zDfbj9o22iY8Cyvvyj3tbsjToFWK3He3a2/T7BDckHLiG0pfwJD1HwTHos/vFU1Dtq/u2He0mAxqgGSNWJqDtRG6/zbfES/24/Zsga9JWkhBf5TguimwQ4IdQKJ8DWuGxlHjyn6lgvHqQGaZdsNqs5Bd9LgNw8utBcCYv6u8CjhXlt/AREcoFutoCHT5vLfEA69/RZkX7hmDvlvUv2uM56VOJZKVUnY+Wo+OBA9QzL1q97GmKgoJKFmlJmERN8GHx34BI0UoPDSr2j8oI0hTVNMKrdAMrQegABl9lqEX7yOUKO0c1tRbXeuvdxdpP6wv1RCDsex+8d8KKzEd/bowZUY46UOmTo84eRVZoMhhFApmBYd4QJlJ+6RSnUhyEySLfSWR0xYPx30zvDdGuAr55xTbcUwbSXfNna+tQeYGgjoqB5B4i+ksGnWITSl0USQRJIHCfBhpuhefRXVKq/SpNyccdXO005xcG1Lvy1gX6K6UtJBd0qeak9MvKlRKRsibsSE6uHB8uaXwOSXluIgISoLzwaH3tB0l7asMVW0l+Fe5m1OAF/ECxam8IU6QHOLyeDyYcAgSeAUEEdTbsJNnTBAGByQciItgyDNdTo6WbIQSG1oGNMVN+I7B+Eia+iDuWYTyBpxvNAf2GUlQ5wSluuZYhLL1ugKNv3BL3Jf1G2Xzk7AWf6l9O/RapqB7hupm/Q6XUMWJ+cECJyJOxDuFgeDQEEMMAJpHbkLpH7KSCIXYK+Ff8EuV3E+95uT4oUdbVoupr3FeKfl+c7IgPULZezL/BjYKICGc4gZ9mKJFlQRbK6Ff8HK9S+MIrxKGogVkQJw4or7SQBMJ724Ns9qQ7twB+Pcc0Bdww1nLv2rWdQPOHtU7z+rbcrNzk6YUAPCG2AxCM2YwgoMIsHnAQlQ48FP0NmCnj/oxdttpaeMYLuAdnmXpnVUx/ixVIR6hSfNIH7vT04ogiy1WmPgFTy7fy5zxZoQUv46Hzr0+bjXohTeUoLdfn2MfN6gt58F21sNv6arQS2T824OvdNyaTDZ5v48c/4u98PvgBy0gYyQMSB1gAP516pFS6mFZU3mVXq5HwL5Fvid4RWeO0I/a/BAjPuga4b8fgixqCDwAAppMFM2xrcT0cQ2z+sgz/VKgIJyVng7QV1kq7FnDg1eH5SxcZrX/TiQ/FhbFQ4KJoUL2VpsBg0oRMzYvWIT/s4dAsZArF0ip30qXLT/NFDhVUMWwx/cgqBWjuluHfTuafcxl8BGEUCMYoiUo9fP652Ye+IFsXZphgQ9ZTsw9USzky+xiRAZn5yasd+SbxDhRmuwLezpDF1NexdwQ3hLUzJ8aUf+38rbOrBGwaZZ3rIetZY/KKaOxilg5mmmFFsJfm876nwSu1E1lysER1lM6y0emT4RMPoiyZ+3t6dN6r8peTX1ln0Jm4YkLG6mXOhcrQAHpIz0Y3UK5YbIqk/YcAa+FGAAsuRRJI5mgAx6SzwYdtOlMqVYmgLcTA3cWoF/kWbDR4CTJqtAZOowVGBXXO2PucqywM/Vcq6YkVzz8bHFLqAG8IuXcBlDGxy2sJ0pWHaAjdEcXRX2CWhC0qjWv6/z9ggPSEpvwSUxhsJswoclZZn0WVrHBJ8vwXrF+uYdr29reEq696qXOfju5hzQChh9gcoXPuMTn5kXLm84ZKd5rLEYC7j6lrxUVrOGzaIVRc2eXwoYAYy/rt+SOMCkwV5GKNinQAOMuPRgN39A6/uLgfHwVjZCh8zbA+s9GyBUnlcGmeYtQm6qYtOjSgriANU7YyIGwC4+Rx/jL7tUGbtGnlQX/K9Mcpl+CAG13hJ8bVqXP7K00A03zrGNlV5cjPoWgcuR0i6R2kqK3HoDcyneb/JyZQpHMLV7al9llYjEqpRZIC7L3AcneHdfWhXpYNjxB2xXAU2KFb/Er0CXBxKe83b2J3jegoZC1DGECMst4m6BdCAkeQ2Fjenz6xNJgXyqC7IoochrU1mqukqNZgLwGUXMwk+Gw5iDUBLXPRqvXEJzXWsVN4qcNigqLTFJYtX2XEhOeXH0jtLGmCAh0uELwYO2WWWmpfLM2o1I9ke8AZWeoNQDyKyHV8aXgBKXoo3y+9NYFcMTIwHBfLBravqdceFW+bQIUlJ2N7jXUgRksEOE3lUkqei0OShH0RGIJ3uYDcqI06YjrctXFqCRtojd4oJBfSa1N4VSsJTjtzdYwx0CumE5tot8qlYmoJAFl3MiXA9Rp6S+VnBQaiuVFiwEz6RmC38bHssNHb/zgi6i5XpB223fTc13LtmSB+v0yud/+Zwn4xgE+wXtolPzSaDW5Paa6ZLVSrGSyXB7c8rbqCUBJqGrHL+4bnPzw6vpHvDbX4y7SxSffFffme6A/9na8y4/7L5XhoJZB9pXbik7eltERsanboPdpgOcYLlcy2evYxe8zyuFAH34+7V9Z6XArGf3g+Jt7PqAseaIUC2DGSyzB3H3Dy6kSy3k38UMOkxEF06wOdJmXFDOKUMcDKSOTgRzfLC3W96KVW653fQ5PFgxJbw0sSOgApzZyT4PlSU+ssVPuAExJ30YYiFfgy4zT3JW045z5wct5JbdFABL5Zn2tq+cDe7C4u+D8MwoGMvLvMjScpdxt1JqTeOq53SHUHQAKT4iLmq4qt6mgHhpcsmF1ey5pYZBVKtarMQVKz119Cvfo9iT2DDCxTf4lBblKOkBjI+X/zgI+UqP8h34cMWriIuYKNNB753iXactJKSj3VC3urhXrcg6wH/JDtbY3JvkWSQGko570poGwfkRCtk5yhbmIJmI0RZKtRG4tGrSGh3rqrijslql637Nsc3dfsbj7MLEs+SDYIOW9T7rkQFdTgjhV8mpsCL0R99H38xbCt8kzkv9suMW7EKTKyEF5YHHOqeuFlnt4k1ndf43K4zfk/M7kSgi/kAZT4t4DS2MRKisnvoavElVfZthuujeN+7LXBuOjshZXMo3I/gC5ZDD7ft3vyIm75m6dqVNfIakgF0DGksXcSmPnwnmjKg6bW//xALNPAr8R4fcTgBozh8+rK3gh9sEJ5B548kfBqJREghxq8/mg06f902kmcubEtDQzJ5MmKhv4i6YHTW8l4tsDDIKpJdqmyYNuCV7xMyZSNphpwtv9HEiZ0hQXp03lQ6whBEGa4FC2w6yTDjjJr8oYLAs1jLNiQMJNc5pxB/FtuxwTHmGOdAXsQjsA9qZykU6jgEJAcyYpx5A77uyUcvIeKjT+uU8SAj6DyFkxaxaTsg9k8ll/5q/HKCzDwIY9JvEdlxqEpGJD6W+8e+PtjauiFgaIqZsv0518Q1cYvu7qbBdJwfsdcAMpAmtxVS+AP5TFPlTBFbjj9df9wsXqR21wrOZtVyG0CtWD4gaqyBZwFJ7jxuy1VlNMp24J4ihDYF+1Y+yEfySeqwNH/LRbi9msP2FoOH/9qxHUK9zBdLKu9V2nQMcVfNyh61XpdRXNyI0NpvS2doZeYmfKrETIBNAkLlXaAdHjt9HYvpyiiRi+Uiq93oZ/P3WFwAW0V4lbUAXMedWGKcR+NFpa7SpH5Oa0G92JGz13Vozvcis0TMjSaIbFugHqgf2e1RGvKrkbhry8m13cdckSLElc32Orw/7Ea7BtP471v3Gz5gJIIhDNHo4TOuEgsVDM8ZeK4H722W/7u0+hWm1Lvy/PuxU/bP6pskDJ7shOYRLZ6AIVpEJ4d5awRGXi3cSNfmZJYWimRRvHCacQQXw/47C1+O1fn7MuT7hJUiD0Haa8HaHX/9huOU/mj6y329kRBxedGRZd6GRte2ycm0HeqOvIwJn9DTQ4PgeFkTopvqME6Sna3Ks2G2WqkvPz9QTcbEVhpxlFXm++BVX1b6tUdFbFA1QawS6Y1kQJuS6YSYJbydPcAdG0P65Gsb/UPBd5iwuBCQZk+mo+1D4BW62gvEYUNRrWJyPqF4cQ//45wwzqIEnsWJKre7w7LRQbdjxvDAIeIqxvFFdqAypgedkOyqEGa8fVZHf0enmGbKTQBU2BENbhHbxG1qUPZnaGN+lQP/yflLRLx0FZN1vY7vFo5yRa2zkF8UR/PwfwO7Cg6Oms6KV3tTxD5hKhmvPDmF5r44FpH0ygvSKlGeWjdpSj8mqESf7LPF3JtPKGQsriv8PqU0XrRf+Px0jhPIhhXDWa/o/qjbB960yEqShOhzLKI1ixCCCgEVXlpGzMige4PGtuE8WfNiez+g6v2MJ/IeKABwNQ4KLlLV+hkeAjEZbfwRfHQrEMa2bs1kRkYfyCgXTV+n4jXz2fqxca0NmJd19daeB//r8Nz5j0V7Rjw8uSj0shC6NvPzMDu35+6aLbuo/0OX7CdWmUXLFMlPx6aNGCUW+heb6s2ESpNJIk6PzR2iEZNeAdl2lKWYjkQ/EFGrxbpusiCdnlqF5M0M1tZk2ACifYNFMDahczwG7y0GarvZMZs0v3Cz/HwALCZgajkzpXwZ8URvRzFCbe/IQ7gMnwsyQLPHPNFhd99nHjrdJH12kpVjIzJw+Jz1QVfBb52xtIAXkkwjrgHhoU3emcWGF2qb11N3T5Dm+qww3lVio1C9GSMpCZsk6NCxtkP6xM05FGUG2ReMR56KjXV1RLAVsMKR8x706a/5nSCBD0Qe9Bl+nJJWx8raXoXrWRmkFtsNnjj8tOyPAQqpyY6Rzs69QMKVLTdmddtttJdt/sx+1v/vopaNqbICA8voKVWAJV4aDz81Funf/23ZLysF5agf6dxF/9/YtO+5hzRyfHZme8Drh1HyRk9I+K/nLA4BYyMqu1ZVSyutlt62Wy10BD72ydKVdYCKNK7W5Obrk7kdB01CSOdCumBTYaM4foX/+GRi6gf/twagvuujNILHLFGwPRO89rZXokOczlqpqdr9K2neyG3WxYKFGCQnKVZWWOK/4ZMUwRuo0Ol84qj21U5gU3/Pt7WXJmGPh5+oPnBU9TMhzRo7XY6YrS1r2pZfph9QvtEW5pNo41Mx28w/4INOxT+geQJp7hDTuGd1Jk42DHXVlS9JMBfwHGrTMez13YD9JKaEg63ikexj4/p4gChue9PdlojDlmNYdr5uraYMUNTN8KodXfZhKfBsibccCqTmRSWGv2KcQO4svk7WrJYU3mPzrlZe/DX2d8j1L7gfgMsveSfA2yj66J93S0STBKsIRMF4R1IG3tQqhyJYXryJXceU72YfOwV8LFHKs8aMuhzh9h8cj8I8Znx+FGvB7N05XO917YSxJYAJXlJDl6V5ondhBzO5HGO4GOkLcc2VVbnFgf6mgNVnJcF8YXbadtNWkyfVwm94pRdKy1DYIJNCR/EH7jgC+mFcdDMxYK3nyMpBHrA6X5cWbtMS0brAgbqehI9j+B5vLI53KcPxrprC4ivPmS/3skDhpkVSpGAAbdCYiuf63p+TUdFw0A8x7XRVP9vBGu1iPXtoPkZX2wJxHLS3PF6HHzFu6jCtXcU6FCZi+rWkJ3NKTf5bhUOFj3bgdeNibCBM4LbbnaMnxRi7OwQURASoPd59RHBm9bmY/HurfLGncJi4M8/BTU7RkzujtcvhWKwPyCXQ4eubclDyEz6AEphKZIL2X05/ddwmAVE3yc91tI7bUHvCJcwPKZgdQ8LmrtUOYQdp/DFJSSQL3ICKF3kzIVKobfz7l1+7VG2XwUAuEPvBX/ta/5rqFolDSgLiRzw2nsaVBMdfAwFQiaoahUWeFY8zs1YML6P/l1dOa45FO+8ZSJBPxR981R1JJ2rzrD/QPgpv5eQStFqB/uB2VAFUH5WW/8BWKW1Ofyw6HZYgvB90UGv7r2P/l4pUnPBeU3KopBUg0nVkDWxvw6gkT+xTzVXdi8Q4T6oGFf81Xv1jOYUEewEZ5Wt9+Wuw676NHz0GtLZgrbjAdd7GnFtL7R94+nbW/jzZHsfvh+yTF5zxP5aA/Vjjg7UkKTD11BMzt52Q73kNd4/uD/3ZrJMVJDW3mVhMNU9diplaUWe+9oocXtD0A6k6eloq9+Irezrz/aItnc3t2xJ3gKZ3CF/8joBlwyOwDASFIkWsRcitzkvnApRgBXrHxu8K09yPBKBN9UivnYyAsz7vHSB4HSPd4h4//7e7r64CaOXXc045mAq8s1uC99FR95qWa69Z0HqG6Hc9aVE1DS/NHL8nRrwTGTcT80I0bMeshU40iEGKxmq//LMG3SqOcXqUMirYl6LK8bWFtocWCETAJbX9Ese0TL+OClZV9n1vnHpaEokrC6tnFlAB1sZ/LA5IlUKqYlww578EbrPc6mGxMREyQJHHfnUnZZmdyvqsDJGjcafc41IXK29xlPMmEl3C6KA14cbv+zTtcO3FUiXnJComBsqk+RUPUikXXrT0IMUY/pl2NBme6rkOeCe6Sp1Gv0tSCf2cYev2Q+M7Wr4EQCcibBJ8gfZlGr0c91ud7f99Bdh3EbNWIRvvQOz1iXbbnsRVJqK//7GdBVRAW16N3usVo7EL5SHQPtXO6726zV3GWfpGDIeegKUlVN+PLcyU4B8VqkucW9ajFPXUdt4JksPHQL2Mj8G1yIXr3I1KCD2Vgty3UiGr4qlRLUgfsm8KoB1qnAjbERTbh9C5kQHqLYoSQKzYJSpFVuH9EWt7frR7SU9oyY2bMK+MXBiC/x8JAfpdgIij3t4ZilxQgCAvzGjZzfsBdv79A+OpReFvq0o+A3oELA85n1szYgjC9Pz7tblP3L16k5XAs4NnIpVfYVTj9x+5jhdtzkDDMIIm3FRn+JlHJJksOdvCWDQHIV7q2bEcb4KWi9P+fSbdW0iWx8pJUhw3eimKm3MID16/TJb9kd9aYncBZXh5YVA68R7c2mscW30EFL2iAzpmLKJbaRpPUbn0fxoE3A79UcARttuxNzjebkRaCVOhZlR8kWk3bzLGimjCCaWYzbWDyI1QGZDmnoGn/CNb5D6KgjQYMBQGhUGG3CON6KYwzCYfpatajN4W5D36PKZCY/1JDFaXvIzyiydeb9Fl73qlz2rwdxl3QqaTN26VddN9QJw35yqd9ezHAIulLrKBiTECbyZj3GvOVLW63ItusmRMzL4zY24n2kaSmzshj2/xN97fO9fy8rOdnUj3G4Jc1o9ASTfHbjWrTFx8e6tZsCDcNVqJWKoXRj0JTI42WLSJjnyVfXB6HTR8e9RZLHxpPL7Plt9rn4W+LN4Xz2XGkHntx0G4I7hXQRK/m5IfrOZTCv41rgL5/w8rjINu4tqbvoWuacMh8VASnl3Kv5B/ix0ZXdFaT6nQIJsCXQQijU35UnZz8LKfbt2FZAwC4ohtL64wI+YMP1lpD9c6+SxDwcUAwKeRlCmwOp3X5EWl2lNkIdkNsvWcB57AZPFF3OThk4DXSQ6M3TZY+bZr79ztanG2NzZ7zZuEwZI5PhhdrvlP9Fw8pEYizLQ05fBiYNzxPQzTotevvLFolzjeI/i7bbyYfY4oavDAEyZlJIzV4HXTV61VHDnpPp+BDifc77+iHdmyNsIj/wNL8szkU5Fykts5pqZqeEE74wJK84sH5xBDQ3iytXiCZbmRXVusdfLpKGyBr76nv0m6ttn6yuE/KwEwQ2mzcObPW7l0gQnpdpH2dWNvb0H9pIWSw3gov04BwvZo1qPat3IGjAargPW0Hbui2kt+jioG6wrnEVYNWnCbg+or2mABWPQ7Yval727nKwvks+ClGXuX0uppVOFucva0xGh1X3dOabTtwkN0Og3MRDl2BoHj71OD0Kz1bTCsNmBEsNemhqG9QZncjX2/FL9MzaKM/13dAE70+m9IQ/2HPYsiRb0DgWxMSygpwGlkhsqEBMgTduMEo6f22ac0vyICyozmlJgiYv2cuFpUf9CbupEKvlmJV3Qet5u3zAYIPtEdv3WvcqVSuYukZxMPPPP/Ik+6I+Dprmngc5RDT3oOmSfO4QjGAzKEyn4DK4JZVLrUTQ9+soSGahJNCkf+DRgYMD6ozS2QDSkDridqCdatjvo64BG3LzQwrsLXMbHOftFKHZ8bTxGbfnGWCgCR9eMKFAk5DSSZv1PFGKh+QC1DismAG+t5lE0juQdVlZUQRScoSyydCSEXjfj4xmhTe/2ogEEYEb7v+b5ExL/kv4U25VIWYjwc3S122vyTU7D8jv6gmuTfA4deVz5TNV09FR6iup+UKf9KUSi/CC9PPwQ5PHjd8vuA8NGWgQnrxpASWX///KeOPc0C/GLAachNu72B35o+2CeQLEa0xnZ46s/6/4JDP0WDsa0hFye2/5vOy1EC5Rgty8pbjl6wfUDyVOr1LmKEzJjFaetfsfpD1/UTQdYf/rocZiqbHPAHEjxOHOCxpdJ10YbP4ejREj92vtJcSK9nHRocdiyRqBVv/3k5eQ+zRgV8pcWUoLb8MZRItC+JYzYwqw4MfGneea8xviVfahmmaiKLsz2e+ypK4p/GXGdH+uxQoYA4yt6QCB7P49J4LkL1JRq/CtgMbUByoS0bAI9z893B0jYjyNwijfLK1Usu20KefKeo3qxyWcTgsSgPcIOBCWDYFjrXC2EIe4rC19UIlBJ5VrkW+RDUb+xJLwhX/n6jN1NTxdhMHruBX5iqhg6jwHy96+ZaCXZJwDf43wyqIumrm7+h/frutFeWef2Q18D6gANiQ8cSHRGWxnHnxUWzUwFRileOFR/8/H2iAIIw5NlUygTYKWraRSODMMRxfsdNpLD3Lj4pQCo0uNYlOJZ69KplJY3BcFUeHgm2oiANRFtYt0fA2agInaJgAAAAAAAAAAAAnoAAAAAAA=" alt="AETHER AI - भारत की सोच, भविष्य की तकनीक" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool Launchpad Grid (5 Tools!) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <button type="button" data-nav="video" class="text-left p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-cyan-400/70 transition cursor-pointer space-y-3 group">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white aether-grad-bg shadow-md">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--success)] border border-[var(--card-border)]">15s FREE</span>
+              <span class="text-xs text-[var(--muted-foreground)] tabular">60s = 120 cr</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-base font-black group-hover:text-sky-400 transition">Cloud 1-Min Video Studio</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">6-scene storyboard, camera motion, music mood, subtitles &amp; voiceover preview.</p>
+          </div>
+        </button>
+
+        <button type="button" data-nav="photo" class="text-left p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-blue-400/70 transition cursor-pointer space-y-3 group">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-md" style="background: linear-gradient(135deg, #3b82f6, #ec4899);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--success)] border border-[var(--card-border)]">1x FREE</span>
+              <span class="text-xs text-[var(--muted-foreground)] tabular">4x HD = 20 cr</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-base font-black group-hover:text-sky-400 transition">AI Photo &amp; Poster Lab</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">6 rich graphic styles, lighting control, prompt enhancer, lightbox &amp; PNG download.</p>
+          </div>
+        </button>
+
+        <button type="button" data-nav="motion" class="text-left p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-violet-400/70 transition cursor-pointer space-y-3 group">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-md" style="background: linear-gradient(135deg, #06b6d4, #8b5cf6);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z"/></svg>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--success)] border border-[var(--card-border)]">Basic FREE</span>
+              <span class="text-xs text-[var(--muted-foreground)] tabular">Pro = 25 cr</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-base font-black group-hover:text-sky-400 transition">Motion Graphics Maker</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">Logo Intro Reveal, 9:16 Reels, Kinetic Titles &amp; real browser <strong>.webm video export</strong>.</p>
+          </div>
+        </button>
+
+        <button type="button" data-nav="instagram" class="text-left p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-emerald-400/70 transition cursor-pointer space-y-3 group">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-md" style="background: linear-gradient(135deg, #10b981, #06b6d4);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--success)] border border-[var(--card-border)]">25/day FREE</span>
+              <span class="text-xs text-[var(--muted-foreground)] tabular">Auto = 2 cr</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-base font-black group-hover:text-sky-400 transition">Instagram AI Chat Manager</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">Auto-read DMs, Lead Score detection, aur smart Hinglish/Hindi/English replies.</p>
+          </div>
+        </button>
+
+        <button type="button" data-nav="script" class="text-left p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-amber-400/70 transition cursor-pointer space-y-3 group">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-md" style="background: linear-gradient(135deg, #f59e0b, #ec4899);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--success)] border border-[var(--card-border)]">FREE Tool</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Live Voice</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-base font-black group-hover:text-sky-400 transition">AI Script &amp; Voice Studio</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">Viral Reel/YouTube scripts + hashtags banao aur live AI voiceover suno!</p>
+          </div>
+        </button>
+
+        <button type="button" data-nav="connect" class="text-left p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-sky-400/70 transition cursor-pointer space-y-3 group">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-md" style="background: linear-gradient(135deg, #475569, #3b82f6);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)]">SaaS Guide</span>
+          </div>
+          <div>
+            <div class="text-base font-black group-hover:text-sky-400 transition">Cloud API &amp; Launch Setup</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">Real video GPUs, Meta IG Webhooks, Supabase &amp; Razorpay UPI integration blueprint.</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Analytics Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-black">Usage Overview</h2>
+            <span id="dash-plan-tag" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)]">Free Starter</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <svg id="usage-donut" viewBox="0 0 120 120" class="w-28 h-28 shrink-0"></svg>
+            <div class="space-y-2 text-xs flex-1 min-w-0">
+              <div class="flex justify-between items-center"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#06b6d4;"></span>Creations</span><strong id="kpi-creations" class="tabular">0</strong></div>
+              <div class="flex justify-between items-center"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#10b981;"></span>IG Replies</span><strong id="kpi-ig-replies" class="tabular">0</strong></div>
+              <div class="flex justify-between items-center"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#8b5cf6;"></span>IG Free Left</span><strong id="kpi-ig-free" class="tabular">25</strong></div>
+              <div class="flex justify-between items-center"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#3b82f6;"></span>Credits Left</span><strong id="kpi-credits" class="tabular">500</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-black">Recent Activity &amp; Credits Log</h2>
+            <button type="button" data-nav="library" class="text-xs font-bold text-sky-400 hover:underline cursor-pointer">Open Library →</button>
+          </div>
+          <div id="dash-ledger" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: CLOUD VIDEO ==================== -->
+    <section id="view-video" class="hidden view-enter space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight">Cloud 1-Minute AI Video Studio</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Camera motion, music mood, Hindi/Hinglish voiceover &amp; subtitles ke saath full storyboard preview.</p>
+        </div>
+        <span id="video-cost-badge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] tabular">Cost: 120 credits</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="space-y-1">
+            <label class="text-xs font-bold">Video Topic / Prompt</label>
+            <textarea id="vid-prompt" rows="3" class="w-full p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs focus:outline-none focus:border-sky-400 resize-none">Ek cinematic 1-minute story: Bharat ka young creator Aether AI se apna startup aur Instagram brand 10x grow karta hai</textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Duration</label>
+              <select id="vid-duration" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="15">15 sec (FREE Preview)</option>
+                <option value="30">30 sec (60 cr)</option>
+                <option value="60" selected>60 sec HD (120 cr)</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Visual Style</label>
+              <select id="vid-style" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="aether">Aether Neon Sci-Fi</option>
+                <option value="cinematic">Cinematic 3D Gold</option>
+                <option value="anime">Anime Storyline</option>
+                <option value="documentary">Clean Documentary</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Camera Motion</label>
+              <select id="vid-camera" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="zoom">Smooth Push-In Zoom</option>
+                <option value="pan">Drone Horizon Pan</option>
+                <option value="orbit">Cosmic Orbit Drift</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Music Mood</label>
+              <select id="vid-music" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="Epic Synth">Epic Synthwave</option>
+                <option value="Desi Beat">Modern Desi Beat</option>
+                <option value="Lo-Fi Chill">Lo-Fi Focus</option>
+                <option value="Tech Pulse">Startup Tech Pulse</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Voiceover</label>
+              <select id="vid-voice" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="Hinglish">Hinglish (Aarav AI)</option>
+                <option value="Hindi">Hindi (Ananya AI)</option>
+                <option value="English">English (Studio Pro)</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Aspect Ratio</label>
+              <select id="vid-ratio" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="16:9">16:9 YouTube</option>
+                <option value="9:16">9:16 IG Reel</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Subtitle Look</label>
+              <select id="vid-substyle" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="neon">Cyan Neon Glow</option>
+                <option value="yellow">Bold Reel Yellow</option>
+                <option value="glass">Minimal Glass</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Resolution</label>
+              <select id="vid-res" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="1080p HD">1080p Full HD</option>
+                <option value="720p Fast">720p Fast Draft</option>
+                <option value="4K Pro">4K Ultra (+40 cr)</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="btn-gen-video" type="button" class="w-full py-2.5 rounded-xl font-black text-xs tracking-wide text-white aether-grad-bg hover:opacity-90 transition cursor-pointer shadow-lg">
+            Render Cloud Video
+          </button>
+
+          <div id="vid-progress-wrap" class="hidden p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span id="vid-stage-label">Initializing Aether Cloud GPU...</span>
+              <span id="vid-stage-pct" class="tabular">0%</span>
+            </div>
+            <div class="h-2 rounded-full bg-[var(--card)] overflow-hidden">
+              <div id="vid-stage-bar" class="h-full rounded-full aether-grad-bg transition-all duration-150" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3">
+          <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Aether Cloud Player</span>
+              <span id="vid-timer-readout" class="font-mono font-bold tabular">00:00 / 01:00</span>
+            </div>
+            <div class="w-full flex justify-center bg-[#040712] rounded-xl p-2 border border-sky-400/20">
+              <canvas id="video-canvas" class="rounded-lg max-w-full" style="width:100%; max-height:330px;"></canvas>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-vid-play" type="button" class="px-4 py-1.5 rounded-lg text-xs font-bold text-white aether-grad-bg cursor-pointer">Play Preview</button>
+              <button id="btn-vid-reset" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">Restart</button>
+              <span id="vid-meta-tag" class="ml-auto text-xs text-[var(--muted-foreground)]">1080p HD • Hinglish</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black">Timed Scene Storyboard</h3>
+              <span id="vid-scene-count" class="text-xs text-[var(--muted-foreground)] tabular">6 scenes</span>
+            </div>
+            <div id="vid-scenes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: AI PHOTO ==================== -->
+    <section id="view-photo" class="hidden view-enter space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight">AI Photo &amp; Poster Lab</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Single artwork FREE, 4x HD Pro batch = 20 cr. Click any image for full lightbox view.</p>
+        </div>
+        <span id="photo-cost-badge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] tabular">Cost: FREE (1 image)</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-4 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <label class="font-bold">Image Prompt</label>
+              <button id="btn-enhance-prompt" type="button" class="text-xs font-bold text-sky-400 hover:underline cursor-pointer">✨ Enhance</button>
+            </div>
+            <textarea id="photo-prompt" rows="3" class="w-full p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] focus:outline-none focus:border-sky-400 resize-none">Futuristic Mumbai skyline at midnight with glowing cyan and violet neon bridges over ocean</textarea>
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold text-[var(--muted-foreground)]">Art Style</label>
+            <select id="photo-style" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <option value="mumbai">Mumbai Cyberpunk Neon</option>
+              <option value="himalaya">Himalayan Golden Sunrise</option>
+              <option value="cosmic">Aether Cosmic Nebula</option>
+              <option value="product">Luxury Studio Product Ad</option>
+              <option value="royal">Royal Gold Festival Poster</option>
+              <option value="emerald">Minimal Emerald Sci-Fi</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Lighting</label>
+              <select id="photo-light" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="neon">Neon Rim Light</option>
+                <option value="golden">Golden Volumetric</option>
+                <option value="studio">Clean Softbox</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Aspect Ratio</label>
+              <select id="photo-ratio" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="16:9">16:9 Thumbnail</option>
+                <option value="1:1">1:1 IG Post</option>
+                <option value="9:16">9:16 Story / Reel</option>
+              </select>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold text-[var(--muted-foreground)]">Batch &amp; Quality</label>
+            <select id="photo-batch" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <option value="1">1 Photo — Aether Fast (FREE)</option>
+              <option value="4">4x Pro Batch — Ultra HD (20 cr)</option>
+            </select>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input id="photo-watermark-txt" type="checkbox" checked class="accent-sky-500" />
+            <span>Show prompt caption bar on poster</span>
+          </label>
+          <button id="btn-gen-photo" type="button" class="w-full py-2.5 rounded-xl font-black tracking-wide text-white aether-grad-bg hover:opacity-90 transition cursor-pointer shadow-lg">
+            Generate AI Artwork
+          </button>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button type="button" class="photo-chip px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] cursor-pointer hover:border-sky-400">Diwali royal neon banner</button>
+            <button type="button" class="photo-chip px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] cursor-pointer hover:border-sky-400">Sneaker luxury ad</button>
+            <button type="button" class="photo-chip px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] cursor-pointer hover:border-sky-400">Tech podcast cover</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black">Generated Gallery</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">Click any image to zoom &amp; download</span>
+          </div>
+          <div id="photo-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: MOTION GRAPHICS ==================== -->
+    <section id="view-motion" class="hidden view-enter space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight">Motion Graphics Video Maker</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Aether AI <strong>Logo Intro Reveal</strong> ke saath live 60fps Canvas animation aur direct <strong>.webm video export</strong>!</p>
+        </div>
+        <span id="mg-cost-badge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)]">Export: FREE (Basic)</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-4 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
+          <div class="space-y-1">
+            <label class="font-semibold text-[var(--muted-foreground)]">Template</label>
+            <select id="mg-template" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <option value="logo_intro" selected>Aether Logo Intro Reveal (FREE)</option>
+              <option value="kinetic">Kinetic Title Reel (FREE)</option>
+              <option value="promo">Product Launch Card (PRO • 25 cr)</option>
+              <option value="stats">Animated Stats Counter (PRO • 25 cr)</option>
+              <option value="cta">Follow / Subscribe Outro (FREE)</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold text-[var(--muted-foreground)]">Headline</label>
+            <input id="mg-title" type="text" value="AETHER AI.INDIA" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold text-[var(--muted-foreground)]">Tagline / Subtext</label>
+            <input id="mg-sub" type="text" value="भारत की सोच, भविष्य की तकनीक" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Backdrop FX</label>
+              <select id="mg-bg" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="particles">Cosmic Particles</option>
+                <option value="grid">Cyber Perspective Grid</option>
+                <option value="aurora">Aurora Glow Waves</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Aspect Ratio</label>
+              <select id="mg-ratio" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="16:9">16:9 Landscape</option>
+                <option value="9:16">9:16 Reel / Shorts</option>
+                <option value="1:1">1:1 Square</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Accent Color</label>
+              <input id="mg-color" type="color" value="#00e5ff" class="w-full h-9 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer p-0.5" />
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Duration</label>
+              <select id="mg-duration" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="5">5 seconds</option>
+                <option value="8" selected>8 seconds</option>
+                <option value="12">12 seconds</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button id="btn-mg-replay" type="button" class="flex-1 py-2 rounded-xl font-bold border border-[var(--border)] bg-[var(--content)] cursor-pointer">Replay</button>
+            <button id="btn-mg-export" type="button" class="flex-1 py-2 rounded-xl font-black text-white aether-grad-bg cursor-pointer hover:opacity-90">Export .webm</button>
+          </div>
+          <div id="mg-export-status" class="hidden font-semibold text-center p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"></div>
+        </div>
+
+        <div class="lg:col-span-8 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col items-center justify-center gap-3">
+          <div class="w-full flex justify-center bg-[#040712] rounded-xl p-2 border border-sky-400/20">
+            <canvas id="motion-canvas" width="720" height="405" class="rounded-lg max-w-full" style="max-height:380px;"></canvas>
+          </div>
+          <div class="w-full flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>Includes live Aether AI emblem animation</span>
+            <span id="mg-time-label" class="font-mono font-bold tabular">0.0s / 8.0s</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: INSTAGRAM AI CHAT ==================== -->
+    <section id="view-instagram" class="hidden view-enter space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight">Instagram AI Chat Manager</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">DM padhkar intent &amp; lead score nikalega aur smart Hinglish / Hindi / English jawab khud bhejega.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-ig-sim-dm" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold hover:border-sky-400 cursor-pointer">+ Simulate New DM</button>
+          <button id="btn-ig-autopilot" type="button" class="px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer text-white bg-[var(--success)]">Auto-Pilot: ON</button>
+        </div>
+      </div>
+
+      <!-- Automation Rules + Brand Knowledge -->
+      <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
+          <div class="space-y-1">
+            <label class="font-semibold text-[var(--muted-foreground)]">Brand Name</label>
+            <input id="ig-brand" type="text" value="aether ai.india Store" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold text-[var(--muted-foreground)]">Reply Tone</label>
+            <select id="ig-tone" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <option value="hinglish">Friendly Hinglish</option>
+              <option value="hindi">Warm Hindi</option>
+              <option value="english">Pro English</option>
+              <option value="sales">Sales Closer (CTA)</option>
+            </select>
+          </div>
+          <div class="space-y-1 md:col-span-2">
+            <label class="font-semibold text-[var(--muted-foreground)]">AI Knowledge Base (Prices, Offers, COD, Collab Mail)</label>
+            <input id="ig-kb" type="text" value="Plans ₹0 se start • Pro ₹499/mo • 500 Free Credits • Collab: team@aetherai.india • Link in bio" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 pt-1 border-t border-[var(--card-border)]">
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked class="accent-cyan-500" /> Auto-reply Price DMs</label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked class="accent-cyan-500" /> Reel Comment → DM</label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked class="accent-cyan-500" /> Story Mention Thanks</label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked class="accent-cyan-500" /> Collab Lead Tagging</label>
+        </div>
+      </div>
+
+      <!-- Inbox Split View -->
+      <div class="grid grid-cols-1 md:grid-cols-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden min-h-[430px]">
+        <div id="ig-list-pane" class="border-b md:border-b-0 md:border-r border-[var(--border)] p-2 space-y-1 max-h-[450px] overflow-y-auto"></div>
+        <div class="md:col-span-2 flex flex-col max-h-[460px]">
+          <div class="p-3 border-b border-[var(--border)] flex items-center justify-between gap-2 bg-[var(--content)]">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="ig-active-avatar" class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-black text-white shrink-0">R</div>
+              <div class="min-w-0">
+                <div id="ig-active-name" class="text-xs font-black truncate">@rohit_sharma</div>
+                <div id="ig-active-meta" class="text-xs text-[var(--muted-foreground)] truncate">Price Inquiry • 🔥 Hot Lead</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btn-ig-ai-reply" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white aether-grad-bg cursor-pointer hover:opacity-90">AI Read &amp; Reply</button>
+            </div>
+          </div>
+          <div id="ig-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 text-xs"></div>
+          <form id="ig-manual-form" class="p-2.5 border-t border-[var(--border)] flex gap-2">
+            <input id="ig-manual-input" type="text" placeholder="Type manual message or let Aether AI answer..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs focus:outline-none focus:border-sky-400" />
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--content)] cursor-pointer">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: AI SCRIPT & VOICE ==================== -->
+    <section id="view-script" class="hidden view-enter space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight">AI Script &amp; Voiceover Studio</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Free viral Reel / YouTube script generator + browser live AI Voiceover player.</p>
+        </div>
+        <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--success)]">100% FREE</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
+          <div class="space-y-1">
+            <label class="font-bold">Video Topic</label>
+            <input id="sc-topic" type="text" value="Top 3 AI tools jo Indian creators ka time 10x bacha sakte hain" class="w-full p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Format</label>
+              <select id="sc-format" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="reel">IG Reel / Shorts (60s)</option>
+                <option value="youtube">YouTube Explainer</option>
+                <option value="ad">Product Ad Copy</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold text-[var(--muted-foreground)]">Language</label>
+              <select id="sc-lang" class="w-full p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <option value="Hinglish">Hinglish</option>
+                <option value="Hindi">Hindi</option>
+                <option value="English">English</option>
+              </select>
+            </div>
+          </div>
+          <button id="btn-gen-script" type="button" class="w-full py-2.5 rounded-xl font-black text-white aether-grad-bg cursor-pointer hover:opacity-90">Generate Viral Script</button>
+
+          <div class="pt-2 border-t border-[var(--card-border)] space-y-2">
+            <div class="font-bold">Voiceover Playback Controls</div>
+            <label class="flex items-center justify-between gap-2">
+              <span class="text-[var(--muted-foreground)]">Speed</span>
+              <input id="sc-rate" type="range" min="0.8" max="1.35" step="0.05" value="1" class="accent-cyan-500 w-36" />
+              <span id="sc-rate-val" class="tabular font-mono">1.0x</span>
+            </label>
+            <div class="flex gap-2">
+              <button id="btn-voice-play" type="button" class="flex-1 py-2 rounded-xl font-bold border border-[var(--border)] bg-[var(--content)] cursor-pointer hover:border-sky-400">🔊 Listen Voice</button>
+              <button id="btn-voice-stop" type="button" class="px-4 py-2 rounded-xl font-bold border border-[var(--border)] bg-[var(--content)] cursor-pointer">Stop</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black">Generated Script &amp; Hashtags</h3>
+            <button id="btn-copy-script" type="button" class="text-xs font-bold text-sky-400 hover:underline cursor-pointer">Copy Script</button>
+          </div>
+          <textarea id="sc-output" rows="10" class="w-full p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs leading-relaxed focus:outline-none"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: PRICING & CREDITS ==================== -->
+    <section id="view-pricing" class="hidden view-enter space-y-5">
+      <div class="text-center max-w-xl mx-auto space-y-1.5">
+        <div class="text-xs font-bold uppercase tracking-widest text-sky-400">aether ai.india • Freemium Model</div>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight">500 Free Credits Se Shuru Karo</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">Roz ke basic tools FREE, heavy cloud GPU &amp; unlimited IG automation credit-based plans par.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">Free Starter</div>
+            <div class="text-3xl font-black mt-1 tabular">₹0 <span class="text-xs font-medium text-[var(--muted-foreground)]">/ month</span></div>
+          </div>
+          <ul class="space-y-2 text-xs text-[var(--muted-foreground)] flex-1">
+            <li>✅ 500 Free Starter Credits</li>
+            <li>✅ 15s Cloud Video Preview (FREE)</li>
+            <li>✅ 1x AI Photo Gen (FREE)</li>
+            <li>✅ Logo Intro &amp; Basic Motion GFX</li>
+            <li>✅ 25 IG Auto-Replies / day + Script Tool</li>
+          </ul>
+          <button type="button" data-plan="free" class="plan-btn w-full py-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--content)] cursor-pointer">Starter Plan</button>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[var(--card)] aether-glow-border flex flex-col gap-4 relative">
+          <span class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full text-xs font-black text-white aether-grad-bg">BEST VALUE</span>
+          <div>
+            <div class="text-xs font-bold uppercase text-sky-400">Creator Pro</div>
+            <div class="text-3xl font-black mt-1 tabular">₹499 <span class="text-xs font-medium text-[var(--muted-foreground)]">/ month</span></div>
+          </div>
+          <ul class="space-y-2 text-xs flex-1">
+            <li>✅ <strong>3,000 Credits / month</strong></li>
+            <li>✅ Full 1-Min 1080p Cloud Videos (No watermark)</li>
+            <li>✅ 4x Pro Ultra HD Photo Batches</li>
+            <li>✅ All Pro Motion Graphics Templates</li>
+            <li>✅ Smart IG Auto-Pilot + Lead Scoring</li>
+          </ul>
+          <button type="button" data-plan="pro" class="plan-btn w-full py-2.5 rounded-xl text-xs font-black text-white aether-grad-bg cursor-pointer hover:opacity-90">Activate Pro (Demo +3,000 cr)</button>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">Agency Max</div>
+            <div class="text-3xl font-black mt-1 tabular">₹1,499 <span class="text-xs font-medium text-[var(--muted-foreground)]">/ month</span></div>
+          </div>
+          <ul class="space-y-2 text-xs text-[var(--muted-foreground)] flex-1">
+            <li>✅ <strong>12,000 Credits / month</strong></li>
+            <li>✅ 4K Priority Cloud GPU Queue</li>
+            <li>✅ Multi-Account Instagram Bots</li>
+            <li>✅ Custom Brand Voice &amp; API Access</li>
+            <li>✅ Dedicated Support (India IST)</li>
+          </ul>
+          <button type="button" data-plan="agency" class="plan-btn w-full py-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--content)] hover:border-sky-400 cursor-pointer">Activate Max (Demo +12,000 cr)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="text-sm font-black">One-Time Credit Packs (Demo)</div>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <button type="button" data-topup="500" class="topup-btn p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-cyan-400 text-center cursor-pointer"><div class="font-black">+500 cr</div><div class="text-[var(--muted-foreground)]">₹149</div></button>
+            <button type="button" data-topup="2000" class="topup-btn p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-cyan-400 text-center cursor-pointer"><div class="font-black">+2,000 cr</div><div class="text-[var(--muted-foreground)]">₹449</div></button>
+            <button type="button" data-topup="5000" class="topup-btn p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-cyan-400 text-center cursor-pointer"><div class="font-black">+5,000 cr</div><div class="text-[var(--muted-foreground)]">₹999</div></button>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-sm font-black">Refer &amp; Earn Free Credits</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">Har friend invite par <strong>+100 Free Credits</strong> pao (code: <code class="font-mono font-bold text-sky-400">AETHER100</code>).</p>
+          </div>
+          <button id="btn-claim-ref" type="button" class="w-full py-2 rounded-xl text-xs font-bold border border-sky-400/40 bg-[var(--content)] hover:border-sky-400 cursor-pointer">
+            Claim Demo Referral Bonus (+100 cr)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: LIBRARY ==================== -->
+    <section id="view-library" class="hidden view-enter space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight">Library &amp; Credits Ledger</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Filter saved creations and audit every credit transaction.</p>
+        </div>
+        <button id="btn-reset-demo" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--error)] cursor-pointer">Reset to 500 Free Credits</button>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-black">Saved Creations</h3>
+            <div id="lib-filters" class="flex gap-1 text-xs">
+              <button type="button" data-filter="All" class="lib-f px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">All</button>
+              <button type="button" data-filter="Cloud Video" class="lib-f px-2.5 py-1 rounded-lg bg-[var(--content)] cursor-pointer">Video</button>
+              <button type="button" data-filter="AI Photo" class="lib-f px-2.5 py-1 rounded-lg bg-[var(--content)] cursor-pointer">Photo</button>
+              <button type="button" data-filter="Motion Graphic" class="lib-f px-2.5 py-1 rounded-lg bg-[var(--content)] cursor-pointer">Motion</button>
+            </div>
+          </div>
+          <div id="lib-creations" class="space-y-2 text-xs max-h-[380px] overflow-y-auto"></div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h3 class="text-sm font-black">Credits Transaction Log</h3>
+          <div id="lib-ledger" class="space-y-2 text-xs max-h-[380px] overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: API CONNECT ==================== -->
+    <section id="view-connect" class="hidden view-enter space-y-4">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight">aether ai.india — Real Cloud Launch Blueprint</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">Live SaaS launch ke liye 5 backend pieces connect karne honge:</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+          <div class="font-black text-sm">1. Cloud 1-Min Video Pipeline</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">Async queue (Redis / Cloud Tasks) + Veo / Runway / Kling API + Hindi/English TTS + <strong>FFmpeg</strong> stitcher se 60s MP4 cloud storage (GCS/S3) par deliver karo.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+          <div class="font-black text-sm">2. AI Photo Generation API</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">Imagen / Flux / SDXL server-side endpoints with atomic credit deduction aur prompt safety filtering.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+          <div class="font-black text-sm">3. Motion Graphics Render Farm</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>Remotion</strong> / headless Canvas + FFmpeg worker se crisp 1080×1920 60fps MP4 exports.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+          <div class="font-black text-sm">4. Real Instagram DM Auto-Pilot</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>Meta Instagram Graph API + Webhooks</strong> (Creator/Business account + App Review) → LLM intent classifier → instant auto-reply.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-1.5 md:col-span-2">
+          <div class="font-black text-sm">5. Auth, Credits DB &amp; Razorpay India Payments</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>Supabase / Firebase Auth</strong> (Google + Phone OTP) + PostgreSQL immutable credits ledger + <strong>Razorpay</strong> UPI/Card subscriptions &amp; webhooks.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const LOGO_ICON_SRC = 'data:image/webp;base64,UklGRogNAABXRUJQVlA4IHwNAAAQQACdASqgAKAAPjEWiUMiISEUq1VMIAMEsQHYDmZg/VakdQ402e8f2r9Kewfwq6s+kD4COY/9p9yvbg8wf9XuoX5jP2y9VP0n+gX/Iv711uXoAfuF6bH7t/Cr+0v7Sez9VF/s/9rmj/yv5c8W/AC9j7gUyA5pNJNoCfoX1jf8T/3f6X8QPc39Uf+f1d/+f65HsJ9C02O3P7O+fkzKnUohQNUgVWWS24XsWDpt74auuBu51tBoInQer9pJmjX3cLF9akN4qBNxHc5wOu9nxMQDqbUmBjaFbJ31dRkLEA5f5VeIuMoU7k9a37bEnyR3TIWNylfzwdPorCxwl0fC498qz+AjqIWCxckvQOuzd+7Ov029i8lfUFT78Sm9Y12F3iR5olYniTZ3duD9qRHe9W2Z1eB2cSTK+keSXl6DjY5tMAixu8B8kMct+0/P/SYVniQE+Uqw1qpBXKr3AXHperZzSvWBKqzsa6W7BqrEeLISngm/+dqoyEKG7T5lTnNxIEY4fTjWG2tF2qoHKgLTFww3WMpM/W5QCWauT6N5D4iB30HiNjcbNHnrFdKSUwy2roRErgNKRvjOn2WPSaU8LkVJNSE9I5dqE2w0toJ3PGJh9lwpFDgZCAZttqydkbHq7+zf5FD8669H8gE7ATVJoNXe5MCHwwG7FvLx+T3f/it+A/l1TO1BWvP0EAD+/tWOXFzOIl0DEvrRuKY5+B/SpMMxFwvjrQb57QSmDbgxsW45TWv71SV5HI5onjh58MzdbZr5QEHmDB7G0tSmACkyZaKoWly/zYa8PKF/RsPDZW7uL7mq/3M6b6wf4nDa0gPw0ph8cjydyEj4yezV6f/5cbib2ruLuF/H39aOp/du47r2QUAIJ1CyWHQ/hP/JXHLewj/CEqZHc6QNr90shAi4ZdYgG23zCGKcE02emggcCjOL/9tp31Iv4sju+X0Kir6GbH9vG3gwzmdJHWpvceQClD3bA23sM90+4J5kys/XY5wqyz6y25snne54GW3gfhMteBH/yJkm/TkDTAWHf1H8yHnBCU7pKbXtWiOL0ok2XdJf+MRoJHq+W3gXZje+lgl9iMwdcqmDX2v9kKdk3lPMfSEQZlV4ITVYiE62YU5Yez4bdEaZRkZL1X+jfcdbYIWF7qQ8OM24AXHR9XDWibcR/FeTF2WZIbr+5Z7cR8QPFR7PY5L0qUQnO3HPV+DrXx447ztldUPvrlEYy8x4l2LBvL4qIHVRhIvEQM6xgpHqjxRGvmfbbejUB6kpEXU9xq1DHGRXEoqQJRSL2ZOg3dHK65WXHSTfpkoBujysuh7tXwPezAy7/4lddPlyqB38Tr+S5yXPdySLe8PtQywqrqFFdJPKo9broCm7ncMlajkOQJEmif5WoApqvlZ7dzOqdaKPAe7c+ITybKsEeUIJPzXhrTIl5Ey2edf53mAX1EbVDOG7+WsYrUsFMXm25pDE8sdnEwoVx5/vFPziW1Rf/O72pcOghJH/uN+qQ61pWgcaQd8dDD8KNwfm/Hz4SXBtiq4MKiaZO6DOpIR4mu71BWHN1VbYove3Tjkyckq3fFGp5FSgb7q+C0lbomTh869mj9nE5BIJXc28Ca0jiwrkGRc5L/XH5uDjDqmlowjw9Wl0cFIY7dwJS6CFeSQrTHqDqtYrw/QTROmQamlhAx/O2YCvqefmnv7e7W3xFfDwCvCZmCDMRcnmklyxUpu9NxlqE10grK1KjxXZdGya9hR5QLO+tPDOHcgeByW5drzOt9xYX4hkSYprTYq9+q2u2u8jdP37S0eRimfcMxTSPb1hISmGr+/6AwK/Lk1ff1vy/zyZMd1o3XubJcLLQVD3pzEl6ddw6UdYXIBX8i6OiAAeUT3Z+50mQLUNPkrT04RC13s72VeRJuhUCtzaWOmGbhh5xA+fAXU458bqVQt7lY5NShld9KQW3jELN+j/iX558WL3KcQIJXpoY7kMB7mp8k+H+17jwuoT2UjJ56DjT2rAI1lXZB6UA1gXjD6MMIDp8tEdq+wD89VQkoKv4bWGDAk/B6NAvn/bzluw0f3N3abGIMzjr+0LU/vuC1tjiGENRAdf1lz/esUTl3Z6bOJHGIPyzQnnWiDaX05NN0GaPLTHATuDnMgEQSInLDyC+3CWhaa0cyq6E4fFBQ6KMu2bH43FfXh/0ur3Dac4SfeHDhGvIi/1oXD01uJ4cQs9AEsdmLgnP0ltrcqfshGqMgmqEhwBwXZfneq9qrLJkxgWbEzzauewqDj3Mt0n0CRuKYyvzQLLeWVJUIWVkjDZSJAInUm3j2QAC3ZmhRJXxS+uJhaNRyzy/xM6sZ5N2qIXCoR33XiHHKDnzsZViUTpXQ3AHzm/Hg6aJSQFj29O+5rB4tbsuJKpqwYm1cva+PtSU5j8cFsfIHdQJ82XjV5vf/nk6hn6PCtoatFvnI+9SLFVjrIUZX3KwfI1BJejC8utiDNd/1gcTmmv1hxpk7Hs68r8t1IERo9m6FkIynxEWf2bktdPsD3wAiSANWgV7nl1eJhqPBb+uaNVOYyhAx67OxONGVs6nnVam6ohpnP1IFcaEiHsOlQ54U8+J3Xo3lSga6wlcwIX9jn9/DhyzXTSPL/JId+N6F90nmIqYFP+NWj5vl9+rTAeBvuC5CMi7UoYtdEiu9LG7N5hh4OhwiWtXAnj85sNf1LjZz/jij/pTJ24zfrn88VBfNdBwEkGRrlP8y18SpeNXq6yRP4I2BWtfzz3T9vVBn3mKYmu8O5VGg7o/H1MgtkeQB3dQ6QuVym38qhlnun7UNwuL74PSR2KzUAfybAD4dZOO66Zv/+h033GyP6j0fPos6pxK0zN99BWXKnn46TEJNj3rN0/ohEKy/CMj8IZl5xZQdTwazmL38vttkY1A0y27AUKrGY81yBwFOT5ufEN2USDlZ+DU2mqmOXh2W6duMJdw4CQ3PN+UYbllhhAu1BaJln3CyK+eKhxhJHFo6D6HX6va7MOEVr39yt6BQ7gkdWbNATQjsubC36s/k9uu3cFHH9/v5IB00p1vdv8lJmMMh+MxlC5/p8ODBxsvsfyXUrgSt5qAC6kIym+soOy30eSiFEaDqdSXT1hYqBV2T45GbN27dOFpXjK/3cpPda/EC8YRlgST0AaYc0u97dLT6leXdsV/Gh4U8tB5QWxhgTjPCjpcNi8GxD9Q5uM8UR5/jWm4jOKs+r9N8Q/JlfypFRiYKPg3TGz9NTUJ+UrXxggfMntkWBFmoQdR6FHF7xc2MtIAZubY1qnzERdaUJU/MH5bIamey0CRQSe6i8dpt+rteHAx7NYxy4WnfGaV4gK+UZUNRh8RUybyvWXQdb7wiETbCo4pyG0rKIvTGInLaX4sBQx1G7cON66DDPp/FeTor/6rot9D9Y3scZ0LWxrb0EwkWBPy1m/o8g8h/VXg7zNicrzRhFU0/J/x/kwNrQTuz0mONVWSJT/FJBU7Jk1zrmVV++bMyAB1tR0jslhzlCG1VI0lDd6RLPdr4Q+/qjTO5B3UJd3iAQsReT/jVJrMLoW03kYS3v7l8U44INJd4FVd0X2ttLirN2+NLNWa5795KzrXImqjN/PWC20ciLPPnHEv8hvHtijpVWd5CmgzUYTwCPYaYIkXJwWuVsVxpS+88nkix0ROoiNN2v/mOvnlCywQRZw2enduaH4XkGwTya1zgRH1nPPA9dNfTz6rkm3Lxu2Z2XXHuv48WEHvJ233pRMro33PjBJKJWuVfUqBnqNq0mWbwb2D+zQJKt889w3Uqu+AJMX35v3yJscN/rXc1RnfRlvdgRvU6SwMOkqp3ly9D0BjQLShwqYNMjrIOUubvoxGY4vW1QeXLoH6bkMJCcCmY90yyC5xU8M9ievto8QctqxxkAy7Irq1dXW3lViVx5q6qh33Adm1bsb7k/XDPw1p1gcNNuTfZxBEJSEdDRDNG8FJLzztjc2kPkNIDOJBnYzJ2xKd9pvghYawBDP1qB/NK5Ip7/q+amkRmI9FX6sfO5mWPGIltnHbgvmS3icFJmQLzMWEOa2lqdoZaZVeKWN1EBhMEkfBzDK21YIgabSvDiJs2FSVScSEE6stYLMTd3v71rH6Quq/xV7lxZfReRsPJBC/pX3TQaDnMBMinwzouR4qU5PQtVhf+lgJqnBpm6YIF0JLpvlDf/sLRymn5DIGbHkeM9kNechggfoazi8MhFHotZAtUS/w3mw1Uact3s1n5GpiXz5GIXZa+pNl3h7InxFtb3vQpwCTyr+kNOvM6TMKsGB9+f8n9OcWVIzTI9JXB43sf9r4JYOWPog6gycJqjplzffpcepQx8awfsfTY+v2wuMqJ/MJ/6aV4k5RZK3rpriaxoHerkgoqxBWbY1S6h+ArQFgT7oPJWbWYh2H8Z5v2+qUga9eRQ7QZpjA+vhiEhB4f3YXR1gRv6ijNZPuAfIKWAD1xtC/QiZDcVyc+Ph1GWmkvdocXNSUXa9ZczT1Q9X0EE6L8rXpCOC/LcCo9FtVHoSohs8Uh/x/R+mjOfZRNhBP8uVQcVffpfM/MBQtA46F1kEEscGZE34VWnbOc9zKyFT3faXLr6Vt2mlJJRFhYsQ4PWznmLf50wAAA==';
+  const LOGO_FULL_SRC = 'data:image/webp;base64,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';
+
+  // Preload logo into Image for Motion Graphics Logo Reveal
+  const mgLogoImg = new Image();
+  mgLogoImg.src = LOGO_ICON_SRC;
+
+  const STORE_KEY = 'aether_ai_india_v2';
+  const NAV_ITEMS = [
+    { id: 'dashboard', label: 'Home' },
+    { id: 'video', label: 'Cloud Video' },
+    { id: 'photo', label: 'AI Photos' },
+    { id: 'motion', label: 'Motion GFX' },
+    { id: 'instagram', label: 'IG Chat AI' },
+    { id: 'script', label: 'Script & Voice' },
+    { id: 'library', label: 'Library' },
+    { id: 'pricing', label: 'Plans & Credits' },
+    { id: 'connect', label: 'API Setup' },
+  ];
+
+  const DEFAULT_CHATS = [
+    {
+      id: 'c1', handle: '@rohit_sharma', name: 'Rohit Sharma', color: '#06b6d4', unread: true,
+      intent: 'Price Inquiry', lead: 'HOT 92%',
+      messages: [{ from: 'user', text: 'Bhai aapke AI app ka Pro plan kitne ka hai? UPI se pay kar sakta hoon?', time: '2m ago' }]
+    },
+    {
+      id: 'c2', handle: '@ananya.reels', name: 'Ananya Verma', color: '#8b5cf6', unread: true,
+      intent: 'Brand Collab', lead: 'COLLAB 88%',
+      messages: [{ from: 'user', text: 'Hi Aether team! I have 95k tech/creator followers. Want to collaborate on a launch reel!', time: '14m ago' }]
+    },
+    {
+      id: 'c3', handle: '@aman_k24', name: 'Aman Kumar', color: '#3b82f6', unread: false,
+      intent: 'Order Support', lead: 'SUPPORT',
+      messages: [{ from: 'user', text: 'Sir mera credit pack abhi reflect nahi hua, payment ID #AE4821 check karo please.', time: '48m ago' }]
+    },
+    {
+      id: 'c4', handle: '@neha.studio', name: 'Neha Patel', color: '#10b981', unread: true,
+      intent: 'Discount Query', lead: 'WARM 76%',
+      messages: [{ from: 'user', text: 'Referral bonus ya koi festival coupon code milega kya?', time: '2h ago' }]
+    }
+  ];
+
+  const SAMPLE_DMS = [
+    { handle: '@vikas_tech', name: 'Vikas Yadav', color: '#0ea5e9', text: 'Bro 1-minute HD video kitne credits ka hai? 500 free credits sach mein milte hain?' },
+    { handle: '@priya_vlogs', name: 'Priya Singh', color: '#a855f7', text: 'Hello! Mujhe Instagram DM bot apni boutique shop ke liye lagwana hai, price batao?' },
+    { handle: '@kabir_editz', name: 'Kabir Mehta', color: '#14b8a6', text: 'Motion graphics mein apna logo intro ban sakta hai kya?' },
+    { handle: '@sneha.agency', name: 'Sneha Joshi', color: '#f43f5e', text: 'Agency Max plan mein multi-account IG auto-reply milega? Link bhejo please!' },
+  ];
+
+  function freshState() {
+    return {
+      credits: 500,
+      creditCap: 500,
+      plan: 'free',
+      igFreeLeft: 25,
+      igRepliesSent: 0,
+      autoPilot: true,
+      activeTab: 'dashboard',
+      activeChatId: 'c1',
+      libFilter: 'All',
+      creations: [],
+      ledger: [{ id: 1, label: 'aether ai.india Welcome Bonus', delta: +500, time: 'Just now' }],
+      chats: JSON.parse(JSON.stringify(DEFAULT_CHATS)),
+    };
+  }
+
+  let state = freshState();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (saved && typeof saved.credits === 'number') state = Object.assign(freshState(), saved);
+  } catch (_) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const nowLabel = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  let toastTimer = null;
+  function showToast(msg, type = 'success') {
+    document.getElementById('toast-msg').textContent = msg;
+    document.getElementById('toast-dot').style.background = type === 'error' ? 'var(--error)' : 'var(--success)';
+    const el = document.getElementById('toast');
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+  }
+
+  function spendCredits(amount, label) {
+    if (amount <= 0) {
+      state.ledger.unshift({ id: Date.now(), label: `${label} (FREE)`, delta: 0, time: nowLabel() });
+      saveState(); syncChrome(); return true;
+    }
+    if (state.credits < amount) {
+      showToast(`Credits kam hain! ${amount} cr chahiye. Plans tab se add karo.`, 'error');
+      return false;
+    }
+    state.credits -= amount;
+    state.ledger.unshift({ id: Date.now(), label, delta: -amount, time: nowLabel() });
+    if (state.ledger.length > 45) state.ledger.length = 45;
+    saveState(); syncChrome(); return true;
+  }
+
+  function addCredits(amount, label) {
+    state.credits += amount;
+    if (state.credits > state.creditCap) state.creditCap = state.credits;
+    state.ledger.unshift({ id: Date.now(), label, delta: +amount, time: nowLabel() });
+    saveState(); syncChrome();
+  }
+
+  // ==================== NAV & CHROME ====================
+  const topNav = document.getElementById('top-nav');
+  function buildNav() {
+    topNav.innerHTML = '';
+    for (const item of NAV_ITEMS) {
+      const active = state.activeTab === item.id;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+        active
+          ? 'text-white aether-grad-bg shadow-sm'
+          : 'bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)] hover:text-[var(--foreground)] hover:border-sky-400/50'
+      }`;
+      b.textContent = item.label;
+      b.addEventListener('click', () => goTab(item.id));
+      topNav.appendChild(b);
+    }
+  }
+
+  function goTab(id) {
+    state.activeTab = id;
+    saveState();
+    for (const item of NAV_ITEMS) {
+      const sec = document.getElementById(`view-${item.id}`);
+      if (sec) sec.classList.toggle('hidden', item.id !== id);
+    }
+    buildNav();
+    syncChrome();
+    if (id === 'video') drawVideoFrame();
+    if (id === 'motion') drawMotionFrame(mgTime);
+    if (id === 'instagram') renderInstagram();
+    if (id === 'library') renderLibrary();
+  }
+
+  document.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => goTab(el.dataset.nav)));
+
+  document.getElementById('quick-go-video').addEventListener('click', () => {
+    const q = document.getElementById('quick-prompt').value.trim();
+    if (q) document.getElementById('vid-prompt').value = q;
+    goTab('video');
+  });
+  document.getElementById('quick-go-photo').addEventListener('click', () => {
+    const q = document.getElementById('quick-prompt').value.trim();
+    if (q) document.getElementById('photo-prompt').value = q;
+    goTab('photo');
+  });
+
+  function drawDonut() {
+    const svg = document.getElementById('usage-donut');
+    const vals = [
+      { v: Math.max(1, state.creations.length * 12), c: '#06b6d4' },
+      { v: Math.max(1, state.igRepliesSent * 8), c: '#10b981' },
+      { v: Math.max(2, state.igFreeLeft * 2), c: '#8b5cf6' },
+      { v: Math.max(5, Math.min(120, state.credits / 8)), c: '#3b82f6' },
+    ];
+    const total = vals.reduce((a, b) => a + b.v, 0);
+    const r = 42, circ = 2 * Math.PI * r;
+    let offset = 0;
+    const circles = vals.map(seg => {
+      const len = (seg.v / total) * circ;
+      const out = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${seg.c}" stroke-width="14" stroke-dasharray="${len} ${circ - len}" stroke-dashoffset="${-offset}" transform="rotate(-90 60 60)" stroke-linecap="butt" />`;
+      offset += len;
+      return out;
+    }).join('');
+    svg.innerHTML = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--content)" stroke-width="14"/>${circles}<text x="60" y="57" text-anchor="middle" fill="var(--foreground)" font-size="14" font-weight="900">${state.creations.length + state.igRepliesSent}</text><text x="60" y="72" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="600">Tasks</text>`;
+  }
+
+  function syncChrome() {
+    const pShort = { free: 'FREE', pro: 'PRO', agency: 'MAX' }[state.plan] || 'FREE';
+    const pFull = { free: 'Free Starter', pro: 'Creator Pro', agency: 'Agency Max' }[state.plan] || 'Free Starter';
+    document.getElementById('top-credits').textContent = state.credits.toLocaleString();
+    document.getElementById('top-plan-pill').textContent = pShort;
+    document.getElementById('hero-credits').textContent = state.credits.toLocaleString();
+    document.getElementById('hero-cap').textContent = state.creditCap.toLocaleString();
+    document.getElementById('dash-plan-tag').textContent = pFull;
+    document.getElementById('kpi-credits').textContent = state.credits.toLocaleString();
+    document.getElementById('kpi-creations').textContent = state.creations.length;
+    document.getElementById('kpi-ig-replies').textContent = state.igRepliesSent;
+    document.getElementById('kpi-ig-free').textContent = state.igFreeLeft;
+    document.getElementById('hero-credit-bar').style.width = `${Math.max(0, Math.min(100, (state.credits / Math.max(1, state.creditCap)) * 100))}%`;
+
+    document.getElementById('dash-ledger').innerHTML = state.ledger.slice(0, 4).map(entry => `
+      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+        <div class="min-w-0">
+          <div class="font-semibold truncate">${escapeHtml(entry.label)}</div>
+          <div class="text-[var(--muted-foreground)]">${escapeHtml(entry.time)}</div>
+        </div>
+        <span class="font-black tabular shrink-0 ${entry.delta > 0 ? 'text-[var(--success)]' : entry.delta < 0 ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]'}">
+          ${entry.delta > 0 ? '+' : ''}${entry.delta} cr
+        </span>
+      </div>
+    `).join('');
+    drawDonut();
+  }
+
+  // ==================== CLOUD VIDEO STUDIO ====================
+  const vidCanvas = document.getElementById('video-canvas');
+  const vCtx = vidCanvas.getContext('2d');
+  const vidDurationEl = document.getElementById('vid-duration');
+  const vidStyleEl = document.getElementById('vid-style');
+  const vidRatioEl = document.getElementById('vid-ratio');
+  const vidPromptEl = document.getElementById('vid-prompt');
+  const vidVoiceEl = document.getElementById('vid-voice');
+  const vidCameraEl = document.getElementById('vid-camera');
+  const vidMusicEl = document.getElementById('vid-music');
+  const vidSubStyleEl = document.getElementById('vid-substyle');
+  const vidResEl = document.getElementById('vid-res');
+
+  let vidDuration = 60, vidPlaying = false, vidTime = 0, vidLastTs = 0, vidScenes = [];
+
+  const V_PALETTES = {
+    aether: ['#040714', '#0e2954', '#00e5ff', '#8b5cf6'],
+    cinematic: ['#0c0a09', '#451a03', '#f59e0b', '#fb7185'],
+    anime: ['#170f38', '#9d174d', '#38bdf8', '#fde047'],
+    documentary: ['#091518', '#115e59', '#5eead4', '#e2e8f0'],
+  };
+
+  function calcVideoCost() {
+    const d = Number(vidDurationEl.value);
+    const base = d === 15 ? 0 : d === 30 ? 60 : 120;
+    const extra = vidResEl.value === '4K Pro' ? 40 : 0;
+    return base + extra;
+  }
+  function updateVideoCostUI() {
+    const c = calcVideoCost();
+    document.getElementById('video-cost-badge').textContent = c === 0 ? 'Cost: FREE (15s Preview)' : `Cost: ${c} credits`;
+  }
+  vidDurationEl.addEventListener('change', updateVideoCostUI);
+  vidResEl.addEventListener('change', updateVideoCostUI);
+
+  function buildStoryboard(prompt, dur, voice) {
+    const clean = (prompt || 'Aether AI India Creator Vision').trim();
+    const snippet = clean.split(/\s+/).slice(0, 7).join(' ');
+    const count = dur === 15 ? 3 : dur === 30 ? 4 : 6;
+    const step = dur / count;
+    const arcs = [
+      { title: 'Opening Hook', cap: voice === 'English' ? `Imagine this: ${snippet}...` : `Sochiye: ${snippet}...` },
+      { title: 'The Challenge', cap: voice === 'English' ? 'Manual editing and replying to DMs wastes hours daily.' : 'Roz editing aur Instagram DM sambhalna kaafi mushkil tha.' },
+      { title: 'Aether AI Reveal', cap: voice === 'English' ? 'One futuristic Indian AI studio handles it all in seconds.' : 'Ab aether ai.india se video, photo aur chat sab kuch automatic!' },
+      { title: 'Creative Peak', cap: voice === 'English' ? 'Cinematic 1-min videos and motion graphics on autopilot.' : '1-minute cloud video aur motion graphics seedhe mobile/web se.' },
+      { title: 'Growth Engine', cap: voice === 'English' ? 'Instant smart replies convert followers into loyal buyers.' : 'Har IG DM ka smart Hinglish reply — ek bhi customer miss nahi!' },
+      { title: 'Call To Action', cap: voice === 'English' ? 'Start free today with 500 bonus credits!' : 'Aaj hi 500 Free Credits claim karo — aether ai.india!' },
+    ];
+    return Array.from({ length: count }, (_, i) => ({
+      idx: i + 1, start: Math.round(i * step), end: Math.round((i + 1) * step),
+      title: arcs[i].title, caption: arcs[i].cap,
+    }));
+  }
+
+  function renderScenes() {
+    document.getElementById('vid-scene-count').textContent = `${vidScenes.length} scenes`;
+    document.getElementById('vid-scenes').innerHTML = vidScenes.map(s => `
+      <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+        <div class="flex justify-between font-bold">
+          <span>${s.idx}. ${escapeHtml(s.title)}</span>
+          <span class="text-[var(--muted-foreground)] tabular">${fmtMMSS(s.start)}–${fmtMMSS(s.end)}</span>
+        </div>
+        <div class="text-[var(--muted-foreground)] leading-snug">${escapeHtml(s.caption)}</div>
+      </div>
+    `).join('');
+  }
+  const fmtMMSS = sec => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+
+  function wrapTxt(c, text, x, y, maxW, lh) {
+    const words = text.split(' '); let line = '', cy = y;
+    for (const w of words) {
+      const t = line ? `${line} ${w}` : w;
+      if (c.measureText(t).width > maxW && line) { c.fillText(line, x, cy); line = w; cy += lh; }
+      else line = t;
+    }
+    if (line) c.fillText(line, x, cy);
+  }
+
+  function drawVideoFrame() {
+    if (vidRatioEl.value === '9:16') { vidCanvas.width = 360; vidCanvas.height = 640; }
+    else { vidCanvas.width = 720; vidCanvas.height = 405; }
+    const W = vidCanvas.width, H = vidCanvas.height;
+    const pal = V_PALETTES[vidStyleEl.value] || V_PALETTES.aether;
+    const sc = vidScenes.find(s => vidTime >= s.start && vidTime < s.end) || vidScenes[vidScenes.length - 1] || { idx: 1, start: 0, end: 10, title: 'Opening Hook', caption: 'Ready to render' };
+    const lt = Math.max(0, (vidTime - sc.start) / Math.max(1, sc.end - sc.start));
+
+    const bg = vCtx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, pal[0]); bg.addColorStop(0.55, pal[1]); bg.addColorStop(1, pal[0]);
+    vCtx.fillStyle = bg; vCtx.fillRect(0, 0, W, H);
+
+    // Subtle moving aurora orbs
+    const cam = vidCameraEl.value;
+    const panX = cam === 'pan' ? (lt - 0.5) * 60 : Math.sin(lt * Math.PI * 2) * 28;
+    for (let i = 0; i < 4; i++) {
+      const ox = W * (0.2 + 0.6 * ((i * 0.28 + sc.idx * 0.17) % 1)) + panX * (i % 2 === 0 ? 1 : -1);
+      const oy = H * (0.25 + 0.45 * Math.sin(lt * Math.PI + i * 1.9) * 0.5 + 0.2);
+      const rg = vCtx.createRadialGradient(ox, oy, 6, ox, oy, Math.min(W, H) * 0.36);
+      rg.addColorStop(0, (i % 2 === 0 ? pal[2] : pal[3]) + '66');
+      rg.addColorStop(1, 'transparent');
+      vCtx.fillStyle = rg;
+      vCtx.beginPath(); vCtx.arc(ox, oy, Math.min(W, H) * 0.36, 0, Math.PI * 2); vCtx.fill();
+    }
+
+    // Subtle star specks
+    for (let i = 0; i < 24; i++) {
+      const sx = ((i * 97 + sc.idx * 53) % W);
+      const sy = ((i * 61 + vidTime * 14) % H);
+      vCtx.fillStyle = 'rgba(255,255,255,0.35)';
+      vCtx.fillRect(sx, sy, 2, 2);
+    }
+
+    // Center title with camera zoom
+    const zoom = cam === 'zoom' ? 0.96 + lt * 0.12 : 1.02;
+    vCtx.save();
+    vCtx.translate(W / 2 + panX * 0.25, H * 0.40);
+    vCtx.scale(zoom, zoom);
+    vCtx.textAlign = 'center';
+    vCtx.fillStyle = pal[2];
+    vCtx.font = `800 ${Math.round(W * 0.024)}px system-ui, sans-serif`;
+    vCtx.fillText(`SCENE ${sc.idx}/${vidScenes.length} • ${vidResEl.value} • ${vidMusicEl.value.toUpperCase()}`, 0, -H * 0.09);
+    vCtx.fillStyle = '#ffffff';
+    vCtx.font = `900 ${Math.round(W * 0.068)}px system-ui, sans-serif`;
+    vCtx.fillText(sc.title.toUpperCase(), 0, 8);
+    vCtx.restore();
+
+    // Animated voiceover equalizer bar
+    const eqBars = 14, eqW = 4, eqGap = 4;
+    const eqStart = W / 2 - (eqBars * (eqW + eqGap)) / 2;
+    for (let i = 0; i < eqBars; i++) {
+      const h = vidPlaying ? 6 + Math.abs(Math.sin(vidTime * 9 + i * 0.7)) * 18 : 6;
+      vCtx.fillStyle = pal[2] + 'aa';
+      vCtx.fillRect(eqStart + i * (eqW + eqGap), H * 0.62 - h / 2, eqW, h);
+    }
+
+    // Subtitles
+    const subStyle = vidSubStyleEl.value;
+    const boxW = W * 0.86, boxH = H * 0.15;
+    vCtx.fillStyle = subStyle === 'glass' ? 'rgba(15,23,42,0.55)' : 'rgba(2,6,23,0.8)';
+    vCtx.fillRect((W - boxW) / 2, H * 0.73, boxW, boxH);
+    vCtx.strokeStyle = subStyle === 'neon' ? pal[2] + '88' : 'rgba(255,255,255,0.12)';
+    vCtx.lineWidth = 1.5;
+    vCtx.strokeRect((W - boxW) / 2, H * 0.73, boxW, boxH);
+    vCtx.fillStyle = subStyle === 'yellow' ? '#fde047' : subStyle === 'neon' ? '#67e8f9' : '#f8fafc';
+    vCtx.font = `700 ${Math.round(W * 0.03)}px system-ui, sans-serif`;
+    vCtx.textAlign = 'center';
+    wrapTxt(vCtx, sc.caption, W / 2, H * 0.79, boxW - 24, Math.round(W * 0.038));
+
+    // Free watermark + logo corner
+    if (mgLogoImg.complete && mgLogoImg.naturalWidth > 0) {
+      vCtx.globalAlpha = 0.82;
+      vCtx.drawImage(mgLogoImg, 14, 14, 28, 28);
+      vCtx.globalAlpha = 1;
+    }
+    if (vidDuration === 15) {
+      vCtx.fillStyle = 'rgba(255,255,255,0.5)';
+      vCtx.font = '700 12px system-ui, sans-serif';
+      vCtx.textAlign = 'right';
+      vCtx.fillText('aether ai.india • FREE PREVIEW', W - 14, 28);
+    }
+
+    // Bottom progress rail
+    vCtx.fillStyle = 'rgba(255,255,255,0.16)';
+    vCtx.fillRect(0, H - 6, W, 6);
+    vCtx.fillStyle = pal[2];
+    vCtx.fillRect(0, H - 6, W * (vidTime / Math.max(1, vidDuration)), 6);
+    document.getElementById('vid-timer-readout').textContent = `${fmtMMSS(vidTime)} / ${fmtMMSS(vidDuration)}`;
+  }
+
+  document.getElementById('btn-gen-video').addEventListener('click', () => {
+    const dur = Number(vidDurationEl.value);
+    const cost = calcVideoCost();
+    if (!spendCredits(cost, `Cloud Video (${dur}s ${vidResEl.value})`)) return;
+    vidDuration = dur; vidTime = 0; vidPlaying = false;
+    const wrap = document.getElementById('vid-progress-wrap');
+    const bar = document.getElementById('vid-stage-bar');
+    const lbl = document.getElementById('vid-stage-label');
+    const pct = document.getElementById('vid-stage-pct');
+    wrap.classList.remove('hidden');
+    const steps = ['Writing script & timing...', 'Rendering cloud frames...', `Mixing ${vidVoiceEl.value} + ${vidMusicEl.value}...`, 'Finalizing cloud stream...', 'Ready!'];
+    let p = 0;
+    const iv = setInterval(() => {
+      p += 14;
+      if (p >= 100) {
+        clearInterval(iv); bar.style.width = '100%'; pct.textContent = '100%'; lbl.textContent = steps[4];
+        vidScenes = buildStoryboard(vidPromptEl.value, dur, vidVoiceEl.value);
+        renderScenes();
+        vidPlaying = true; vidLastTs = performance.now();
+        document.getElementById('btn-vid-play').textContent = 'Pause';
+        document.getElementById('vid-meta-tag').textContent = `${dur}s • ${vidResEl.value} • ${vidVoiceEl.value}`;
+        state.creations.unshift({ type: 'Cloud Video', title: (vidPromptEl.value || 'AI Video').slice(0, 44), meta: `${dur}s • ${vidStyleEl.value} • ${vidResEl.value}`, time: nowLabel() });
+        saveState(); syncChrome(); showToast(`${dur}s Cloud Video storyboard ready!`);
+      } else {
+        bar.style.width = `${p}%`; pct.textContent = `${p}%`; lbl.textContent = steps[Math.min(3, Math.floor(p / 25))];
+      }
+    }, 170);
+  });
+  document.getElementById('btn-vid-play').addEventListener('click', () => {
+    vidPlaying = !vidPlaying; vidLastTs = performance.now();
+    document.getElementById('btn-vid-play').textContent = vidPlaying ? 'Pause' : 'Play Preview';
+  });
+  document.getElementById('btn-vid-reset').addEventListener('click', () => { vidTime = 0; drawVideoFrame(); });
+  [vidStyleEl, vidRatioEl, vidCameraEl, vidMusicEl, vidSubStyleEl, vidResEl].forEach(el => el.addEventListener('change', drawVideoFrame));
+
+  // ==================== AI PHOTO LAB ====================
+  const PHOTO_THEMES = {
+    mumbai: ['#050816', '#3b0764', '#00e5ff', '#f472b6'],
+    himalaya: ['#0f172a', '#9a3412', '#fbbf24', '#fef3c7'],
+    cosmic: ['#020617', '#1e3a8a', '#38bdf8', '#a78bfa'],
+    product: ['#09090b', '#1e293b', '#38bdf8', '#f8fafc'],
+    royal: ['#1a0b0e', '#7c2d12', '#facc15', '#fde68a'],
+    emerald: ['#022c22', '#065f46', '#2dd4bf', '#ccfbf1'],
+  };
+
+  document.getElementById('photo-batch').addEventListener('change', () => {
+    const b = Number(document.getElementById('photo-batch').value);
+    document.getElementById('photo-cost-badge').textContent = b === 1 ? 'Cost: FREE (1 image)' : 'Cost: 20 credits (4x HD)';
+  });
+  document.querySelectorAll('.photo-chip').forEach(btn => btn.addEventListener('click', () => { document.getElementById('photo-prompt').value = btn.textContent; }));
+  document.getElementById('btn-enhance-prompt').addEventListener('click', () => {
+    const p = document.getElementById('photo-prompt');
+    if (!/8k|cinematic/i.test(p.value)) {
+      p.value = `${p.value.trim()}, ultra-detailed cinematic lighting, volumetric glow, crisp 8k composition`;
+      showToast('Prompt enhanced with pro lighting tags!');
+    }
+  });
+
+  function renderArtwork(prompt, style, ratio, seed, showCap = true) {
+    const c = document.createElement('canvas');
+    if (ratio === '16:9') { c.width = 640; c.height = 360; }
+    else if (ratio === '9:16') { c.width = 360; c.height = 640; }
+    else { c.width = 512; c.height = 512; }
+    const cx = c.getContext('2d');
+    const W = c.width, H = c.height;
+    const cols = PHOTO_THEMES[style] || PHOTO_THEMES.mumbai;
+    let s = seed;
+    const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+
+    const bg = cx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, cols[0]); bg.addColorStop(0.55, cols[1]); bg.addColorStop(1, '#020617');
+    cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
+
+    // Sun/core flare
+    const fx = W * (0.3 + rnd() * 0.4), fy = H * (0.28 + rnd() * 0.2), fr = Math.min(W, H) * (0.14 + rnd() * 0.08);
+    const rg = cx.createRadialGradient(fx, fy, fr * 0.15, fx, fy, fr * 2.8);
+    rg.addColorStop(0, cols[3] + 'ee'); rg.addColorStop(0.35, cols[2] + '66'); rg.addColorStop(1, 'transparent');
+    cx.fillStyle = rg; cx.beginPath(); cx.arc(fx, fy, fr * 2.8, 0, Math.PI * 2); cx.fill();
+    cx.fillStyle = cols[3]; cx.beginPath(); cx.arc(fx, fy, fr, 0, Math.PI * 2); cx.fill();
+
+    // City skyline or mountain peaks
+    if (style === 'mumbai' || style === 'product') {
+      const horiz = H * 0.68;
+      cx.fillStyle = '#030712';
+      for (let x = 0; x < W; x += 18 + Math.floor(rnd() * 20)) {
+        const bw = 16 + rnd() * 24;
+        const bh = 40 + rnd() * (H * 0.36);
+        cx.fillRect(x, horiz - bh, bw, bh + 4);
+        cx.fillStyle = cols[2] + '88';
+        for (let wy = horiz - bh + 8; wy < horiz - 8; wy += 10) {
+          if (rnd() > 0.45) cx.fillRect(x + 4, wy, 4, 4);
+          if (bw > 24 && rnd() > 0.45) cx.fillRect(x + 12, wy, 4, 4);
+        }
+        cx.fillStyle = '#030712';
+      }
+      // Glowing water reflection
+      const wg = cx.createLinearGradient(0, horiz, 0, H);
+      wg.addColorStop(0, cols[2] + '44'); wg.addColorStop(1, '#020617');
+      cx.fillStyle = wg; cx.fillRect(0, horiz, W, H - horiz);
+      for (let i = 0; i < 24; i++) {
+        cx.fillStyle = i % 2 === 0 ? cols[2] + '44' : cols[3] + '33';
+        const ry = horiz + rnd() * (H - horiz - 6);
+        cx.fillRect(rnd() * W * 0.7, ry, 28 + rnd() * 80, 2);
+      }
+    } else {
+      for (let l = 0; l < 3; l++) {
+        cx.fillStyle = l === 0 ? 'rgba(15,23,42,0.45)' : l === 1 ? 'rgba(15,23,42,0.75)' : '#020617';
+        cx.beginPath();
+        const by = H * (0.54 + l * 0.12);
+        cx.moveTo(0, H);
+        for (let x = 0; x <= W; x += W / 8) cx.lineTo(x, by - rnd() * H * (0.16 - l * 0.025));
+        cx.lineTo(W, H); cx.closePath(); cx.fill();
+      }
+    }
+
+    // Floating light bokeh
+    for (let i = 0; i < 48; i++) {
+      cx.fillStyle = i % 3 === 0 ? cols[2] : i % 3 === 1 ? cols[3] : '#fff';
+      cx.globalAlpha = 0.2 + rnd() * 0.7;
+      cx.beginPath(); cx.arc(rnd() * W, rnd() * H * 0.65, 1 + rnd() * 2.5, 0, Math.PI * 2); cx.fill();
+    }
+    cx.globalAlpha = 1;
+
+    if (showCap) {
+      cx.fillStyle = 'rgba(2,6,23,0.62)';
+      cx.fillRect(14, H - 40, W - 28, 26);
+      cx.fillStyle = '#f8fafc';
+      cx.font = '700 12px system-ui, sans-serif';
+      cx.fillText((prompt || 'aether ai.india').slice(0, 48), 22, H - 23);
+    }
+    return c.toDataURL('image/png');
+  }
+
+  function openLightbox(url, caption) {
+    document.getElementById('lightbox-img').src = url;
+    document.getElementById('lightbox-caption').textContent = caption;
+    document.getElementById('lightbox-dl').href = url;
+    document.getElementById('lightbox').classList.remove('hidden');
+  }
+  document.getElementById('lightbox-close').addEventListener('click', () => document.getElementById('lightbox').classList.add('hidden'));
+  document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') document.getElementById('lightbox').classList.add('hidden'); });
+
+  function addPhotoCard(url, style, ratio, prompt) {
+    const gal = document.getElementById('photo-gallery');
+    const card = document.createElement('div');
+    card.className = 'rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--content)] flex flex-col group';
+    card.innerHTML = `
+      <button type="button" class="open-lb relative overflow-hidden cursor-pointer block w-full text-left">
+        <img src="${url}" alt="AI Artwork" class="w-full h-48 object-cover transition duration-300 group-hover:scale-105" />
+      </button>
+      <div class="p-2.5 flex items-center justify-between gap-2 text-xs">
+        <span class="truncate text-[var(--muted-foreground)] font-medium">${escapeHtml(style)} • ${ratio}</span>
+        <a href="${url}" download="aether-ai-${Date.now()}.png" class="px-2.5 py-1 rounded-lg font-bold text-white aether-grad-bg shrink-0">PNG</a>
+      </div>
+    `;
+    card.querySelector('.open-lb').addEventListener('click', () => openLightbox(url, prompt));
+    gal.prepend(card);
+  }
+
+  document.getElementById('btn-gen-photo').addEventListener('click', () => {
+    const prompt = document.getElementById('photo-prompt').value.trim() || 'Futuristic Aether Concept';
+    const style = document.getElementById('photo-style').value;
+    const ratio = document.getElementById('photo-ratio').value;
+    const batch = Number(document.getElementById('photo-batch').value);
+    const showCap = document.getElementById('photo-watermark-txt').checked;
+    const cost = batch === 4 ? 20 : 0;
+    if (!spendCredits(cost, `AI Photo (${batch}x ${style})`)) return;
+    for (let i = 0; i < batch; i++) {
+      const url = renderArtwork(prompt, style, ratio, Math.floor(Math.random() * 999999) + i * 711, showCap);
+      addPhotoCard(url, style, ratio, prompt);
+    }
+    state.creations.unshift({ type: 'AI Photo', title: prompt.slice(0, 42), meta: `${batch}x • ${style} • ${ratio}`, time: nowLabel() });
+    saveState(); syncChrome(); showToast(`${batch} AI artwork ready!`);
+  });
+
+  // ==================== MOTION GRAPHICS ====================
+  const mgCanvas = document.getElementById('motion-canvas');
+  const mgCtx = mgCanvas.getContext('2d');
+  const mgTemplateEl = document.getElementById('mg-template');
+  const mgTitleEl = document.getElementById('mg-title');
+  const mgSubEl = document.getElementById('mg-sub');
+  const mgColorEl = document.getElementById('mg-color');
+  const mgDurationEl = document.getElementById('mg-duration');
+  const mgBgEl = document.getElementById('mg-bg');
+  const mgRatioEl = document.getElementById('mg-ratio');
+
+  let mgTime = 0, mgLastTs = performance.now();
+  const mgIsPro = () => ['promo', 'stats'].includes(mgTemplateEl.value);
+  function updateMgBadge() {
+    document.getElementById('mg-cost-badge').textContent = mgIsPro() ? 'Export: PRO (25 credits)' : 'Export: FREE (Basic)';
+  }
+  mgTemplateEl.addEventListener('change', () => { updateMgBadge(); mgTime = 0; });
+
+  function drawMotionFrame(t) {
+    const ratio = mgRatioEl.value;
+    if (ratio === '9:16') { mgCanvas.width = 405; mgCanvas.height = 720; }
+    else if (ratio === '1:1') { mgCanvas.width = 560; mgCanvas.height = 560; }
+    else { mgCanvas.width = 720; mgCanvas.height = 405; }
+    const W = mgCanvas.width, H = mgCanvas.height;
+    const dur = Number(mgDurationEl.value);
+    const accent = mgColorEl.value || '#00e5ff';
+    const ease = 1 - Math.pow(1 - Math.min(1, t / 0.9), 3);
+
+    mgCtx.fillStyle = '#050814';
+    mgCtx.fillRect(0, 0, W, H);
+
+    // Backdrop FX
+    const bgMode = mgBgEl.value;
+    if (bgMode === 'grid') {
+      mgCtx.strokeStyle = accent + '22'; mgCtx.lineWidth = 1;
+      const off = (t * 24) % 44;
+      for (let x = 0; x < W; x += 44) { mgCtx.beginPath(); mgCtx.moveTo(x, 0); mgCtx.lineTo(x, H); mgCtx.stroke(); }
+      for (let y = off; y < H; y += 44) { mgCtx.beginPath(); mgCtx.moveTo(0, y); mgCtx.lineTo(W, y); mgCtx.stroke(); }
+    } else if (bgMode === 'aurora') {
+      const gx = W * (0.25 + 0.5 * Math.sin(t * 0.9) * 0.5 + 0.25);
+      const rg = mgCtx.createRadialGradient(gx, H * 0.45, 20, gx, H * 0.45, W * 0.6);
+      rg.addColorStop(0, accent + '55'); rg.addColorStop(0.6, '#8b5cf633'); rg.addColorStop(1, 'transparent');
+      mgCtx.fillStyle = rg; mgCtx.fillRect(0, 0, W, H);
+    } else {
+      for (let i = 0; i < 36; i++) {
+        const px = (i * 73 + t * (16 + (i % 4) * 12)) % W;
+        const py = (i * 97 + Math.sin(t + i) * 18 + H) % H;
+        mgCtx.fillStyle = i % 2 === 0 ? accent : '#a78bfa';
+        mgCtx.globalAlpha = 0.2 + (i % 5) * 0.14;
+        mgCtx.beginPath(); mgCtx.arc(px, py, 1.5 + (i % 3), 0, Math.PI * 2); mgCtx.fill();
+      }
+      mgCtx.globalAlpha = 1;
+    }
+
+    const title = (mgTitleEl.value || 'AETHER AI.INDIA').toUpperCase();
+    const sub = mgSubEl.value || 'भारत की सोच, भविष्य की तकनीक';
+    const tpl = mgTemplateEl.value;
+    const fs = Math.min(W, H);
+
+    mgCtx.save();
+    mgCtx.textAlign = 'center';
+
+    if (tpl === 'logo_intro') {
+      const logoSize = fs * 0.34 * (0.85 + 0.15 * ease);
+      mgCtx.globalAlpha = ease;
+      if (mgLogoImg.complete && mgLogoImg.naturalWidth > 0) {
+        mgCtx.shadowColor = accent; mgCtx.shadowBlur = 26;
+        mgCtx.drawImage(mgLogoImg, (W - logoSize) / 2, H * 0.16, logoSize, logoSize);
+        mgCtx.shadowBlur = 0;
+      }
+      mgCtx.fillStyle = '#ffffff';
+      mgCtx.font = `900 ${Math.round(fs * 0.095)}px system-ui, sans-serif`;
+      mgCtx.fillText(title.slice(0, 20), W / 2, H * 0.72);
+      mgCtx.fillStyle = accent;
+      mgCtx.font = `700 ${Math.round(fs * 0.048)}px system-ui, sans-serif`;
+      mgCtx.fillText(sub.slice(0, 32), W / 2, H * 0.83);
+    } else if (tpl === 'kinetic') {
+      mgCtx.translate(W / 2, H / 2 + (1 - ease) * 32);
+      mgCtx.globalAlpha = ease;
+      mgCtx.fillStyle = '#ffffff';
+      mgCtx.font = `900 ${Math.round(fs * 0.12)}px system-ui, sans-serif`;
+      mgCtx.fillText(title.slice(0, 18), 0, -6);
+      mgCtx.fillStyle = accent;
+      mgCtx.fillRect(-fs * 0.3 * ease, 14, fs * 0.6 * ease, 5);
+      mgCtx.fillStyle = '#cbd5e1';
+      mgCtx.font = `600 ${Math.round(fs * 0.052)}px system-ui, sans-serif`;
+      mgCtx.fillText(sub.slice(0, 34), 0, 50);
+    } else if (tpl === 'promo') {
+      mgCtx.translate(W / 2, H / 2);
+      const cw = W * 0.78, ch = H * 0.54;
+      mgCtx.fillStyle = 'rgba(15,23,42,0.85)'; mgCtx.strokeStyle = accent; mgCtx.lineWidth = 3;
+      mgCtx.fillRect(-cw / 2, -ch / 2, cw, ch); mgCtx.strokeRect(-cw / 2, -ch / 2, cw, ch);
+      mgCtx.fillStyle = accent; mgCtx.font = `800 ${Math.round(fs * 0.04)}px system-ui, sans-serif`;
+      mgCtx.fillText('EXCLUSIVE PRO LAUNCH', 0, -ch * 0.24);
+      mgCtx.fillStyle = '#fff'; mgCtx.font = `900 ${Math.round(fs * 0.095)}px system-ui, sans-serif`;
+      mgCtx.fillText(title.slice(0, 18), 0, 6);
+      mgCtx.fillStyle = '#cbd5e1'; mgCtx.font = `600 ${Math.round(fs * 0.046)}px system-ui, sans-serif`;
+      mgCtx.fillText(sub.slice(0, 30), 0, ch * 0.25);
+    } else if (tpl === 'stats') {
+      const n = Math.round(50000 * Math.min(1, t / (dur * 0.65)));
+      mgCtx.translate(W / 2, H / 2);
+      mgCtx.fillStyle = accent; mgCtx.font = `900 ${Math.round(fs * 0.18)}px system-ui, sans-serif`;
+      mgCtx.fillText(`${n.toLocaleString()}+`, 0, -6);
+      mgCtx.fillStyle = '#fff'; mgCtx.font = `800 ${Math.round(fs * 0.068)}px system-ui, sans-serif`;
+      mgCtx.fillText(title.slice(0, 22), 0, fs * 0.1);
+      mgCtx.fillStyle = '#cbd5e1'; mgCtx.font = `600 ${Math.round(fs * 0.044)}px system-ui, sans-serif`;
+      mgCtx.fillText(sub.slice(0, 32), 0, fs * 0.19);
+    } else {
+      const pulse = 1 + Math.sin(t * 5) * 0.04;
+      mgCtx.translate(W / 2, H / 2);
+      mgCtx.fillStyle = '#fff'; mgCtx.font = `900 ${Math.round(fs * 0.1)}px system-ui, sans-serif`;
+      mgCtx.fillText(title.slice(0, 20), 0, -fs * 0.12);
+      mgCtx.save(); mgCtx.scale(pulse, pulse);
+      mgCtx.fillStyle = accent; mgCtx.fillRect(-fs * 0.36, -10, fs * 0.72, fs * 0.14);
+      mgCtx.fillStyle = '#040712'; mgCtx.font = `900 ${Math.round(fs * 0.052)}px system-ui, sans-serif`;
+      mgCtx.fillText('FOLLOW @AETHERAI.INDIA', 0, fs * 0.04);
+      mgCtx.restore();
+      mgCtx.fillStyle = '#cbd5e1'; mgCtx.font = `600 ${Math.round(fs * 0.045)}px system-ui, sans-serif`;
+      mgCtx.fillText(sub.slice(0, 34), 0, fs * 0.24);
+    }
+    mgCtx.restore();
+
+    mgCtx.fillStyle = 'rgba(255,255,255,0.16)'; mgCtx.fillRect(0, H - 6, W, 6);
+    mgCtx.fillStyle = accent; mgCtx.fillRect(0, H - 6, W * Math.min(1, t / dur), 6);
+    document.getElementById('mg-time-label').textContent = `${t.toFixed(1)}s / ${dur.toFixed(1)}s`;
+  }
+
+  document.getElementById('btn-mg-replay').addEventListener('click', () => { mgTime = 0; });
+  document.getElementById('btn-mg-export').addEventListener('click', () => {
+    if (!spendCredits(mgIsPro() ? 25 : 0, `Motion GFX Export (${mgTemplateEl.value})`)) return;
+    const status = document.getElementById('mg-export-status');
+    status.classList.remove('hidden');
+    if (typeof MediaRecorder === 'undefined' || !mgCanvas.captureStream) {
+      status.textContent = 'MediaRecorder unsupported in this browser.'; return;
+    }
+    const dur = Number(mgDurationEl.value);
+    const stream = mgCanvas.captureStream(30);
+    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+    let rec; try { rec = new MediaRecorder(stream, { mimeType: mime }); } catch (_) { rec = new MediaRecorder(stream); }
+    const chunks = [];
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      const url = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+      const a = document.createElement('a'); a.href = url; a.download = `aether-motion-${mgTemplateEl.value}.webm`; a.click();
+      status.textContent = '✅ Export complete! .webm video download shuru.';
+      state.creations.unshift({ type: 'Motion Graphic', title: mgTitleEl.value.slice(0, 42), meta: `${dur}s • ${mgRatioEl.value} • WebM`, time: nowLabel() });
+      saveState(); syncChrome(); showToast('Motion Graphic exported!');
+    };
+    mgTime = 0; rec.start();
+    status.textContent = `⏳ Recording ${dur}s WebM video...`;
+    setTimeout(() => { if (rec.state === 'recording') rec.stop(); }, dur * 1000);
+  });
+
+  // ==================== INSTAGRAM AI CHAT ====================
+  function analyzeDM(text) {
+    const t = text.toLowerCase();
+    if (/price|kitne|plan|upi|charge|rate|₹/.test(t)) return { intent: 'Price Inquiry', lead: 'HOT 92%' };
+    if (/collab|sponsor|promotion|follower/.test(t)) return { intent: 'Brand Collab', lead: 'COLLAB 88%' };
+    if (/order|payment|credit|reflect|check|status/.test(t)) return { intent: 'Order Support', lead: 'SUPPORT' };
+    if (/discount|coupon|referral|offer/.test(t)) return { intent: 'Discount Query', lead: 'WARM 76%' };
+    if (/link|buy|multi-account|logo intro/.test(t)) return { intent: 'Buying Intent', lead: 'HOT 95%' };
+    return { intent: 'General Query', lead: 'NEW' };
+  }
+
+  function draftAIReply(userText, chat) {
+    const { intent } = analyzeDM(userText);
+    const brand = document.getElementById('ig-brand').value.trim() || 'aether ai.india';
+    const kb = document.getElementById('ig-kb').value.trim();
+    const tone = document.getElementById('ig-tone').value;
+    const first = chat.name.split(' ')[0];
+
+    if (tone === 'english') {
+      if (intent === 'Price Inquiry') return `Hi ${first}! Welcome to ${brand}. Details: ${kb}. Feel free to ask if you'd like help choosing a plan!`;
+      if (intent === 'Brand Collab') return `Hey ${first}! Love your content 🙌 Please share your media kit at ${kb}. Our team replies within 24h!`;
+      return `Hi ${first}! Thanks for reaching out to ${brand}. ${kb} — happy to help!`;
+    }
+    if (tone === 'hindi') {
+      return `नमस्ते ${first} जी! ${brand} में आपका स्वागत है। जानकारी: ${kb}। कोई और सहायता चाहिए तो कृपया बताएं!`;
+    }
+    if (tone === 'sales') {
+      return `${first} bhai 🔥 Awesome decision! ${kb}. Abhi start karo aur 500 Free Credits turant pao — link bio mein hai!`;
+    }
+    if (intent === 'Brand Collab') return `Hi ${first}! Aapka profile kaafi zabardast hai 🙌 Collab details/media kit bhej do: ${kb}. Team 24h mein connect karegi!`;
+    if (intent === 'Order Support') return `Sorry ${first} bro issue ke liye! Apna registered email/payment ID share kar do, main abhi check karwa deta hoon (${kb}).`;
+    return `Hey ${first}! ${brand} ko DM karne ke liye shukriya 😊 Details: ${kb}. Batao kaise help karoon?`;
+  }
+
+  function runIGReply(chat) {
+    const lastUser = [...chat.messages].reverse().find(m => m.from === 'user');
+    if (!lastUser) return;
+    let cost = 2, note = 'IG Auto-Reply';
+    if (state.igFreeLeft > 0) { state.igFreeLeft -= 1; cost = 0; note = 'IG Auto-Reply (Daily Free)'; }
+    if (!spendCredits(cost, `${note} (${chat.handle})`)) return;
+    const meta = analyzeDM(lastUser.text);
+    chat.intent = meta.intent; chat.lead = meta.lead;
+    chat.messages.push({ from: 'ai', text: draftAIReply(lastUser.text, chat), time: nowLabel() });
+    chat.unread = false; state.igRepliesSent += 1;
+    saveState(); syncChrome(); renderInstagram();
+    showToast(`aether ai replied to ${chat.handle}`);
+  }
+
+  function renderInstagram() {
+    const list = document.getElementById('ig-list-pane');
+    list.innerHTML = '';
+    for (const c of state.chats) {
+      const active = c.id === state.activeChatId;
+      const last = c.messages[c.messages.length - 1];
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = `w-full text-left p-2.5 rounded-xl flex items-start gap-2.5 transition cursor-pointer ${
+        active ? 'bg-[var(--content)] border border-sky-400/70' : 'hover:bg-[var(--content)] border border-transparent'
+      }`;
+      row.innerHTML = `
+        <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-black text-white shrink-0" style="background:${c.color};">${escapeHtml(c.name[0])}</div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-bold truncate">${escapeHtml(c.handle)}</span>
+            ${c.unread ? '<span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>' : ''}
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(last ? last.text : '')}</div>
+          <div class="text-xs font-bold text-sky-400 mt-0.5">${escapeHtml(c.intent)} • ${escapeHtml(c.lead || 'NEW')}</div>
+        </div>
+      `;
+      row.addEventListener('click', () => { state.activeChatId = c.id; c.unread = false; saveState(); renderInstagram(); });
+      list.appendChild(row);
+    }
+    const c = state.chats.find(x => x.id === state.activeChatId) || state.chats[0];
+    if (!c) return;
+    document.getElementById('ig-active-avatar').textContent = c.name[0];
+    document.getElementById('ig-active-avatar').style.background = c.color;
+    document.getElementById('ig-active-name').textContent = `${c.name} (${c.handle})`;
+    document.getElementById('ig-active-meta').textContent = `${c.intent} • ${c.lead || 'NEW'}`;
+    const msgs = document.getElementById('ig-messages');
+    msgs.innerHTML = c.messages.map(m => `
+      <div class="flex ${m.from === 'user' ? 'justify-start' : 'justify-end'}">
+        <div class="max-w-[82%] p-3 rounded-2xl space-y-1 ${m.from === 'user' ? 'bg-[var(--content)] border border-[var(--card-border)]' : 'text-white aether-grad-bg'}">
+          ${m.from === 'ai' ? '<div class="text-xs font-bold opacity-85">✨ aether ai.india Auto-Reply</div>' : ''}
+          <div class="leading-relaxed">${escapeHtml(m.text)}</div>
+          <div class="text-xs opacity-70 text-right">${escapeHtml(m.time)}</div>
+        </div>
+      </div>
+    `).join('');
+    msgs.scrollTop = msgs.scrollHeight;
+    const ap = document.getElementById('btn-ig-autopilot');
+    ap.textContent = `Auto-Pilot: ${state.autoPilot ? 'ON' : 'OFF'}`;
+    ap.style.background = state.autoPilot ? 'var(--success)' : 'var(--card)';
+    ap.style.color = state.autoPilot ? '#fff' : 'var(--foreground)';
+  }
+
+  document.getElementById('btn-ig-autopilot').addEventListener('click', () => { state.autoPilot = !state.autoPilot; saveState(); renderInstagram(); });
+  document.getElementById('btn-ig-ai-reply').addEventListener('click', () => {
+    const c = state.chats.find(x => x.id === state.activeChatId);
+    if (c) runIGReply(c);
+  });
+  document.getElementById('btn-ig-sim-dm').addEventListener('click', () => {
+    const s = SAMPLE_DMS[Math.floor(Math.random() * SAMPLE_DMS.length)];
+    const meta = analyzeDM(s.text);
+    const nc = { id: `sim_${Date.now()}`, handle: s.handle, name: s.name, color: s.color, unread: true, intent: meta.intent, lead: meta.lead, messages: [{ from: 'user', text: s.text, time: nowLabel() }] };
+    state.chats.unshift(nc); state.activeChatId = nc.id; renderInstagram();
+    showToast(`New DM from ${s.handle}!`);
+    if (state.autoPilot) setTimeout(() => runIGReply(nc), 850);
+  });
+  document.getElementById('ig-manual-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = document.getElementById('ig-manual-input');
+    const txt = inp.value.trim(); if (!txt) return;
+    const c = state.chats.find(x => x.id === state.activeChatId); if (!c) return;
+    c.messages.push({ from: 'me', text: txt, time: nowLabel() }); inp.value = '';
+    saveState(); renderInstagram();
+  });
+
+  // ==================== SCRIPT & VOICE STUDIO ====================
+  function makeScript() {
+    const topic = document.getElementById('sc-topic').value.trim() || 'AI Tools for Creators';
+    const lang = document.getElementById('sc-lang').value;
+    const fmt = document.getElementById('sc-format').value;
+    let out = '';
+    if (lang === 'English') {
+      out = `[HOOK - 0:00 to 0:04]\nStop scrolling! Here is how "${topic}" changes the game in 2026.\n\n[BODY - 0:05 to 0:48]\n1. Automate your 1-minute cloud videos directly from one prompt.\n2. Generate scroll-stopping posters and motion graphics in seconds.\n3. Let smart AI reply to your Instagram DMs 24/7 while you sleep.\n\n[CTA - 0:49 to 0:60]\nStart free on aether ai.india with 500 starter credits — link in bio!\n\n#AetherAI #AIIndia #ContentCreators #Automation #TechReels`;
+    } else if (lang === 'Hindi') {
+      out = `[हुक - 0:00 से 0:04]\nरुकिए! "${topic}" — ये आपके काम की रफ़्तार 10 गुना बढ़ा सकता है।\n\n[मुख्य भाग - 0:05 से 0:48]\n1. एक छोटे प्रॉम्प्ट से 1 मिनट का क्लाउड वीडियो बनाएं।\n2. कुछ ही सेकंड में पोस्टर और मोशन ग्राफिक्स तैयार करें।\n3. इंस्टाग्राम चैट को AI ऑटो-पायलट पर डालकर हर ग्राहक को तुरंत जवाब दें।\n\n[कॉल टू एक्शन - 0:49 से 0:60]\nआज ही aether ai.india पर 500 फ्री क्रेडिट्स के साथ शुरुआत करें!\n\n#AetherAIIndia #BharatKiSoch #AIHindi #DigitalCreator`;
+    } else {
+      out = `[HOOK - 0:00 to 0:04]\nBhai ruk jao! "${topic}" — agar abhi tak try nahi kiya toh kaafi time waste ho raha hai!\n\n[BODY - 0:05 to 0:48]\n1. Cloud mein 1-minute HD video prompt se seedhe ready.\n2. High-graphics AI photos aur motion graphic logo intro seconds mein.\n3. Instagram DM auto-pilot jo customer ki chat padhkar khud smart Hinglish reply dega!\n\n[CTA - 0:49 to 0:60]\nAbhi aether ai.india try karo — 500 Free Credits bilkul starter bonus mein!\n\n#aetheraiindia #AIReelsIndia #CreatorEconomy #HinglishTech`;
+    }
+    if (fmt === 'ad') out = `[AD COPY • HIGH CONVERSION]\n\n${out}`;
+    document.getElementById('sc-output').value = out;
+  }
+  document.getElementById('btn-gen-script').addEventListener('click', () => { makeScript(); showToast('Fresh script generated!'); });
+  document.getElementById('sc-rate').addEventListener('input', e => { document.getElementById('sc-rate-val').textContent = `${Number(e.target.value).toFixed(2)}x`; });
+  document.getElementById('btn-voice-play').addEventListener('click', () => {
+    if (!('speechSynthesis' in window)) { showToast('Voiceover unsupported in this browser.', 'error'); return; }
+    window.speechSynthesis.cancel();
+    const text = document.getElementById('sc-output').value.replace(/\[.*?\]/g, '').trim();
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = document.getElementById('sc-lang').value === 'English' ? 'en-IN' : 'hi-IN';
+    utt.rate = Number(document.getElementById('sc-rate').value);
+    window.speechSynthesis.speak(utt);
+    showToast('Playing AI voiceover preview...');
+  });
+  document.getElementById('btn-voice-stop').addEventListener('click', () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); });
+  document.getElementById('btn-copy-script').addEventListener('click', () => {
+    navigator.clipboard?.writeText(document.getElementById('sc-output').value).catch(() => {});
+    showToast('Script copied!');
+  });
+
+  // ==================== PRICING & REFERRAL ====================
+  document.querySelectorAll('.plan-btn').forEach(btn => btn.addEventListener('click', () => {
+    const p = btn.dataset.plan;
+    state.plan = p;
+    if (p === 'pro') { addCredits(3000, 'Creator Pro Activated (Demo)'); showToast('Creator Pro ON! +3,000 cr added.'); }
+    else if (p === 'agency') { addCredits(12000, 'Agency Max Activated (Demo)'); showToast('Agency Max ON! +12,000 cr added.'); }
+    else showToast('Free Starter plan active.');
+    saveState(); syncChrome();
+  }));
+  document.querySelectorAll('.topup-btn').forEach(btn => btn.addEventListener('click', () => {
+    const amt = Number(btn.dataset.topup);
+    addCredits(amt, `Credit Pack Top-Up (+${amt} cr)`);
+    showToast(`+${amt.toLocaleString()} credits added!`);
+  }));
+  document.getElementById('btn-claim-ref').addEventListener('click', () => {
+    addCredits(100, 'Referral Bonus (AETHER100)');
+    showToast('+100 Free Credits claimed!');
+  });
+
+  // ==================== LIBRARY ====================
+  function renderLibrary() {
+    const f = state.libFilter || 'All';
+    const items = f === 'All' ? state.creations : state.creations.filter(x => x.type === f);
+    document.getElementById('lib-creations').innerHTML = items.length === 0
+      ? `<div class="p-4 rounded-xl bg-[var(--content)] text-[var(--muted-foreground)] text-center">No saved ${f === 'All' ? '' : f + ' '}items yet.</div>`
+      : items.map(it => `
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex justify-between gap-2">
+          <div class="min-w-0"><div class="font-bold truncate">${escapeHtml(it.title)}</div><div class="text-[var(--muted-foreground)]">${escapeHtml(it.type)} • ${escapeHtml(it.meta)}</div></div>
+          <span class="text-[var(--muted-foreground)] shrink-0">${escapeHtml(it.time)}</span>
+        </div>`).join('');
+
+    document.getElementById('lib-ledger').innerHTML = state.ledger.map(entry => `
+      <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex justify-between gap-2">
+        <div class="min-w-0"><div class="font-semibold truncate">${escapeHtml(entry.label)}</div><div class="text-[var(--muted-foreground)]">${escapeHtml(entry.time)}</div></div>
+        <span class="font-black tabular shrink-0 ${entry.delta > 0 ? 'text-[var(--success)]' : entry.delta < 0 ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]'}">${entry.delta > 0 ? '+' : ''}${entry.delta} cr</span>
+      </div>`).join('');
+  }
+  document.querySelectorAll('.lib-f').forEach(btn => btn.addEventListener('click', () => {
+    state.libFilter = btn.dataset.filter;
+    document.querySelectorAll('.lib-f').forEach(b => {
+      const act = b.dataset.filter === state.libFilter;
+      b.className = `lib-f px-2.5 py-1 rounded-lg cursor-pointer ${act ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'bg-[var(--content)]'}`;
+    });
+    renderLibrary();
+  }));
+  document.getElementById('btn-reset-demo').addEventListener('click', () => {
+    state = freshState(); saveState(); buildNav(); syncChrome(); renderLibrary();
+    showToast('Reset: 500 Free Credits restored!');
+  });
+
+  // ==================== LOOP ====================
+  function loop(now) {
+    const dt = Math.min(0.05, (now - mgLastTs) / 1000);
+    mgLastTs = now;
+    if (state.activeTab === 'video' && vidPlaying) {
+      vidTime += (now - vidLastTs) / 1000;
+      vidLastTs = now;
+      if (vidTime >= vidDuration) vidTime = 0;
+      drawVideoFrame();
+    } else if (state.activeTab === 'video') vidLastTs = now;
+
+    if (state.activeTab === 'motion') {
+      mgTime = (mgTime + dt) % Number(mgDurationEl.value);
+      drawMotionFrame(mgTime);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // ==================== INIT ====================
+  vidScenes = buildStoryboard(vidPromptEl.value, 60, vidVoiceEl.value);
+  renderScenes();
+  updateVideoCostUI();
+  updateMgBadge();
+  makeScript();
+  // Seed 2 starter gallery samples
+  addPhotoCard(renderArtwork('Aether Cosmic Nebula • भारत की सोच', 'cosmic', '16:9', 2026), 'cosmic', '16:9', 'Aether Cosmic Nebula');
+  addPhotoCard(renderArtwork('Mumbai Cyberpunk Neon Skyline', 'mumbai', '16:9', 808), 'mumbai', '16:9', 'Mumbai Cyberpunk Neon');
+
+  window.addEventListener('themechange', () => { drawDonut(); drawVideoFrame(); drawMotionFrame(mgTime); });
+  goTab(state.activeTab || 'dashboard');
+  drawVideoFrame();
+  drawMotionFrame(0);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
