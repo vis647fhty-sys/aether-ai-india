@@ -2,415 +2,2941 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aether AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020a22">
+<meta name="description" content="Aether AI — Your Smart AI Assistant in 12+ Indian & global languages. Chat, Voice, Camera Vision, AI Image, Video & Creative Studio.">
+<title>Aether AI — Your Smart AI Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f8fc;--card:#fff;--text:#111827;--soft:#6b7280;--line:#e5e7eb;--accent:#4f46e5;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0f1a;--card:#151b2b;--text:#f3f4f6;--soft:#9ca3af;--line:#283044;--accent:#6366f1;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
-header b{font-size:18px}
-select,button,input{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-main{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-#hello{margin:auto 0;text-align:center}
-#hello p{color:var(--soft)}
-#hello button{display:block;width:100%;margin:8px 0;padding:14px;text-align:left}
-.m{max-width:88%;padding:11px 15px;border-radius:18px;line-height:1.5;white-space:pre-wrap;background:var(--card);border:1px solid var(--line);align-self:flex-start}
-.me{align-self:flex-end;background:var(--accent);border-color:var(--accent);color:#fff}
-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
-#q{flex:1;min-width:0;background:var(--bg)}
-.go{background:var(--accent);border-color:var(--accent);color:#fff}
+:root {
+  --bg-deep: #02081c;
+  --glass: rgba(5, 22, 66, 0.72);
+  --glass-strong: rgba(4, 17, 52, 0.88);
+  --cyan: #22e5ff;
+  --cyan-soft: #6be9ff;
+  --blue-line: rgba(42, 168, 255, 0.78);
+  --blue-glow: rgba(24, 152, 255, 0.45);
+  --gold: #ffcf33;
+  --gold-deep: #e69d00;
+  --green: #22e57b;
+  --text: #ffffff;
+  --text-soft: rgba(220, 238, 255, 0.85);
+  --text-muted: rgba(166, 200, 238, 0.72);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --app-max: 480px;
+}
 
-header{border:0;background:var(--bg)}
-header b{font-weight:600}
-main,form{width:100%;max-width:720px;margin:0 auto}
-main{padding:20px 18px}
-#hello{text-align:left}
-#hello h2{font:500 34px/1.3 Georgia,'Noto Serif Devanagari',serif;margin:0 0 4px}
-#hello p{margin:0 0 24px;font-size:17px}
-#hello button{display:inline-block;width:auto;margin:0 6px 10px 0;padding:10px 16px;border-radius:999px;font-size:14px}
-.m{border:0;background:transparent;max-width:100%;padding:4px 0;font-size:17px;line-height:1.7}
-.me{background:var(--line);color:var(--text);padding:10px 16px;border-radius:20px;max-width:85%}
-form{flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:28px;padding:10px;margin-bottom:12px;width:calc(100% - 24px);box-shadow:0 4px 24px #0000001a}
-#q{order:-1;flex:1 0 100%;border:0;background:transparent;font-size:17px;outline:0}
-#mic,.go{width:44px;height:44px;border-radius:50%;padding:0}
-.go{margin-left:auto}
-#voice{border-radius:999px;font-size:14px}
-#side{position:fixed;inset:0 auto 0 0;width:82%;max-width:320px;background:var(--card);border-right:1px solid var(--line);padding:16px;overflow:auto;z-index:5;display:none;box-shadow:0 0 40px #0006}
-#side button,#side a{display:block;width:100%;text-align:left;margin:4px 0;padding:11px;border:0;border-radius:10px;color:var(--text);text-decoration:none;background:transparent}
-#side h4{color:var(--soft);margin:18px 0 6px;font-size:13px}
-#side .on{background:var(--line)}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: 'Poppins', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+input, textarea {
+  user-select: text;
+}
+
+/* Full viewport cosmic background */
+.cosmic-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 24%, rgba(16, 118, 255, 0.28) 0%, transparent 56%),
+    url('assets/bg.webp') center center / cover no-repeat,
+    #02081c;
+  pointer-events: none;
+}
+
+.cosmic-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2, 10, 34, 0.25) 0%, rgba(2, 8, 28, 0.1) 42%, rgba(2, 8, 28, 0.55) 100%);
+}
+
+/* App Shell — full screen mobile, centered full-height column on desktop */
+#app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--app-max);
+  height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(4, 16, 52, 0.16) 0%, rgba(3, 12, 38, 0.22) 100%);
+}
+
+@media (min-width: 520px) {
+  #app {
+    border-left: 1px solid rgba(56, 178, 255, 0.35);
+    border-right: 1px solid rgba(56, 178, 255, 0.35);
+    box-shadow: 0 0 80px rgba(0, 140, 255, 0.28);
+  }
+}
+
+/* Subtle neon side rim like screenshot frame */
+.app-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  box-shadow: inset 0 0 28px rgba(0, 168, 255, 0.18);
+}
+
+/* HEADER */
+header#topbar {
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(var(--safe-top) + 10px) 14px 8px;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  padding: 0;
+  border-radius: 12px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+  position: relative;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.brand-btn {
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: transform 0.15s ease;
+}
+
+.brand-btn:active {
+  transform: scale(0.97);
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(34, 229, 255, 0.72));
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+}
+
+.brand-title {
+  font-size: clamp(19px, 5.4vw, 24px);
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-shadow: 0 0 14px rgba(34, 229, 255, 0.45);
+  white-space: nowrap;
+}
+
+.brand-title span {
+  color: #3fe6ff;
+}
+
+.brand-sub {
+  font-size: clamp(9.5px, 2.6vw, 11.5px);
+  font-weight: 500;
+  color: rgba(235, 246, 255, 0.9);
+  margin-top: 2px;
+  letter-spacing: 0.15px;
+  white-space: nowrap;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pro-pill {
+  border: 1.5px solid rgba(255, 207, 51, 0.82);
+  background: linear-gradient(135deg, rgba(112, 76, 6, 0.85), rgba(46, 30, 4, 0.92));
+  color: #ffe270;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 10px 5px 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 196, 0, 0.35), inset 0 1px 0 rgba(255, 240, 175, 0.35);
+  transition: transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.pro-pill:active {
+  transform: scale(0.94);
+}
+
+.bell-btn {
+  width: 36px;
+  height: 36px;
+}
+
+.bell-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff4b4b, #d91c1c);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 8px rgba(255, 60, 60, 0.8);
+  border: 1px solid #fff;
+}
+
+.bell-badge.hidden {
+  display: none;
+}
+
+/* HOME STAGE */
+#homeView {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 10px 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+#homeView::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hero area: avatar + left badges + right speech bubble */
+.hero-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: clamp(250px, 38dvh, 410px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+}
+
+/* Ambient pulsing cyan hologram rings behind avatar */
+.hero-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(88vw, 360px);
+  height: min(88vw, 360px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(22, 174, 255, 0.28) 0%, rgba(16, 102, 255, 0.14) 48%, transparent 72%);
+  pointer-events: none;
+  animation: pulseRing 4.2s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.98); opacity: 0.85; }
+  50% { transform: translate(-50%, -50%) scale(1.04); opacity: 1; }
+}
+
+.avatar-wrap {
+  position: relative;
+  width: clamp(280px, 86vw, 375px);
+  height: clamp(280px, 86vw, 375px);
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: -14px;
+  pointer-events: none;
+  animation: floatAvatar 4.8s ease-in-out infinite;
+}
+
+@keyframes floatAvatar {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 18px rgba(0, 170, 255, 0.34));
+}
+
+/* Left floating capability badges */
+.left-badges {
+  position: absolute;
+  left: 0;
+  top: 47%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 6;
+}
+
+.stat-badge {
+  border: 1.5px solid rgba(56, 182, 255, 0.72);
+  background: linear-gradient(135deg, rgba(6, 26, 78, 0.84), rgba(4, 15, 48, 0.88));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 6px 10px 6px 7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  text-align: left;
+  min-width: 96px;
+  box-shadow: 0 4px 16px rgba(0, 12, 40, 0.6), 0 0 12px rgba(24, 156, 255, 0.25), inset 0 1px 0 rgba(160, 224, 255, 0.25);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.stat-badge:hover {
+  border-color: var(--cyan);
+}
+
+.stat-badge:active {
+  transform: scale(0.95);
+}
+
+.stat-badge .b-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-badge .b-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #fff;
+}
+
+.stat-badge .b-sub {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(210, 234, 255, 0.88);
+  line-height: 1.15;
+  margin-top: 1px;
+}
+
+/* Right glowing speech bubble */
+.speech-cluster {
+  position: absolute;
+  right: 2px;
+  top: 47%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 146px;
+}
+
+.speech-bubble {
+  position: relative;
+  border: 1.8px solid rgba(56, 186, 255, 0.9);
+  background: linear-gradient(155deg, rgba(6, 26, 82, 0.88), rgba(3, 14, 48, 0.92));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 10px 12px;
+  font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+  font-size: clamp(12.5px, 3.35vw, 14px);
+  font-weight: 600;
+  line-height: 1.38;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(24, 160, 255, 0.45), inset 0 1px 0 rgba(180, 236, 255, 0.3);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.16s ease;
+}
+
+.speech-bubble:active {
+  transform: scale(0.96);
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  bottom: 24px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-right: 12px solid rgba(56, 186, 255, 0.92);
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  left: -9px;
+  bottom: 25px;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-right: 10px solid rgba(4, 19, 62, 0.94);
+}
+
+.speech-bubble .hi-accent {
+  color: #3fe6ff;
+  font-weight: 700;
+}
+
+/* Voice Soundwave Pill */
+.wave-pill {
+  border: 1.6px solid rgba(56, 186, 255, 0.85);
+  background: linear-gradient(180deg, rgba(8, 36, 102, 0.92), rgba(4, 18, 56, 0.95));
+  border-radius: 999px;
+  padding: 7px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5px;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(24, 160, 255, 0.45), inset 0 1px 0 rgba(160, 230, 255, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  margin-top: -2px;
+}
+
+.wave-pill:active {
+  transform: scale(0.93);
+}
+
+.wave-pill i {
+  display: block;
+  width: 3px;
+  border-radius: 999px;
+  background: #e9f9ff;
+  box-shadow: 0 0 6px rgba(34, 229, 255, 0.8);
+  animation: eqIdle 1.6s ease-in-out infinite;
+}
+
+.wave-pill i:nth-child(1) { height: 7px; animation-delay: 0.0s; }
+.wave-pill i:nth-child(2) { height: 13px; animation-delay: 0.15s; }
+.wave-pill i:nth-child(3) { height: 9px; animation-delay: 0.3s; }
+.wave-pill i:nth-child(4) { height: 20px; animation-delay: 0.1s; }
+.wave-pill i:nth-child(5) { height: 11px; animation-delay: 0.25s; }
+.wave-pill i:nth-child(6) { height: 15px; animation-delay: 0.4s; }
+.wave-pill i:nth-child(7) { height: 7px; animation-delay: 0.2s; }
+
+@keyframes eqIdle {
+  0%, 100% { transform: scaleY(0.82); opacity: 0.85; }
+  50% { transform: scaleY(1.18); opacity: 1; }
+}
+
+.wave-pill.listening {
+  border-color: #22ff92;
+  box-shadow: 0 0 22px rgba(34, 255, 146, 0.72), inset 0 1px 0 rgba(200, 255, 225, 0.4);
+  background: linear-gradient(180deg, rgba(6, 78, 52, 0.94), rgba(4, 38, 28, 0.96));
+}
+
+.wave-pill.listening i {
+  background: #6effb8;
+  animation: eqActive 0.42s ease-in-out infinite alternate;
+}
+
+.wave-pill.speaking {
+  border-color: var(--cyan);
+  box-shadow: 0 0 24px rgba(34, 229, 255, 0.85);
+}
+
+.wave-pill.speaking i {
+  background: #3fe6ff;
+  animation: eqActive 0.32s ease-in-out infinite alternate;
+}
+
+@keyframes eqActive {
+  from { transform: scaleY(0.45); }
+  to { transform: scaleY(1.38); }
+}
+
+/* Center stack (tagline + 6 feature buttons + suggestion card) */
+.home-lower {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 1.5dvh, 14px);
+  padding-top: 2px;
+}
+
+/* Tagline Banner */
+.tagline-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: -10px;
+}
+
+.tagline-pill {
+  border: 1.8px solid rgba(56, 198, 255, 0.9);
+  background: linear-gradient(180deg, rgba(6, 30, 88, 0.92), rgba(3, 15, 50, 0.95));
+  border-radius: 999px;
+  padding: 6px 20px;
+  font-size: clamp(13.5px, 3.8vw, 16px);
+  font-weight: 700;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 20px rgba(24, 174, 255, 0.55), inset 0 1px 0 rgba(190, 236, 255, 0.35);
+  white-space: nowrap;
+}
+
+/* 6 Glossy Feature Buttons */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.f-btn {
+  position: relative;
+  border-radius: 18px;
+  padding: 8px 6px 8px 5px;
+  border: 1.6px solid rgba(255, 255, 255, 0.42);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.14s ease, filter 0.15s ease;
+  min-height: 56px;
+}
+
+.f-btn::before {
+  content: '';
+  position: absolute;
+  inset: 1px 1px 50% 1px;
+  border-radius: 16px 16px 8px 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.02));
+  pointer-events: none;
+}
+
+.f-btn:hover {
+  filter: brightness(1.08);
+}
+
+.f-btn:active {
+  transform: scale(0.94);
+}
+
+.f-icon {
+  position: relative;
+  z-index: 1;
+  width: clamp(32px, 8.5vw, 37px);
+  height: clamp(32px, 8.5vw, 37px);
+  border-radius: 11px;
+  background: linear-gradient(180deg, #ffffff, #e9f4ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.f-meta {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.f-title {
+  font-size: clamp(12.5px, 3.35vw, 15px);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}
+
+.f-sub {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: clamp(8.2px, 2.15vw, 10.2px);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.96);
+  margin-top: 2px;
+  white-space: nowrap;
+  letter-spacing: -0.1px;
+}
+
+/* Exact 6 button gradients */
+.f-chat {
+  background: linear-gradient(180deg, #2ca8ff 0%, #0d5bff 55%, #0738bd 100%);
+  border-color: rgba(138, 222, 255, 0.85);
+  box-shadow: 0 4px 16px rgba(15, 118, 255, 0.55), inset 0 -2px 6px rgba(0, 26, 110, 0.45);
+}
+
+.f-voice {
+  background: linear-gradient(180deg, #32eb82 0%, #09ab4e 58%, #047a35 100%);
+  border-color: rgba(145, 255, 192, 0.85);
+  box-shadow: 0 4px 16px rgba(14, 196, 92, 0.5), inset 0 -2px 6px rgba(0, 68, 28, 0.45);
+}
+
+.f-camera {
+  background: linear-gradient(180deg, #ff56b5 0%, #de1285 58%, #a60760 100%);
+  border-color: rgba(255, 168, 220, 0.85);
+  box-shadow: 0 4px 16px rgba(235, 28, 140, 0.52), inset 0 -2px 6px rgba(96, 0, 52, 0.45);
+}
+
+.f-image {
+  background: linear-gradient(180deg, #ffbf33 0%, #e56d00 58%, #aa4300 100%);
+  border-color: rgba(255, 222, 142, 0.85);
+  box-shadow: 0 4px 16px rgba(242, 128, 0, 0.5), inset 0 -2px 6px rgba(96, 36, 0, 0.45);
+}
+
+.f-video {
+  background: linear-gradient(180deg, #a678ff 0%, #6528e6 58%, #4112a8 100%);
+  border-color: rgba(208, 184, 255, 0.85);
+  box-shadow: 0 4px 16px rgba(118, 52, 240, 0.54), inset 0 -2px 6px rgba(42, 8, 112, 0.45);
+}
+
+.f-creative {
+  background: linear-gradient(180deg, #1ef2a6 0%, #00a86b 58%, #007046 100%);
+  border-color: rgba(154, 255, 218, 0.85);
+  box-shadow: 0 4px 16px rgba(0, 198, 126, 0.5), inset 0 -2px 6px rgba(0, 66, 40, 0.45);
+}
+
+/* Suggestion Card */
+.suggest-card {
+  border: 1.5px solid rgba(56, 178, 255, 0.72);
+  background: linear-gradient(180deg, rgba(6, 26, 76, 0.78), rgba(4, 15, 48, 0.85));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 9px 10px 10px;
+  box-shadow: 0 6px 22px rgba(0, 12, 42, 0.52), 0 0 14px rgba(24, 148, 255, 0.25), inset 0 1px 0 rgba(160, 224, 255, 0.2);
+}
+
+.suggest-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: clamp(12.5px, 3.35vw, 14px);
+  font-weight: 600;
+  color: #f4fbff;
+}
+
+.suggest-chips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+@media (max-width: 345px) {
+  .suggest-chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.s-chip {
+  border: 1.2px solid rgba(72, 184, 255, 0.62);
+  background: linear-gradient(180deg, rgba(16, 52, 128, 0.82), rgba(7, 26, 72, 0.9));
+  border-radius: 999px;
+  padding: 6px 4px;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: clamp(8.8px, 2.35vw, 10.6px);
+  font-weight: 600;
+  color: #eef7ff;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.s-chip:hover {
+  border-color: var(--cyan);
+  background: linear-gradient(180deg, rgba(24, 76, 172, 0.9), rgba(10, 38, 102, 0.95));
+}
+
+.s-chip:active {
+  transform: scale(0.94);
+}
+
+/* Composer Area + Floating Mascot */
+.composer-zone {
+  position: relative;
+  z-index: 18;
+  flex-shrink: 0;
+  padding: 26px 10px 10px;
+}
+
+.composer-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 78px;
+}
+
+body.not-home .composer-zone {
+  padding-top: 8px;
+}
+
+body.not-home .composer-row {
+  padding-right: 0;
+}
+
+.mascot-widget {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.16s ease;
+  animation: mascotBounce 3.6s ease-in-out infinite;
+}
+
+body.not-home .mascot-widget {
+  display: none;
+}
+
+@keyframes mascotBounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.mascot-widget:active {
+  transform: scale(0.93);
+}
+
+.mascot-img {
+  width: 60px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(0, 180, 255, 0.45));
+  margin-bottom: -11px;
+}
+
+.mascot-pill {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, #ffe970 0%, #ffc81e 100%);
+  color: #16181f;
+  font-size: 8.6px;
+  font-weight: 800;
+  line-height: 1.12;
+  padding: 3.5px 7px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1.5px solid #fff3ad;
+  box-shadow: 0 3px 12px rgba(255, 198, 0, 0.48);
+  white-space: nowrap;
+}
+
+.input-shell {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border-radius: 999px;
+  border: 1.6px solid rgba(56, 178, 255, 0.85);
+  background: linear-gradient(180deg, rgba(6, 24, 72, 0.9), rgba(3, 12, 42, 0.94));
+  box-shadow: 0 0 18px rgba(24, 152, 255, 0.35), inset 0 1px 6px rgba(0, 8, 30, 0.7);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 13px;
+}
+
+.input-shell:focus-within {
+  border-color: var(--cyan);
+  box-shadow: 0 0 22px rgba(34, 229, 255, 0.6), inset 0 1px 6px rgba(0, 8, 30, 0.7);
+}
+
+.kb-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+#q {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+  font-size: 13.5px;
+  color: #fff;
+}
+
+#q::placeholder {
+  color: rgba(215, 232, 255, 0.78);
+}
+
+.attached-chip {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--cyan);
+  flex-shrink: 0;
+  display: none;
+  cursor: pointer;
+}
+
+.attached-chip.show {
+  display: block;
+}
+
+.attached-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.send-btn {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.8px solid rgba(130, 232, 255, 0.92);
+  background: linear-gradient(145deg, #3ce8ff 0%, #0d92ff 55%, #0058d9 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(24, 178, 255, 0.65), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.send-btn:hover {
+  filter: brightness(1.08);
+}
+
+.send-btn:active {
+  transform: scale(0.92);
+}
+
+.send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* BOTTOM NAVIGATION BAR */
+nav#bottomNav {
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: stretch;
+  gap: 2px;
+  padding: 5px 6px calc(var(--safe-bottom) + 6px);
+  border-top: 1.6px solid rgba(56, 178, 255, 0.78);
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(180deg, rgba(6, 22, 68, 0.94) 0%, rgba(2, 10, 36, 0.98) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 -6px 26px rgba(0, 120, 255, 0.28);
+}
+
+.nav-tab {
+  border: 0;
+  background: transparent;
+  border-radius: 15px;
+  padding: 6px 4px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  color: rgba(230, 242, 255, 0.88);
+  transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.nav-tab:active {
+  transform: scale(0.94);
+}
+
+.nav-tab span {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.nav-tab.on {
+  background: linear-gradient(180deg, rgba(32, 128, 255, 0.85) 0%, rgba(12, 64, 188, 0.92) 100%);
+  border: 1.2px solid rgba(112, 214, 255, 0.8);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(24, 156, 255, 0.55), inset 0 1px 0 rgba(200, 240, 255, 0.4);
+}
+
+.nav-tab.tab-premium span {
+  color: #ffde6a;
+}
+
+/* OVERLAY VIEWS (Chat / History / Premium / More / Image / Video / Creative / Camera) */
+.view-panel {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  min-height: 0;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeSlide 0.22s ease;
+}
+
+.view-panel.active {
+  display: flex;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px 10px;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.back-btn, .mini-btn {
+  border: 1.3px solid rgba(56, 178, 255, 0.65);
+  background: rgba(8, 30, 86, 0.82);
+  color: #eef8ff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.back-btn:active, .mini-btn:active {
+  transform: scale(0.95);
+}
+
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 178, 255, 0.4) transparent;
+}
+
+/* Glass cards inside panels */
+.g-card {
+  border: 1.4px solid rgba(56, 178, 255, 0.52);
+  background: linear-gradient(180deg, rgba(6, 26, 76, 0.82), rgba(4, 15, 48, 0.88));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 13px;
+  box-shadow: 0 6px 20px rgba(0, 10, 38, 0.42);
+}
+
+.g-card h3 {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.g-card p {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.g-card p:last-child {
+  margin-bottom: 0;
+}
+
+.g-input, .g-textarea, .g-select {
+  width: 100%;
+  border: 1.4px solid rgba(56, 178, 255, 0.62);
+  background: rgba(2, 12, 40, 0.82);
+  border-radius: 14px;
+  padding: 10px 12px;
+  color: #fff;
+  font-size: 13.5px;
+  outline: none;
+  margin-bottom: 9px;
+}
+
+.g-input:focus, .g-textarea:focus, .g-select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px rgba(34, 229, 255, 0.35);
+}
+
+.g-btn {
+  width: 100%;
+  border: 1.4px solid rgba(112, 214, 255, 0.72);
+  background: linear-gradient(135deg, #1ea3ff, #0a4fd9);
+  color: #fff;
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(14, 122, 255, 0.42);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.g-btn:active {
+  transform: scale(0.97);
+}
+
+.g-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.g-btn.alt {
+  background: rgba(12, 38, 102, 0.78);
+  border-color: rgba(56, 178, 255, 0.55);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.g-btn.danger {
+  background: rgba(140, 22, 42, 0.78);
+  border-color: rgba(255, 112, 132, 0.7);
+  box-shadow: none;
+}
+
+.g-btn.gold {
+  background: linear-gradient(135deg, #ffd447, #d68500);
+  border-color: #fff0a8;
+  color: #16181f;
+  box-shadow: 0 4px 16px rgba(255, 190, 0, 0.42);
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-row > .g-btn {
+  flex: 1;
+  min-width: 120px;
+}
+
+/* Chat Messages */
+#chatLog {
+  gap: 10px;
+}
+
+.msg {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 18px;
+  font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+  font-size: 13.8px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: fadeSlide 0.2s ease;
+}
+
+.msg.me {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #1b9cff, #0c52db);
+  border: 1px solid rgba(130, 222, 255, 0.75);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+  box-shadow: 0 4px 14px rgba(14, 128, 255, 0.35);
+}
+
+.msg.ai {
+  align-self: flex-start;
+  background: linear-gradient(160deg, rgba(6, 26, 80, 0.88), rgba(4, 14, 46, 0.94));
+  border: 1.3px solid rgba(56, 178, 255, 0.65);
+  color: #f3faff;
+  border-bottom-left-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 14, 48, 0.48);
+}
+
+.msg-photo {
+  display: block;
+  max-width: 180px;
+  max-height: 180px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.msg-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(56, 178, 255, 0.22);
+}
+
+.msg-act {
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: #a8e4ff;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+}
+
+.typing-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  animation: dotPulse 1s ease-in-out infinite;
+}
+
+.typing-dots i:nth-child(2) { animation-delay: 0.18s; }
+.typing-dots i:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes dotPulse {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Tool / Menu Grid */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.tool-tile {
+  border: 1.4px solid rgba(56, 178, 255, 0.56);
+  background: linear-gradient(155deg, rgba(8, 34, 96, 0.85), rgba(4, 16, 52, 0.92));
+  border-radius: 16px;
+  padding: 13px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.14s ease, border-color 0.15s ease;
+}
+
+.tool-tile:hover { border-color: var(--cyan); }
+.tool-tile:active { transform: scale(0.96); }
+.tool-tile .t-emoji { font-size: 22px; }
+.tool-tile .t-name { font-size: 13.5px; font-weight: 700; }
+.tool-tile .t-desc { font-size: 11px; color: var(--text-muted); line-height: 1.3; }
+
+/* History & Note items */
+.list-item {
+  border: 1.2px solid rgba(56, 178, 255, 0.42);
+  background: rgba(6, 24, 72, 0.72);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.list-item-main {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.list-item-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-item-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.del-btn {
+  border: 0;
+  background: rgba(255, 82, 102, 0.18);
+  color: #ff99a6;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* Style Chips */
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tag-chip {
+  border: 1.2px solid rgba(56, 178, 255, 0.55);
+  background: rgba(10, 38, 102, 0.72);
+  color: #e4f4ff;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tag-chip:active { transform: scale(0.95); }
+
+/* Language grid */
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lang-opt {
+  border: 1.3px solid rgba(56, 178, 255, 0.45);
+  background: rgba(8, 30, 84, 0.78);
+  border-radius: 14px;
+  padding: 9px 11px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.lang-opt.active {
+  border-color: var(--cyan);
+  background: linear-gradient(135deg, rgba(16, 112, 224, 0.85), rgba(8, 56, 152, 0.92));
+  box-shadow: 0 0 14px rgba(34, 229, 255, 0.35);
+}
+
+.lang-opt strong { font-size: 13.5px; }
+.lang-opt span { font-size: 10.5px; color: var(--text-muted); }
+
+/* SIDE DRAWER */
+#drawerMask {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(1, 6, 22, 0.65);
+  backdrop-filter: blur(4px);
+  display: none;
+}
+
+#drawerMask.open { display: block; }
+
+#drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 65;
+  width: min(82vw, 310px);
+  background: linear-gradient(180deg, #071b52 0%, #020a24 100%);
+  border-right: 1.6px solid rgba(56, 178, 255, 0.7);
+  padding: calc(var(--safe-top) + 14px) 14px calc(var(--safe-bottom) + 18px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  transform: translateX(-105%);
+  transition: transform 0.24s ease;
+  box-shadow: 10px 0 40px rgba(0, 120, 255, 0.28);
+}
+
+#drawer.open { transform: translateX(0); }
+
+#drawer h4 {
+  margin: 12px 0 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #6fd8ff;
+}
+
+.d-item {
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  color: #eef7ff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.d-item.on {
+  border-color: rgba(56, 186, 255, 0.75);
+  background: rgba(20, 96, 224, 0.45);
+}
+
+.d-item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* MODAL SHEET */
+#modalMask {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(1, 6, 22, 0.72);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+}
+
+#modalMask.open { display: flex; }
+
+@media (min-width: 520px) {
+  #modalMask { align-items: center; }
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 440px;
+  max-height: 82dvh;
+  overflow-y: auto;
+  border: 1.6px solid rgba(56, 186, 255, 0.85);
+  background: linear-gradient(180deg, #071e5c 0%, #030d2e 100%);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 0 36px rgba(24, 152, 255, 0.45);
+  animation: fadeSlide 0.2s ease;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.modal-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  top: calc(var(--safe-top) + 64px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-14px);
+  z-index: 90;
+  background: rgba(4, 24, 74, 0.95);
+  border: 1.4px solid var(--cyan);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 6px 24px rgba(0, 140, 255, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  white-space: nowrap;
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.preview-img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 1.4px solid rgba(56, 178, 255, 0.65);
+  background: rgba(0, 0, 0, 0.35);
+  margin: 6px 0;
+  display: none;
+}
+
+.preview-img.show { display: block; }
+
+.status-note {
+  font-size: 12.5px;
+  color: #8be6ff;
+  min-height: 18px;
+  margin: 4px 0;
+}
 </style>
 </head>
 <body>
-<nav id="side">
-  <button type="button" id="close">✕ बंद करें</button>
-  <button type="button" id="new">＋ नई चैट</button>
-  <h4>प्रोजेक्ट</h4><div id="projects"></div>
-  <button type="button" id="addp">＋ नया प्रोजेक्ट</button>
-  <h4>सेव चैट</h4><div id="chats"></div>
-  <h4>कनेक्ट</h4>
-  <a href="/comments.html">📷 Instagram कमेंट (सेटअप चाहिए)</a>
-  <button type="button" disabled>📘 Facebook (अभी नहीं जुड़ा)</button>
-  <button type="button" disabled>▶️ YouTube (अभी नहीं जुड़ा)</button>
-</nav>
-<header>
-  <span><button type="button" id="menu">☰</button> <b id="title">✦ Aether AI</b></span>
-  <span>
-    <select id="voice">
-      <option value="1,1">सामान्य आवाज़</option>
-      <option value="1.45,1.05">पतली आवाज़</option>
-      <option value="0.6,0.92">भारी आवाज़</option>
-      <option value="1.8,1.15">बच्चे जैसी</option>
-      <option value="off">🔇 आवाज़ बंद</option>
-    </select>
-  </span>
-</header>
-<main id="log">
-  <div id="hello">
-    <img id="logo" alt="Aether AI" src="data:image/webp;base64,UklGRogNAABXRUJQVlA4IHwNAAAQQACdASqgAKAAPjEWiUMiISEUq1VMIAMEsQHYDmZg/VakdQ402e8f2r9Kewfwq6s+kD4COY/9p9yvbg8wf9XuoX5jP2y9VP0n+gX/Iv711uXoAfuF6bH7t/Cr+0v7Sez9VF/s/9rmj/yv5c8W/AC9j7gUyA5pNJNoCfoX1jf8T/3f6X8QPc39Uf+f1d/+f65HsJ9C02O3P7O+fkzKnUohQNUgVWWS24XsWDpt74auuBu51tBoInQer9pJmjX3cLF9akN4qBNxHc5wOu9nxMQDqbUmBjaFbJ31dRkLEA5f5VeIuMoU7k9a37bEnyR3TIWNylfzwdPorCxwl0fC498qz+AjqIWCxckvQOuzd+7Ov029i8lfUFT78Sm9Y12F3iR5olYniTZ3duD9qRHe9W2Z1eB2cSTK+keSXl6DjY5tMAixu8B8kMct+0/P/SYVniQE+Uqw1qpBXKr3AXHperZzSvWBKqzsa6W7BqrEeLISngm/+dqoyEKG7T5lTnNxIEY4fTjWG2tF2qoHKgLTFww3WMpM/W5QCWauT6N5D4iB30HiNjcbNHnrFdKSUwy2roRErgNKRvjOn2WPSaU8LkVJNSE9I5dqE2w0toJ3PGJh9lwpFDgZCAZttqydkbHq7+zf5FD8669H8gE7ATVJoNXe5MCHwwG7FvLx+T3f/it+A/l1TO1BWvP0EAD+/tWOXFzOIl0DEvrRuKY5+B/SpMMxFwvjrQb57QSmDbgxsW45TWv71SV5HI5onjh58MzdbZr5QEHmDB7G0tSmACkyZaKoWly/zYa8PKF/RsPDZW7uL7mq/3M6b6wf4nDa0gPw0ph8cjydyEj4yezV6f/5cbib2ruLuF/H39aOp/du47r2QUAIJ1CyWHQ/hP/JXHLewj/CEqZHc6QNr90shAi4ZdYgG23zCGKcE02emggcCjOL/9tp31Iv4sju+X0Kir6GbH9vG3gwzmdJHWpvceQClD3bA23sM90+4J5kys/XY5wqyz6y25snne54GW3gfhMteBH/yJkm/TkDTAWHf1H8yHnBCU7pKbXtWiOL0ok2XdJf+MRoJHq+W3gXZje+lgl9iMwdcqmDX2v9kKdk3lPMfSEQZlV4ITVYiE62YU5Yez4bdEaZRkZL1X+jfcdbYIWF7qQ8OM24AXHR9XDWibcR/FeTF2WZIbr+5Z7cR8QPFR7PY5L0qUQnO3HPV+DrXx447ztldUPvrlEYy8x4l2LBvL4qIHVRhIvEQM6xgpHqjxRGvmfbbejUB6kpEXU9xq1DHGRXEoqQJRSL2ZOg3dHK65WXHSTfpkoBujysuh7tXwPezAy7/4lddPlyqB38Tr+S5yXPdySLe8PtQywqrqFFdJPKo9broCm7ncMlajkOQJEmif5WoApqvlZ7dzOqdaKPAe7c+ITybKsEeUIJPzXhrTIl5Ey2edf53mAX1EbVDOG7+WsYrUsFMXm25pDE8sdnEwoVx5/vFPziW1Rf/O72pcOghJH/uN+qQ61pWgcaQd8dDD8KNwfm/Hz4SXBtiq4MKiaZO6DOpIR4mu71BWHN1VbYove3Tjkyckq3fFGp5FSgb7q+C0lbomTh869mj9nE5BIJXc28Ca0jiwrkGRc5L/XH5uDjDqmlowjw9Wl0cFIY7dwJS6CFeSQrTHqDqtYrw/QTROmQamlhAx/O2YCvqefmnv7e7W3xFfDwCvCZmCDMRcnmklyxUpu9NxlqE10grK1KjxXZdGya9hR5QLO+tPDOHcgeByW5drzOt9xYX4hkSYprTYq9+q2u2u8jdP37S0eRimfcMxTSPb1hISmGr+/6AwK/Lk1ff1vy/zyZMd1o3XubJcLLQVD3pzEl6ddw6UdYXIBX8i6OiAAeUT3Z+50mQLUNPkrT04RC13s72VeRJuhUCtzaWOmGbhh5xA+fAXU458bqVQt7lY5NShld9KQW3jELN+j/iX558WL3KcQIJXpoY7kMB7mp8k+H+17jwuoT2UjJ56DjT2rAI1lXZB6UA1gXjD6MMIDp8tEdq+wD89VQkoKv4bWGDAk/B6NAvn/bzluw0f3N3abGIMzjr+0LU/vuC1tjiGENRAdf1lz/esUTl3Z6bOJHGIPyzQnnWiDaX05NN0GaPLTHATuDnMgEQSInLDyC+3CWhaa0cyq6E4fFBQ6KMu2bH43FfXh/0ur3Dac4SfeHDhGvIi/1oXD01uJ4cQs9AEsdmLgnP0ltrcqfshGqMgmqEhwBwXZfneq9qrLJkxgWbEzzauewqDj3Mt0n0CRuKYyvzQLLeWVJUIWVkjDZSJAInUm3j2QAC3ZmhRJXxS+uJhaNRyzy/xM6sZ5N2qIXCoR33XiHHKDnzsZViUTpXQ3AHzm/Hg6aJSQFj29O+5rB4tbsuJKpqwYm1cva+PtSU5j8cFsfIHdQJ82XjV5vf/nk6hn6PCtoatFvnI+9SLFVjrIUZX3KwfI1BJejC8utiDNd/1gcTmmv1hxpk7Hs68r8t1IERo9m6FkIynxEWf2bktdPsD3wAiSANWgV7nl1eJhqPBb+uaNVOYyhAx67OxONGVs6nnVam6ohpnP1IFcaEiHsOlQ54U8+J3Xo3lSga6wlcwIX9jn9/DhyzXTSPL/JId+N6F90nmIqYFP+NWj5vl9+rTAeBvuC5CMi7UoYtdEiu9LG7N5hh4OhwiWtXAnj85sNf1LjZz/jij/pTJ24zfrn88VBfNdBwEkGRrlP8y18SpeNXq6yRP4I2BWtfzz3T9vVBn3mKYmu8O5VGg7o/H1MgtkeQB3dQ6QuVym38qhlnun7UNwuL74PSR2KzUAfybAD4dZOO66Zv/+h033GyP6j0fPos6pxK0zN99BWXKnn46TEJNj3rN0/ohEKy/CMj8IZl5xZQdTwazmL38vttkY1A0y27AUKrGY81yBwFOT5ufEN2USDlZ+DU2mqmOXh2W6duMJdw4CQ3PN+UYbllhhAu1BaJln3CyK+eKhxhJHFo6D6HX6va7MOEVr39yt6BQ7gkdWbNATQjsubC36s/k9uu3cFHH9/v5IB00p1vdv8lJmMMh+MxlC5/p8ODBxsvsfyXUrgSt5qAC6kIym+soOy30eSiFEaDqdSXT1hYqBV2T45GbN27dOFpXjK/3cpPda/EC8YRlgST0AaYc0u97dLT6leXdsV/Gh4U8tB5QWxhgTjPCjpcNi8GxD9Q5uM8UR5/jWm4jOKs+r9N8Q/JlfypFRiYKPg3TGz9NTUJ+UrXxggfMntkWBFmoQdR6FHF7xc2MtIAZubY1qnzERdaUJU/MH5bIamey0CRQSe6i8dpt+rteHAx7NYxy4WnfGaV4gK+UZUNRh8RUybyvWXQdb7wiETbCo4pyG0rKIvTGInLaX4sBQx1G7cON66DDPp/FeTor/6rot9D9Y3scZ0LWxrb0EwkWBPy1m/o8g8h/VXg7zNicrzRhFU0/J/x/kwNrQTuz0mONVWSJT/FJBU7Jk1zrmVV++bMyAB1tR0jslhzlCG1VI0lDd6RLPdr4Q+/qjTO5B3UJd3iAQsReT/jVJrMLoW03kYS3v7l8U44INJd4FVd0X2ttLirN2+NLNWa5795KzrXImqjN/PWC20ciLPPnHEv8hvHtijpVWd5CmgzUYTwCPYaYIkXJwWuVsVxpS+88nkix0ROoiNN2v/mOvnlCywQRZw2enduaH4XkGwTya1zgRH1nPPA9dNfTz6rkm3Lxu2Z2XXHuv48WEHvJ233pRMro33PjBJKJWuVfUqBnqNq0mWbwb2D+zQJKt889w3Uqu+AJMX35v3yJscN/rXc1RnfRlvdgRvU6SwMOkqp3ly9D0BjQLShwqYNMjrIOUubvoxGY4vW1QeXLoH6bkMJCcCmY90yyC5xU8M9ievto8QctqxxkAy7Irq1dXW3lViVx5q6qh33Adm1bsb7k/XDPw1p1gcNNuTfZxBEJSEdDRDNG8FJLzztjc2kPkNIDOJBnYzJ2xKd9pvghYawBDP1qB/NK5Ip7/q+amkRmI9FX6sfO5mWPGIltnHbgvmS3icFJmQLzMWEOa2lqdoZaZVeKWN1EBhMEkfBzDK21YIgabSvDiJs2FSVScSEE6stYLMTd3v71rH6Quq/xV7lxZfReRsPJBC/pX3TQaDnMBMinwzouR4qU5PQtVhf+lgJqnBpm6YIF0JLpvlDf/sLRymn5DIGbHkeM9kNechggfoazi8MhFHotZAtUS/w3mw1Uact3s1n5GpiXz5GIXZa+pNl3h7InxFtb3vQpwCTyr+kNOvM6TMKsGB9+f8n9OcWVIzTI9JXB43sf9r4JYOWPog6gycJqjplzffpcepQx8awfsfTY+v2wuMqJ/MJ/6aV4k5RZK3rpriaxoHerkgoqxBWbY1S6h+ArQFgT7oPJWbWYh2H8Z5v2+qUga9eRQ7QZpjA+vhiEhB4f3YXR1gRv6ijNZPuAfIKWAD1xtC/QiZDcVyc+Ph1GWmkvdocXNSUXa9ZczT1Q9X0EE6L8rXpCOC/LcCo9FtVHoSohs8Uh/x/R+mjOfZRNhBP8uVQcVffpfM/MBQtA46F1kEEscGZE34VWnbOc9zKyFT3faXLr6Vt2mlJJRFhYsQ4PWznmLf50wAAA==">
-    <h2>Aether AI</h2>
-    <p>भारत की सोच, भविष्य की तकनीक</p>
-    <div id="grid">
-      <button type="button" data-do="talk">🎤<span>बोलकर पूछें</span></button>
-      <button type="button" data-do="photo">🖼️<span>फ़ोटो</span></button>
-      <button type="button" data-do="video">🎬<span>वीडियो</span></button>
-      <button type="button" data-do="script">📝<span>रील स्क्रिप्ट</span></button>
-      <button type="button" data-do="ad">📣<span>विज्ञापन</span></button>
-      <button type="button" data-do="learn">📚<span>पढ़ाई</span></button>
-      <button type="button" data-do="social">🌐<span>शेयर</span></button>
-      <button type="button" data-do="vault">🗂️<span>नोट्स</span></button>
+<div class="cosmic-backdrop" aria-hidden="true"></div>
+
+<div id="app">
+  <div class="app-rim" aria-hidden="true"></div>
+
+  <!-- TOP HEADER -->
+  <header id="topbar">
+    <button type="button" class="icon-btn" id="menuBtn" aria-label="Menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <button type="button" class="brand-btn" id="brandBtn" aria-label="Aether AI Home">
+      <svg class="brand-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="aGrad" x1="12" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#48f0ff"/>
+            <stop offset="52%" stop-color="#19a4ff"/>
+            <stop offset="100%" stop-color="#8b4dff"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 6L57 52C58.8 55.3 56.4 59 52.6 59H11.4C7.6 59 5.2 55.3 7 52L32 6Z" stroke="url(#aGrad)" stroke-width="6.5" stroke-linejoin="round"/>
+        <path d="M22 43L32 23L42 43" stroke="#7cf4ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 39H40" stroke="#188aff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-title">AETHER <span>AI</span></div>
+        <div class="brand-sub" id="brandSub">Your Smart AI Assistant</div>
+      </div>
+    </button>
+
+    <div class="top-right">
+      <button type="button" class="pro-pill" id="proTopBtn" aria-label="Pro Plan">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffcf33">
+          <path d="M2 18L4 7L9.5 12L12 5L14.5 12L20 7L22 18H2ZM4 20H20V22H4V20Z"/>
+        </svg>
+        Pro
+      </button>
+      <button type="button" class="icon-btn bell-btn" id="bellBtn" aria-label="Notifications">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="bell-badge" id="bellBadge">1</span>
+      </button>
     </div>
+  </header>
+
+  <!-- HOME VIEW (EXACT SCREENSHOT LAYOUT, FULL-SCREEN RESPONSIVE) -->
+  <section id="homeView" class="view-panel active">
+    <div class="hero-stage">
+      <div class="hero-rings" aria-hidden="true"></div>
+
+      <!-- Left floating 3 badges -->
+      <div class="left-badges">
+        <button type="button" class="stat-badge" id="langBadge">
+          <span class="b-icon">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#22e5ff" stroke-width="2">
+              <circle cx="12" cy="12" r="9.5"/>
+              <ellipse cx="12" cy="12" rx="4" ry="9.5"/>
+              <line x1="2.5" y1="9" x2="21.5" y2="9"/>
+              <line x1="2.5" y1="15" x2="21.5" y2="15"/>
+            </svg>
+          </span>
+          <span>
+            <div class="b-title">12+</div>
+            <div class="b-sub" id="langBadgeSub">Languages</div>
+          </span>
+        </button>
+
+        <button type="button" class="stat-badge" id="fastBadge">
+          <span class="b-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffdf3d">
+              <path d="M13.5 2L4 14h7l-1 8 10-12h-7l.5-8z"/>
+            </svg>
+          </span>
+          <span>
+            <div class="b-title" id="fastBadgeTitle">Fast</div>
+            <div class="b-sub" id="fastBadgeSub">Response</div>
+          </span>
+        </button>
+
+        <button type="button" class="stat-badge" id="secureBadge">
+          <span class="b-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#22e57b">
+              <path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.5 8 10.8 4.6-1.3 8-5.7 8-10.8V5.5L12 2z"/>
+              <path d="M8.8 12.2l2.1 2.1 4.4-4.6" fill="none" stroke="#032916" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>
+            <div class="b-title">100%</div>
+            <div class="b-sub">Secure</div>
+          </span>
+        </button>
+      </div>
+
+      <!-- Center AI Avatar -->
+      <div class="avatar-wrap">
+        <img src="assets/avatar.webp" alt="Aether AI Assistant">
+      </div>
+
+      <!-- Right speech bubble + voice wave pill -->
+      <div class="speech-cluster">
+        <div class="speech-bubble" id="greetingBubble" role="button" tabindex="0">
+          नमस्कार! 👋<br>
+          मैं हूँ <span class="hi-accent">Aether AI</span><br>
+          आपकी क्या मदद<br>
+          कर सकती हूँ?
+        </div>
+        <button type="button" class="wave-pill" id="waveBtn" aria-label="Voice Talk">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Lower Home Interactive Controls -->
+    <div class="home-lower">
+      <div class="tagline-wrap">
+        <div class="tagline-pill">
+          <span aria-hidden="true">✨</span>
+          Your Ideas, My Creativity!
+          <span aria-hidden="true">✨</span>
+        </div>
+      </div>
+
+      <!-- 6 Main Feature Buttons -->
+      <div class="feature-grid">
+        <button type="button" class="f-btn f-chat" data-action="chat">
+          <span class="f-icon">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="#1878ff">
+              <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2z"/>
+              <circle cx="9" cy="11" r="1.4" fill="#fff"/>
+              <circle cx="15" cy="11" r="1.4" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="f-meta">
+            <span class="f-title">Chat</span>
+            <span class="f-sub">(पूछिए कुछ भी)</span>
+          </span>
+        </button>
+
+        <button type="button" class="f-btn f-voice" data-action="voice">
+          <span class="f-icon">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="#0eb556">
+              <rect x="9" y="3" width="6" height="11" rx="3"/>
+              <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6" fill="none" stroke="#0eb556" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="f-meta">
+            <span class="f-title">Voice</span>
+            <span class="f-sub">(आवाज़ से बात)</span>
+          </span>
+        </button>
+
+        <button type="button" class="f-btn f-camera" data-action="camera">
+          <span class="f-icon">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="#e61a8b">
+              <path d="M9 4l-1.5 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4H9z"/>
+              <circle cx="12" cy="13" r="3.6" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="f-meta">
+            <span class="f-title">Camera</span>
+            <span class="f-sub">(देखकर बताएं)</span>
+          </span>
+        </button>
+
+        <button type="button" class="f-btn f-image" data-action="image">
+          <span class="f-icon">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#e56d00" stroke-width="2.1" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <circle cx="8.5" cy="9.5" r="1.8" fill="#e56d00"/>
+              <path d="M4 17l5-5 4 4 3-3 4 4"/>
+            </svg>
+          </span>
+          <span class="f-meta">
+            <span class="f-title">Image</span>
+            <span class="f-sub">(तस्वीर बनाएं)</span>
+          </span>
+        </button>
+
+        <button type="button" class="f-btn f-video" data-action="video">
+          <span class="f-icon">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="#7c3cff">
+              <rect x="3" y="4" width="18" height="16" rx="4"/>
+              <path d="M10 8.5l6 3.5-6 3.5v-7z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="f-meta">
+            <span class="f-title">Video</span>
+            <span class="f-sub">(वीडियो बनाएं)</span>
+          </span>
+        </button>
+
+        <button type="button" class="f-btn f-creative" data-action="creative">
+          <span class="f-icon">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#00a86b" stroke-width="2.2" stroke-linecap="round">
+              <path d="M5 19L16 8"/>
+              <path d="M14 5l5 5" stroke-width="2.6"/>
+              <path d="M6 7l1-2 1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#00a86b" stroke="none"/>
+              <path d="M18 14l.8-1.5.8 1.5 1.5.8-1.5.8-.8 1.5-.8-1.5-1.5-.8 1.5-.8z" fill="#00a86b" stroke="none"/>
+            </svg>
+          </span>
+          <span class="f-meta">
+            <span class="f-title">Creative</span>
+            <span class="f-sub">(डिज़ाइन बनाएं)</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Suggestion Card -->
+      <div class="suggest-card">
+        <div class="suggest-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffd83d">
+            <path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.1V18h6v-1.2c0-.8.3-1.6 1-2.1A7 7 0 0 0 12 2z"/>
+            <rect x="9" y="19" width="6" height="2.2" rx="1" fill="#d9eeff"/>
+          </svg>
+          <span>आज आप क्या जानना चाहते हैं?</span>
+        </div>
+        <div class="suggest-chips" id="suggestChips">
+          <button type="button" class="s-chip" data-ask="कुदरत और प्रकृति के बारे में 5 रोचक जानकारी बताइए">कुदरत की जानकारी</button>
+          <button type="button" class="s-chip" data-ask="जानवरों के बारे में 5 मज़ेदार और अनोखे तथ्य बताइए">जानवरों के बारे में</button>
+          <button type="button" class="s-chip" data-ask="मुझे 5 मज़ेदार और दिमाग़ घुमा देने वाली बातें बताइए">मज़ेदार बातें</button>
+          <button type="button" class="s-chip" id="moreTopicsBtn">कुछ और...</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT VIEW -->
+  <section id="chatView" class="view-panel">
+    <div class="panel-head">
+      <button type="button" class="back-btn" data-go="home">← Home</button>
+      <h2 id="chatTitle">✦ Aether Chat</h2>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="mini-btn" id="speakToggleBtn" aria-label="Toggle Voice Reply">🔊</button>
+        <button type="button" class="mini-btn" id="newChatBtn">＋ नई</button>
+      </div>
+    </div>
+    <div class="panel-body" id="chatLog"></div>
+  </section>
+
+  <!-- CAMERA VISION VIEW -->
+  <section id="cameraView" class="view-panel">
+    <div class="panel-head">
+      <button type="button" class="back-btn" data-go="home">← Home</button>
+      <h2>📸 Camera Vision</h2>
+      <span></span>
+    </div>
+    <div class="panel-body">
+      <div class="g-card">
+        <h3>देखकर बताएं (AI फोटो विश्लेषक)</h3>
+        <p>कैमरे से फोटो खींचें या गैलरी से चुनें। Aether AI फोटो देखकर हिंदी या आपकी चुनी हुई भाषा में जवाब देगी।</p>
+        <div class="btn-row">
+          <label class="g-btn" for="camCapture">📷 कैमरा खोलें</label>
+          <label class="g-btn alt" for="camUpload">🖼️ गैलरी से चुनें</label>
+        </div>
+        <input id="camCapture" type="file" accept="image/*" capture="environment" hidden>
+        <input id="camUpload" type="file" accept="image/*" hidden>
+        <img id="camPreview" class="preview-img" alt="चुनी हुई फोटो">
+        <textarea id="camPrompt" class="g-textarea" rows="2" placeholder="इस फोटो के बारे में क्या पूछना चाहते हैं? (जैसे: इसमें क्या है / इसका हल बताओ)"></textarea>
+        <button type="button" class="g-btn" id="camAnalyzeBtn">✨ AI से पूछें</button>
+        <div class="status-note" id="camMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGE STUDIO VIEW -->
+  <section id="imageView" class="view-panel">
+    <div class="panel-head">
+      <button type="button" class="back-btn" data-go="home">← Home</button>
+      <h2>🖼️ AI Image Studio</h2>
+      <span></span>
+    </div>
+    <div class="panel-body">
+      <div class="g-card">
+        <h3>तस्वीर बनाएं (Flux AI)</h3>
+        <textarea id="imgPrompt" class="g-textarea" rows="3" placeholder="कैसी तस्वीर चाहिए? जैसे: हिमालय के पहाड़ों पर सुनहरा सूर्योदय, सिनेमाई लाइटिंग"></textarea>
+        <div class="chip-wrap">
+          <button type="button" class="tag-chip" data-img-style="realistic ultra detailed 8k photo">रियलिस्टिक</button>
+          <button type="button" class="tag-chip" data-img-style="3d pixar style cute illustration">3D कार्टून</button>
+          <button type="button" class="tag-chip" data-img-style="futuristic neon cyberpunk art">नियॉन साइबर</button>
+          <button type="button" class="tag-chip" data-img-style="traditional indian watercolor painting">पेंटिंग</button>
+        </div>
+        <button type="button" class="g-btn" id="imgGenBtn">🎨 तस्वीर बनाएं</button>
+        <div class="status-note" id="imgMsg"></div>
+        <img id="imgResult" class="preview-img" alt="बनी हुई तस्वीर">
+        <a id="imgDl" class="g-btn alt" download="aether-photo.jpg" style="display:none;margin-top:6px">⬇️ तस्वीर डाउनलोड करें</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO STUDIO VIEW -->
+  <section id="videoView" class="view-panel">
+    <div class="panel-head">
+      <button type="button" class="back-btn" data-go="home">← Home</button>
+      <h2>🎬 AI Video Studio</h2>
+      <span></span>
+    </div>
+    <div class="panel-body">
+      <div class="g-card">
+        <h3>AI वीडियो बनाएं (32 सेकंड रील)</h3>
+        <p>विषय लिखिए — Aether AI खुद 4 सीन की कहानी, तस्वीरें और कैप्शन जोड़कर वीडियो तैयार करेगी।</p>
+        <textarea id="vidTopic" class="g-textarea" rows="2" placeholder="वीडियो किस बारे में हो? जैसे: मेरा गाँव, भारत की सुंदरता, सुबह की प्रेरणा"></textarea>
+        <button type="button" class="g-btn" id="vidGenBtn">🎬 वीडियो बनाओ</button>
+        <div class="status-note" id="vidMsg"></div>
+        <canvas id="vidCanvas" width="540" height="960" style="width:100%;max-height:360px;object-fit:contain;border-radius:14px;display:none;margin-top:8px;border:1.4px solid rgba(56,178,255,0.6)"></canvas>
+        <a id="vidDl" class="g-btn alt" download="aether-video.webm" style="display:none;margin-top:8px">⬇️ वीडियो डाउनलोड करें</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATIVE STUDIO VIEW -->
+  <section id="creativeView" class="view-panel">
+    <div class="panel-head">
+      <button type="button" class="back-btn" data-go="home">← Home</button>
+      <h2>🪄 Creative Studio</h2>
+      <span></span>
+    </div>
+    <div class="panel-body">
+      <div class="g-card">
+        <h3>डिज़ाइन और कंटेंट बनाएं</h3>
+        <div class="tool-grid">
+          <button type="button" class="tool-tile" data-ask="मुझे मेरे चैनल के लिए 5 वायरल शॉर्ट वीडियो आइडिया दो">
+            <span class="t-emoji">💡</span>
+            <span class="t-name">वीडियो आइडिया</span>
+            <span class="t-desc">Reels और Shorts के लिए</span>
+          </button>
+          <button type="button" class="tool-tile" data-ask="30 सेकंड की एक दमदार रील स्क्रिप्ट लिखो। पहले मुझसे विषय पूछो।">
+            <span class="t-emoji">📝</span>
+            <span class="t-name">रील स्क्रिप्ट</span>
+            <span class="t-desc">वायरल हुक और डायलॉग</span>
+          </button>
+          <button type="button" class="tool-tile" data-ask="आकर्षक कैप्शन और ट्रेंडिंग हैशटैग लिखो। पहले मुझसे पोस्ट का विषय पूछो।">
+            <span class="t-emoji">✍️</span>
+            <span class="t-name">कैप्शन व टैग्स</span>
+            <span class="t-desc">Instagram व YouTube</span>
+          </button>
+          <button type="button" class="tool-tile" data-ask="मेरा विज्ञापन (Ad) लिखना है, पहले पूछो किस चीज़ या दुकान का है।">
+            <span class="t-emoji">📣</span>
+            <span class="t-name">विज्ञापन लिखें</span>
+            <span class="t-desc">धंधे और प्रोडक्ट के लिए</span>
+          </button>
+          <button type="button" class="tool-tile" data-ask="मुझे एक सुंदर पोस्टर/लोगो का डिज़ाइन आइडिया और AI प्रॉम्प्ट दो। पहले ब्रांड का नाम पूछो।">
+            <span class="t-emoji">🎨</span>
+            <span class="t-name">पोस्टर / लोगो</span>
+            <span class="t-desc">डिज़ाइन कॉन्सेप्ट</span>
+          </button>
+          <button type="button" class="tool-tile" data-ask="मुझे पढ़ाई और परीक्षा की तैयारी में मदद करो। पहले मेरा विषय पूछो।">
+            <span class="t-emoji">📚</span>
+            <span class="t-name">पढ़ाई सहायक</span>
+            <span class="t-desc">सरल नोट्स और सवाल</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY VIEW -->
+  <section id="historyView" class="view-panel">
+    <div class="panel-head">
+      <h2>🕒 History</h2>
+      <button type="button" class="mini-btn" id="clearHistBtn">🗑️ साफ़ करें</button>
+    </div>
+    <div class="panel-body">
+      <input type="search" id="histSearch" class="g-input" placeholder="पुरानी चैट खोजें...">
+      <div id="historyList" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </section>
+
+  <!-- PREMIUM VIEW -->
+  <section id="premiumView" class="view-panel">
+    <div class="panel-head">
+      <h2>👑 Aether AI Pro</h2>
+      <button type="button" class="mini-btn" data-go="home">← Home</button>
+    </div>
+    <div class="panel-body">
+      <div class="g-card" style="border-color:rgba(255,207,51,0.8)">
+        <h3 style="color:#ffe270">✨ Smart Assistant Settings & Pro</h3>
+        <p>आपका Aether AI अभी पूरी तरह चालू है — चैट, वॉइस, कैमरा, फोटो और वीडियो स्टूडियो सब सक्रिय हैं।</p>
+        <div style="display:flex;flex-direction:column;gap:6px;margin:10px 0;font-size:13px">
+          <div>✅ 14+ भारतीय व वैश्विक भाषाएँ</div>
+          <div>✅ Fast / Deep रिस्पॉन्स मोड</div>
+          <div>✅ कैमरा विज़न (देखकर बताना)</div>
+          <div>✅ AI इमेज व 32-सेकंड वीडियो स्टूडियो</div>
+          <div>✅ निजी लोकल चैट हिस्ट्री व नोट्स</div>
+        </div>
+        <button type="button" class="g-btn gold" id="proDemoBtn">👑 Pro अपडेट की सूचना पाएं</button>
+      </div>
+
+      <div class="g-card">
+        <h3>🔊 आवाज़ सेटिंग (Voice Style)</h3>
+        <select id="voiceSelect" class="g-select" style="margin-bottom:8px">
+          <option value="1,1">सामान्य आवाज़</option>
+          <option value="1.35,1.04">पतली / मधुर आवाज़</option>
+          <option value="0.72,0.94">भारी आवाज़</option>
+          <option value="1.65,1.12">बच्चे जैसी आवाज़</option>
+          <option value="off">🔇 आवाज़ बंद (Mute)</option>
+        </select>
+        <button type="button" class="g-btn alt" id="testVoiceBtn">▶️ आवाज़ चेक करें</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE HUB VIEW -->
+  <section id="moreView" class="view-panel">
+    <div class="panel-head">
+      <h2>⊞ More Tools</h2>
+      <button type="button" class="mini-btn" data-go="home">← Home</button>
+    </div>
+    <div class="panel-body">
+      <div class="tool-grid">
+        <button type="button" class="tool-tile" id="openLangMore">
+          <span class="t-emoji">🌐</span>
+          <span class="t-name">भाषा बदलें</span>
+          <span class="t-desc" id="moreLangDesc">हिन्दी (Hindi)</span>
+        </button>
+        <button type="button" class="tool-tile" id="openSecMore">
+          <span class="t-emoji">🛡️</span>
+          <span class="t-name">सुरक्षा व डेटा</span>
+          <span class="t-desc">100% प्राइवेट लोकल</span>
+        </button>
+        <a class="tool-tile" href="/comments.html">
+          <span class="t-emoji">📷</span>
+          <span class="t-name">Instagram कमेंट</span>
+          <span class="t-desc">AI से जवाब भेजें</span>
+        </a>
+        <button type="button" class="tool-tile" id="openProjMore">
+          <span class="t-emoji">📁</span>
+          <span class="t-name">प्रोजेक्ट्स</span>
+          <span class="t-desc">अलग-अलग मेमोरी</span>
+        </button>
+      </div>
+
+      <div class="g-card">
+        <h3>📤 Social Hub (शेयर करें)</h3>
+        <textarea id="socialPost" class="g-textarea" rows="3" placeholder="अपनी पोस्ट या संदेश यहाँ लिखें..."></textarea>
+        <button type="button" class="g-btn" id="socialShareBtn">📤 WhatsApp / सोशल मीडिया पर भेजें</button>
+      </div>
+
+      <div class="g-card">
+        <h3>🗂️ आइडिया पैड (Notes Vault)</h3>
+        <textarea id="vaultNote" class="g-textarea" rows="2" placeholder="अपना आइडिया या नोट लिखें..."></textarea>
+        <div class="btn-row" style="margin-bottom:8px">
+          <button type="button" class="g-btn alt" id="vaultMicBtn">🎤 बोलकर लिखें</button>
+          <button type="button" class="g-btn" id="vaultSaveBtn">💾 सेव करें</button>
+        </div>
+        <div id="vaultList" style="display:flex;flex-direction:column;gap:7px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSISTENT COMPOSER INPUT + MASCOT -->
+  <div class="composer-zone">
+    <form class="composer-row" id="chatForm" autocomplete="off">
+      <div class="input-shell">
+        <button type="button" class="kb-btn" id="kbBtn" aria-label="Focus Input">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#e4f5ff" stroke-width="1.9" stroke-linejoin="round">
+            <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/>
+            <path d="M6.5 9.5h1M10 9.5h1M13.5 9.5h1M17 9.5h1M6.5 12.5h1M10 12.5h1M13.5 12.5h1M17 12.5h1M8 15.5h8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="attached-chip" id="attachedChip" title="Tap to remove">
+          <img id="attachedThumb" alt="attached">
+        </div>
+        <input id="q" type="text" placeholder="यहां अपना सवाल लिखें...">
+      </div>
+      <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" style="transform:translateX(1px)">
+          <path d="M2.5 20.5L22 12 2.5 3.5 2.5 10l13 2-13 2 0 6.5z"/>
+        </svg>
+      </button>
+
+      <!-- Floating Cute Robot Mascot (visible on Home) -->
+      <button type="button" class="mascot-widget" id="mascotBtn" aria-label="Let's Explore Together">
+        <img class="mascot-img" src="assets/mascot.webp" alt="Aether Mascot">
+        <div class="mascot-pill">Let's Explore<br>Together! ❤️</div>
+      </button>
+    </form>
   </div>
-</main>
-<form id="f">
-  <button type="button" id="mic">🎤</button>
-  <input id="q" placeholder="यहाँ लिखिए…" autocomplete="off">
-  <button class="go">➤</button>
-</form>
-<script>
-const $ = id => document.getElementById(id), past = [], synth = window.speechSynthesis;
-let busy = false, chat = null, db = { chats: [], projects: [], project: null };
-try { db = JSON.parse(localStorage.getItem('aether')) || db; } catch (e) {}
-const save = () => { try { localStorage.setItem('aether', JSON.stringify(db)); } catch (e) {} };
-const project = () => db.projects.find(p => p.id === db.project);
-const hello = $('hello');
-function reset(old) {
-  if (busy) return false;
-  synth?.cancel();
-  chat = old || null;
-  past.length = 0;
-  $('log').textContent = '';
-  if (old) for (const line of old.past) { past.push(line); add(line.replace(/^(User|Assistant): /, ''), line.startsWith('User: ')); }
-  else $('log').append(hello);
-  $('title').textContent = project() ? '📁 ' + project().name : '✦ Aether AI';
-  $('side').style.display = 'none';
-  return true;
-}
-function item(box, text, on, fn) {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.textContent = text;
-  if (on) b.className = 'on';
-  b.onclick = fn;
-  $(box).append(b);
-}
-function menu() {
-  $('projects').textContent = $('chats').textContent = '';
-  item('projects', 'सामान्य', !db.project, () => { if (busy) return; db.project = null; save(); reset(); });
-  db.projects.forEach(p => item('projects', '📁 ' + p.name, p.id === db.project, () => { if (busy) return; db.project = p.id; save(); reset(); }));
-  db.chats.filter(c => c.project === db.project).forEach(c => item('chats', c.title, c === chat, () => reset(c)));
-  $('side').style.display = 'block';
-}
-$('menu').onclick = menu;
-$('close').onclick = () => $('side').style.display = 'none';
-$('new').onclick = () => reset();
-$('addp').onclick = () => {
-  if (busy) return;
-  const name = prompt('प्रोजेक्ट का नाम');
-  if (!name) return;
-  const p = { id: Date.now(), name, info: prompt('इस प्रोजेक्ट में AI को क्या याद रखना है?') || '' };
-  db.projects.push(p);
-  db.project = p.id;
-  save();
-  reset();
-};
-function add(text, me) {
-  if (hello.isConnected) hello.remove();
-  const d = document.createElement('div');
-  d.className = me ? 'm me' : 'm';
-  d.textContent = text;
-  $('log').append(d);
-  d.scrollIntoView();
-  return d;
-}
-function speak(t) {
-  if (!synth) return;
-  synth.cancel();
-  if ($('voice').value === 'off') return;
-  const u = new SpeechSynthesisUtterance(t.replace(/[*#_`]/g, ''));
-  [u.pitch, u.rate] = $('voice').value.split(',').map(Number);
-  u.lang = /[\u0900-\u097F]/.test(t) ? 'hi-IN' : 'en-IN';
-  synth.speak(u);
-}
-$('voice').onchange = () => speak('यह मेरी आवाज़ है');
-async function ask(q) {
-  if (!q || busy) return;
-  busy = true;
-  add(q, true);
-  const out = add('सोच रहा हूँ…');
-  const message = "You are Aether AI, a professional, friendly assistant for people in India. Reply in the user's language, Hindi by default. You can only reply in text; say so if asked to make photos or videos.\n" + (project()?.info ? project().info + ' | ' : '') + past.slice(-6).join('\n') + '\nUser: ' + q;
-  try {
-    const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message }) });
-    const d = await r.json();
-    if (!r.ok || !d.reply) throw new Error(d.error || r.status);
-    out.textContent = d.reply.replace(/\*\*/g, '');
-    past.push('User: ' + q, 'Assistant: ' + d.reply);
-    if (!chat) { chat = { id: Date.now(), title: q.slice(0, 30), project: db.project, past: [] }; db.chats.unshift(chat); db.chats.length = Math.min(db.chats.length, 30); }
-    chat.past.push('User: ' + q, 'Assistant: ' + d.reply);
-    save();
-    speak(d.reply);
-  } catch (e) { out.textContent = 'माफ़ कीजिए, जवाब नहीं आ पाया: ' + e.message; }
-  busy = false;
-}
-if (project()) reset();
-$('f').onsubmit = e => { e.preventDefault(); const q = $('q').value.trim(); if (!busy) $('q').value = ''; ask(q); };
-$('mic').onclick = () => {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return add('माइक के लिए ऐप को Chrome में खोलिए।');
-  synth?.cancel();
-  const rec = new SR();
-  rec.lang = 'hi-IN';
-  rec.onstart = () => $('mic').textContent = '🔴';
-  rec.onend = () => $('mic').textContent = '🎤';
-  rec.onerror = () => add('आवाज़ सुनाई नहीं दी। माइक की अनुमति देकर फिर कोशिश कीजिए।');
-  rec.onresult = e => ask(e.results[0][0].transcript);
-  rec.start();
-};
-</script>
-<style>
-#tabs{display:flex;gap:4px;margin:0 12px 10px;padding:6px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
-#tabs button{flex:1;border:0;font-size:13px;transition:.2s}
-#tabs .on{background:var(--accent);color:#fff;transform:translateY(-3px);box-shadow:0 4px 14px #4f46e580}
-.pg{position:fixed;inset:0 0 76px;background:var(--bg);overflow:auto;padding:20px;z-index:3;display:none;animation:in .25s ease}
-.pg button,.pg a,.pg textarea{display:block;width:100%;margin:8px 0;padding:14px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:inherit;text-decoration:none}
-.pg p{color:var(--soft)}
-@keyframes in{from{opacity:0;transform:translateX(20px)}}
-button:active{transform:scale(.96)}
-</style>
-<section class="pg" id="studio"><h2>AI Studio</h2>
-<button data-q="Give me 5 short video ideas for my audience">💡 वीडियो के आइडिया</button>
-<button data-q="Write a 30 second reel script. Ask me the topic first">🎬 रील स्क्रिप्ट</button>
-<button data-q="Write a caption with hashtags. Ask me the topic first">✍️ कैप्शन और हैशटैग</button>
-<h2>AI वीडियो (32 सेकंड)</h2>
-<textarea id="vtext" rows="2" placeholder="वीडियो किस बारे में? जैसे: मेरा गाँव"></textarea>
-<button id="vgo">🎬 वीडियो बनाओ</button>
-<p id="vmsg"></p><canvas id="cv" width="540" height="960" style="width:100%;border-radius:16px;display:none"></canvas>
-<a id="vdl" download="aether-video.webm" style="display:none">⬇️ वीडियो डाउनलोड करें</a>
-<h2>AI फ़ोटो</h2>
-<textarea id="ptext" rows="3" placeholder="कैसी फ़ोटो चाहिए? जैसे: पहाड़ों में सुबह का गाँव"></textarea>
-<button id="pgo">🖼️ फ़ोटो बनाओ</button>
-<p id="pmsg"></p><img id="pimg" alt="बनी हुई फ़ोटो" style="max-width:100%;border-radius:16px;display:none">
-<a id="pdl" download="aether-photo.jpg" style="display:none">⬇️ डाउनलोड करें</a>
-</section>
-<section class="pg" id="social"><h2>Social Hub</h2>
-<textarea id="post" rows="4" placeholder="अपनी पोस्ट लिखिए"></textarea>
-<button id="share">📤 WhatsApp / Facebook पर भेजें</button>
-<a href="/comments.html">📷 Instagram कमेंट (सेटअप चाहिए)</a>
-<p>ऑटो-पोस्ट, शेड्यूल और आँकड़े अभी जुड़े नहीं हैं।</p></section>
-<section class="pg" id="vault"><h2>आइडिया पैड</h2>
-<textarea id="note" rows="3" placeholder="आइडिया लिखिए"></textarea>
-<button id="say">🎤 बोलकर लिखें</button><button id="keep">💾 सेव करें</button>
-<div id="notes"></div></section>
-<nav id="tabs"><button class="on" data-t="">🏠<br>Home</button><button data-t="studio">✨<br>Studio</button><button data-t="social">🌐<br>Social</button><button data-t="vault">🗂️<br>Vault</button></nav>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav id="bottomNav" aria-label="Bottom Navigation">
+    <button type="button" class="nav-tab on" data-tab="home">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3l9 7.8v9.7a1.5 1.5 0 0 1-1.5 1.5h-4.8v-6.5h-5.4V22H4.5A1.5 1.5 0 0 1 3 20.5v-9.7L12 3z"/>
+      </svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="history">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+        <path d="M3 3v5h5"/>
+        <path d="M12 7v5l3.5 2"/>
+      </svg>
+      <span>History</span>
+    </button>
+    <button type="button" class="nav-tab tab-premium" data-tab="premium">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffcf33">
+        <path d="M2 18L4 6.5l5.5 5L12 4.5l2.5 7L20 6.5 22 18H2zm2 2h16v2H4v-2z"/>
+      </svg>
+      <span>Premium</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="more">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="3" y="3" width="8" height="8" rx="2.2"/>
+        <rect x="13" y="3" width="8" height="8" rx="2.2"/>
+        <rect x="3" y="13" width="8" height="8" rx="2.2"/>
+        <rect x="13" y="13" width="8" height="8" rx="2.2"/>
+      </svg>
+      <span>More</span>
+    </button>
+  </nav>
+</div>
+
+<!-- SIDE DRAWER -->
+<div id="drawerMask"></div>
+<aside id="drawer" aria-label="Navigation Drawer">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+    <strong style="font-size:16px;color:#3fe6ff">✦ Aether AI</strong>
+    <button type="button" class="mini-btn" id="drawerClose">✕ बंद</button>
+  </div>
+  <button type="button" class="d-item" id="dNewChat">＋ नई चैट शुरू करें</button>
+  <button type="button" class="d-item" id="dOpenLang">🌐 भाषा बदलें (<span id="dLangName">हिन्दी</span>)</button>
+  <h4>प्रोजेक्ट्स (Custom Memory)</h4>
+  <div id="dProjects" style="display:flex;flex-direction:column;gap:5px"></div>
+  <button type="button" class="d-item" id="dAddProject">＋ नया प्रोजेक्ट जोड़ें</button>
+  <h4>हाल की चैट</h4>
+  <div id="dChats" style="display:flex;flex-direction:column;gap:5px"></div>
+  <h4>कनेक्ट</h4>
+  <a class="d-item" href="/comments.html">📷 Instagram कमेंट (AI रिप्लाई)</a>
+  <button type="button" class="d-item" disabled>📘 Facebook (जल्द आ रहा है)</button>
+  <button type="button" class="d-item" disabled>▶️ YouTube (जल्द आ रहा है)</button>
+</aside>
+
+<!-- MODAL SHEET -->
+<div id="modalMask">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-head">
+      <h3 id="modalTitle">Aether AI</h3>
+      <button type="button" class="mini-btn" id="modalClose">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" role="status"></div>
+
 <script>
 (() => {
+  'use strict';
+
   const $ = id => document.getElementById(id);
+  const synth = window.speechSynthesis;
+
+  // Supported 14 Languages
+  const LANGS = [
+    { code: 'hi-IN', name: 'हिन्दी', label: 'Hindi', greet: ['नमस्कार! 👋', 'मैं हूँ', 'Aether AI', 'आपकी क्या मदद', 'कर सकती हूँ?'], ph: 'यहां अपना सवाल लिखें...' },
+    { code: 'en-IN', name: 'English', label: 'English (India)', greet: ['Hello! 👋', "I'm", 'Aether AI', 'How can I help', 'you today?'], ph: 'Type your question here...' },
+    { code: 'hi-Latn', name: 'Hinglish', label: 'Hindi + English', greet: ['Namaste! 👋', 'Main hoon', 'Aether AI', 'Aaj kya madad', 'kar sakti hoon?'], ph: 'Yahan apna sawaal likhein...' },
+    { code: 'bn-IN', name: 'বাংলা', label: 'Bengali', greet: ['নমস্কার! 👋', 'আমি', 'Aether AI', 'কীভাবে সাহায্য', 'করতে পারি?'], ph: 'আপনার প্রশ্ন এখানে লিখুন...' },
+    { code: 'mr-IN', name: 'मराठी', label: 'Marathi', greet: ['नमस्कार! 👋', 'मी आहे', 'Aether AI', 'मी तुमची काय मदत', 'करू शकते?'], ph: 'तुमचा प्रश्न येथे लिहा...' },
+    { code: 'ta-IN', name: 'தமிழ்', label: 'Tamil', greet: ['வணக்கம்! 👋', 'நான்', 'Aether AI', 'உங்களுக்கு என்ன', 'உதவி வேண்டும்?'], ph: 'உங்கள் கேள்வியை எழுதுங்கள்...' },
+    { code: 'te-IN', name: 'తెలుగు', label: 'Telugu', greet: ['నమస్కారం! 👋', 'నేను', 'Aether AI', 'మీకు ఏమి సహాయం', 'చేయగలను?'], ph: 'మీ ప్రశ్న ఇక్కడ రాయండి...' },
+    { code: 'gu-IN', name: 'ગુજરાતી', label: 'Gujarati', greet: ['નમસ્તે! 👋', 'હું છું', 'Aether AI', 'હું તમને શું મદદ', 'કરી શકું?'], ph: 'તમારો પ્રશ્ન અહીં લખો...' },
+    { code: 'kn-IN', name: 'ಕನ್ನಡ', label: 'Kannada', greet: ['ನಮಸ್ಕಾರ! 👋', 'ನಾನು', 'Aether AI', 'ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ', 'ಮಾಡಲಿ?'], ph: 'ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಬರೆಯಿರಿ...' },
+    { code: 'ml-IN', name: 'മലയാളം', label: 'Malayalam', greet: ['നമസ്കാരം! 👋', 'ഞാൻ', 'Aether AI', 'എന്ത് സഹായം', 'വേണം?'], ph: 'നിങ്ങളുടെ ചോദ്യം എഴുതുക...' },
+    { code: 'pa-IN', name: 'ਪੰਜਾਬੀ', label: 'Punjabi', greet: ['ਸਤ ਸ੍ਰੀ ਅਕਾਲ! 👋', 'ਮੈਂ ਹਾਂ', 'Aether AI', 'ਮੈਂ ਕੀ ਮਦਦ', 'ਕਰ ਸਕਦੀ ਹਾਂ?'], ph: 'ਆਪਣਾ ਸਵਾਲ ਇੱਥੇ ਲਿਖੋ...' },
+    { code: 'or-IN', name: 'ଓଡ଼ିଆ', label: 'Odia', greet: ['ନମସ୍କାର! 👋', 'ମୁଁ', 'Aether AI', 'କିପରି ସାହାଯ୍ୟ', 'କରିପାରିବି?'], ph: 'ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ...' },
+    { code: 'ur-IN', name: 'اردو', label: 'Urdu', greet: ['آداب! 👋', 'میں ہوں', 'Aether AI', 'میں کیا مدد', 'کر سکتی ہوں؟'], ph: 'اپنا سوال یہاں لکھیں...' },
+    { code: 'ne-NP', name: 'नेपाली', label: 'Nepali', greet: ['नमस्ते! 👋', 'म हुँ', 'Aether AI', 'म के मद्दत', 'गर्न सक्छु?'], ph: 'आफ्नो प्रश्न यहाँ लेख्नुहोस्...' }
+  ];
+
+  // Persistent app state (keeps exact backwards compatibility with `aether` & `aether-notes`)
+  let db = { chats: [], projects: [], project: null };
+  let prefs = { lang: 'hi-IN', fast: true, voice: '1,1', unreadNotif: true };
   let notes = [];
-  try { notes = JSON.parse(localStorage.getItem('aether-notes')) || []; } catch (e) {}
-  const store = () => { try { localStorage.setItem('aether-notes', JSON.stringify(notes)); } catch (e) {} };
-  const show = () => {
-    $('notes').textContent = '';
-    notes.forEach((n, i) => {
-      const b = document.createElement('button');
-      b.textContent = n + '  ✕';
-      b.onclick = () => { if (confirm('यह नोट हटाएँ?')) { notes.splice(i, 1); store(); show(); } };
-      $('notes').append(b);
-    });
-  };
-  const tabs = document.querySelectorAll('#tabs button');
-  const go = t => {
-    navigator.vibrate?.(15);
-    document.querySelectorAll('.pg').forEach(p => p.style.display = p.id === t ? 'block' : 'none');
-    tabs.forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  };
-  tabs.forEach(b => b.onclick = () => go(b.dataset.t));
-  document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { go(''); ask(b.dataset.q); });
-  $('share').onclick = async () => {
-    const text = $('post').value.trim();
-    if (!text) return;
-    if (navigator.share) { try { await navigator.share({ text }); } catch (e) {} }
-    else location.href = 'https://wa.me/?text=' + encodeURIComponent(text);
-  };
-  $('keep').onclick = () => { const v = $('note').value.trim(); if (!v) return; notes.unshift(v); $('note').value = ''; store(); show(); };
-  $('say').onclick = () => {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) return alert('Chrome में खोलिए');
-    const r = new SR();
-    r.lang = 'hi-IN';
-    r.onresult = e => $('note').value += e.results[0][0].transcript + ' ';
-    r.start();
-  };
-  show();
-})();
-</script>
-<style>
-:root{--bg:#070b18;--card:#121a30;--text:#f4f6ff;--soft:#9aa6c4;--line:#27324f;--accent:#6366f1;color-scheme:dark}
-body,.pg{background:radial-gradient(circle at 15% 10%,#06b6d430,transparent 40%),radial-gradient(circle at 90% 30%,#8b5cf630,transparent 45%),#070b18}
-header{background:transparent}
-#title{background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
-form,#tabs{background:#ffffff12;backdrop-filter:blur(14px);border-color:#ffffff26}
-#tabs{border-radius:30px;box-shadow:0 8px 30px #0008}
-#tabs button{background:transparent;border-radius:22px}
-#tabs .on,.go{background:linear-gradient(135deg,#06b6d4,#8b5cf6);border:0;box-shadow:0 0 18px #6366f1aa}
-.pg button,.pg a,.pg textarea,#hello button{background:#ffffff0f;border-color:#ffffff22}
-.m,#hello{animation:up .35s ease}
-#hello button:active,.pg button:active{box-shadow:0 0 20px #22d3eeaa}
-@keyframes up{from{opacity:0;transform:translateY(14px)}}
-</style>
-<script>
-document.getElementById('pgo').onclick = async () => {
-  const $ = id => document.getElementById(id);
-  const text = $('ptext').value.trim();
-  if (!text) return;
-  const post = async (url, body) => {
-    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    const d = await r.json();
-    if (!r.ok || d.error) throw new Error(d.error || r.status);
-    return d;
-  };
-  $('pgo').disabled = true;
-  $('pmsg').textContent = 'फ़ोटो बन रही है…';
-  try {
-    let prompt = text;
-    try { prompt = (await post('/api/chat', { message: 'Translate into a short English image prompt. Reply with the prompt only: ' + text })).reply || text; } catch (e) {}
-    const d = await post('/api/image', { prompt });
-    $('pimg').src = $('pdl').href = 'data:image/jpeg;base64,' + d.image;
-    $('pimg').style.display = $('pdl').style.display = 'block';
-    $('pmsg').textContent = '';
-  } catch (e) { $('pmsg').textContent = 'Error: ' + e.message; }
-  $('pgo').disabled = false;
-};
-</script>
-<style>
-:root{--bg:#f8faf9;--card:#fff;--text:#1f2937;--soft:#6b7280;--line:#e2e8e6;--accent:#0f766e;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#17201f;--card:#202b2a;--text:#eef4f3;--soft:#9fb0ae;--line:#33423f;--accent:#14b8a6;color-scheme:dark}}
-body,.pg{background:var(--bg)}
-#title{background:none;color:var(--text);-webkit-background-clip:initial;background-clip:initial}
-form,#tabs{background:var(--card);backdrop-filter:none;border-color:var(--line)}
-#tabs{box-shadow:none;border-radius:16px}
-#tabs .on,.go{background:var(--accent);box-shadow:none;transform:none}
-.pg button,.pg a,.pg textarea,#hello button{background:var(--card);border-color:var(--line)}
-#hello button:active,.pg button:active{box-shadow:none}
-</style>
-<style>
-:root{--bg:#020a12;--card:#06182a;--text:#d9f8ff;--soft:#6fb6c9;--line:#0e6f8a;--accent:#0891b2;color-scheme:dark}
-body,.pg{background:repeating-linear-gradient(0deg,#22d3ee0d 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,#22d3ee0d 0 1px,transparent 1px 32px),#020a12}
-#title{color:#67e8f9;background:none;letter-spacing:2px;text-shadow:0 0 12px #22d3ee}
-form,#tabs,.pg button,.pg textarea,.pg a,#hello button{border-color:#0e6f8a;box-shadow:0 0 10px #22d3ee33}
-</style>
-<script>
-document.getElementById('vgo').onclick = async () => {
-  const $ = id => document.getElementById(id), topic = $('vtext').value.trim();
-  if (!topic) return;
-  if (!window.MediaRecorder) { $('vmsg').textContent = 'इस ब्राउज़र में वीडियो नहीं बनता। Chrome में खोलिए।'; return; }
-  const post = async (url, body) => {
-    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    const d = await r.json();
-    if (!r.ok || d.error) throw new Error(d.error || r.status);
-    return d;
-  };
-  $('vgo').disabled = true;
-  try {
-    $('vmsg').textContent = 'कहानी लिख रहा हूँ…';
-    const d = await post('/api/chat', { message: 'Make a 4 scene short video about: ' + topic + '. Write exactly 4 lines, no numbering. Each line: a short caption in the language of the topic, then |, then an English image prompt.' });
-    const scenes = d.reply.split('\n').filter(l => l.includes('|')).slice(0, 4).map(l => l.split('|'));
-    if (!scenes.length) throw new Error('कहानी नहीं बनी, दोबारा दबाइए');
-    const shots = [];
-    for (const [i, [caption, prompt]] of scenes.entries()) {
-      $('vmsg').textContent = 'फ़ोटो ' + (i + 1) + '/' + scenes.length;
-      const img = new Image();
-      img.src = 'data:image/jpeg;base64,' + (await post('/api/image', { prompt })).image;
-      await img.decode();
-      shots.push({ img, caption: caption.replace(/[*#]/g, '').trim() });
+  try { db = JSON.parse(localStorage.getItem('aether')) || db; } catch {}
+  try { prefs = { ...prefs, ...(JSON.parse(localStorage.getItem('aether-prefs')) || {}) }; } catch {}
+  try { notes = JSON.parse(localStorage.getItem('aether-notes')) || []; } catch {}
+
+  const saveDB = () => { try { localStorage.setItem('aether', JSON.stringify(db)); } catch {} };
+  const savePrefs = () => { try { localStorage.setItem('aether-prefs', JSON.stringify(prefs)); } catch {} };
+  const saveNotes = () => { try { localStorage.setItem('aether-notes', JSON.stringify(notes)); } catch {} };
+
+  const currentLang = () => LANGS.find(l => l.code === prefs.lang) || LANGS[0];
+  const currentProject = () => db.projects.find(p => p.id === db.project) || null;
+
+  let activeChat = null;
+  let past = [];
+  let busy = false;
+  let pendingImage = null; // { dataUrl, mimeType }
+  let activeRec = null;
+  let toastTimer = null;
+
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  function haptic() {
+    navigator.vibrate?.(12);
+  }
+
+  function applyPrefsUI() {
+    const l = currentLang();
+    const gb = $('greetingBubble');
+    gb.textContent = '';
+    const line1 = document.createTextNode(l.greet[0]);
+    const br1 = document.createElement('br');
+    const line2 = document.createTextNode(l.greet[1] + ' ');
+    const span = document.createElement('span');
+    span.className = 'hi-accent';
+    span.textContent = l.greet[2];
+    const br2 = document.createElement('br');
+    const line3 = document.createTextNode(l.greet[3]);
+    const br3 = document.createElement('br');
+    const line4 = document.createTextNode(l.greet[4]);
+    gb.append(line1, br1, line2, span, br2, line3, br3, line4);
+
+    $('q').placeholder = l.ph;
+    $('langBadgeSub').textContent = l.code === 'hi-IN' ? 'Languages' : l.name;
+    $('dLangName').textContent = l.name;
+    $('moreLangDesc').textContent = `${l.name} (${l.label})`;
+    $('fastBadgeTitle').textContent = prefs.fast ? 'Fast' : 'Deep';
+    $('fastBadgeSub').textContent = prefs.fast ? 'Response' : 'Detailed';
+    $('voiceSelect').value = prefs.voice;
+    $('speakToggleBtn').textContent = prefs.voice === 'off' ? '🔇' : '🔊';
+    $('bellBadge').classList.toggle('hidden', !prefs.unreadNotif);
+    const p = currentProject();
+    $('chatTitle').textContent = p ? '📁 ' + p.name : '✦ Aether Chat';
+  }
+
+  // View navigation
+  const tabMap = { home: 'homeView', history: 'historyView', premium: 'premiumView', more: 'moreView', chat: 'chatView', camera: 'cameraView', image: 'imageView', video: 'videoView', creative: 'creativeView' };
+
+  function showView(name) {
+    haptic();
+    document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+    const target = $(tabMap[name] || 'homeView');
+    if (target) target.classList.add('active');
+    document.body.classList.toggle('not-home', name !== 'home');
+    const navKey = ['home', 'history', 'premium', 'more'].includes(name) ? name : (name === 'chat' ? 'home' : 'more');
+    document.querySelectorAll('#bottomNav .nav-tab').forEach(b => b.classList.toggle('on', b.dataset.tab === navKey));
+    if (name === 'history') renderHistory();
+    if (name === 'more') renderVault();
+    if (name === 'chat') {
+      ensureWelcomeMsg();
+      setTimeout(() => { const log = $('chatLog'); log.scrollTop = log.scrollHeight; }, 40);
     }
-    const cv = $('cv'), g = cv.getContext('2d'), len = 8000;
-    cv.style.display = 'block';
-    $('vmsg').textContent = 'वीडियो रिकॉर्ड हो रहा है, स्क्रीन खुली रखिए…';
-    const rec = new MediaRecorder(cv.captureStream(30)), parts = [];
-    rec.ondataavailable = e => parts.push(e.data);
-    const done = new Promise(ok => rec.onstop = ok);
-    rec.start();
-    const t0 = performance.now();
-    await new Promise(ok => {
-      const draw = now => {
-        const t = now - t0, i = Math.floor(t / len);
-        if (i >= shots.length) return ok();
-        const k = (t % len) / len, h = 960 * (1 + k * 0.15), { img, caption } = shots[i];
-        g.globalAlpha = 1;
-        g.fillStyle = '#000';
-        g.fillRect(0, 0, 540, 960);
-        g.globalAlpha = Math.min(1, k * 8);
-        g.drawImage(img, (540 - h) / 2, (960 - h) / 2, h, h);
-        g.font = 'bold 34px sans-serif';
-        g.textAlign = 'center';
-        const lines = [''];
-        for (const w of caption.split(' ')) {
-          const n = (lines.at(-1) + ' ' + w).trim();
-          if (g.measureText(n).width > 480) lines.push(w); else lines[lines.length - 1] = n;
+    closeDrawer();
+  }
+
+  // Speech synthesis
+  function speak(text) {
+    if (!synth || prefs.voice === 'off') return;
+    try {
+      synth.cancel();
+      const clean = String(text || '').replace(/[*#_`]/g, '').slice(0, 600);
+      const u = new SpeechSynthesisUtterance(clean);
+      const [pitch, rate] = prefs.voice.split(',').map(Number);
+      u.pitch = pitch || 1;
+      u.rate = rate || 1;
+      u.lang = /[\u0900-\u097F]/.test(clean) ? 'hi-IN' : (currentLang().code === 'hi-Latn' ? 'hi-IN' : currentLang().code);
+      u.onstart = () => $('waveBtn').classList.add('speaking');
+      u.onend = u.onerror = () => $('waveBtn').classList.remove('speaking');
+      synth.speak(u);
+    } catch {}
+  }
+
+  // Speech recognition (Voice input)
+  function startVoiceInput(targetCb) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      toast('आवाज़ से बात के लिए Chrome में खोलिए');
+      return;
+    }
+    if (activeRec) {
+      try { activeRec.stop(); } catch {}
+      activeRec = null;
+      return;
+    }
+    synth?.cancel();
+    const rec = new SR();
+    activeRec = rec;
+    rec.lang = currentLang().code === 'hi-Latn' ? 'hi-IN' : currentLang().code;
+    rec.interimResults = false;
+    rec.onstart = () => {
+      $('waveBtn').classList.add('listening');
+      toast('🎙️ बोलिए, मैं सुन रही हूँ...');
+    };
+    rec.onend = () => {
+      activeRec = null;
+      $('waveBtn').classList.remove('listening');
+    };
+    rec.onerror = () => {
+      activeRec = null;
+      $('waveBtn').classList.remove('listening');
+      toast('आवाज़ सुनाई नहीं दी, फिर से कोशिश करें');
+    };
+    rec.onresult = e => {
+      const spoken = e.results?.[0]?.[0]?.transcript?.trim();
+      if (spoken) targetCb(spoken);
+    };
+    try { rec.start(); } catch { activeRec = null; toast('माइक की अनुमति दें'); }
+  }
+
+  // Chat rendering
+  function ensureWelcomeMsg() {
+    const log = $('chatLog');
+    if (log.children.length === 0) {
+      const l = currentLang();
+      addBubble(`${l.greet[0]} ${l.greet[1]} ${l.greet[2]}। ${l.greet[3]} ${l.greet[4]}`, false, null, true);
+    }
+  }
+
+  function addBubble(text, isMe, imgDataUrl, skipActions) {
+    const d = document.createElement('div');
+    d.className = 'msg ' + (isMe ? 'me' : 'ai');
+    if (imgDataUrl) {
+      const im = document.createElement('img');
+      im.src = imgDataUrl;
+      im.className = 'msg-photo';
+      im.alt = 'Uploaded photo';
+      d.append(im);
+    }
+    const content = document.createElement('div');
+    content.textContent = text;
+    d.append(content);
+    if (!isMe && !skipActions) attachMsgActions(d, () => content.textContent);
+    $('chatLog').append(d);
+    $('chatLog').scrollTop = $('chatLog').scrollHeight;
+    return { wrap: d, content };
+  }
+
+  function attachMsgActions(wrap, getText) {
+    if (wrap.querySelector('.msg-actions')) return;
+    const bar = document.createElement('div');
+    bar.className = 'msg-actions';
+    const copyB = document.createElement('button');
+    copyB.type = 'button';
+    copyB.className = 'msg-act';
+    copyB.textContent = '📋 कॉपी';
+    copyB.onclick = async () => {
+      try { await navigator.clipboard.writeText(getText()); toast('कॉपी हो गया ✅'); } catch { toast('कॉपी नहीं हो पाया'); }
+    };
+    const spkB = document.createElement('button');
+    spkB.type = 'button';
+    spkB.className = 'msg-act';
+    spkB.textContent = '🔊 सुनें';
+    spkB.onclick = () => speak(getText());
+    bar.append(copyB, spkB);
+    wrap.append(bar);
+  }
+
+  function resetChat(oldChat) {
+    if (busy) return false;
+    synth?.cancel();
+    activeChat = oldChat || null;
+    past = [];
+    $('chatLog').textContent = '';
+    if (oldChat && Array.isArray(oldChat.past)) {
+      oldChat.past.forEach(line => {
+        past.push(line);
+        const isMe = line.startsWith('User: ');
+        addBubble(line.replace(/^(User|Assistant): /, ''), isMe);
+      });
+    }
+    applyPrefsUI();
+    showView('chat');
+    return true;
+  }
+
+  async function askAI(queryText, imgObj) {
+    const q = String(queryText || '').trim();
+    const img = imgObj || pendingImage;
+    if ((!q && !img) || busy) return;
+
+    pendingImage = null;
+    $('attachedChip').classList.remove('show');
+    showView('chat');
+    busy = true;
+    $('sendBtn').disabled = true;
+
+    const shownQ = q || 'इस फोटो को देखकर समझाइए।';
+    addBubble(shownQ, true, img?.dataUrl);
+
+    const aiMsg = document.createElement('div');
+    aiMsg.className = 'msg ai';
+    const dots = document.createElement('div');
+    dots.className = 'typing-dots';
+    dots.innerHTML = '<i></i><i></i><i></i>';
+    aiMsg.append(dots);
+    $('chatLog').append(aiMsg);
+    $('chatLog').scrollTop = $('chatLog').scrollHeight;
+
+    const l = currentLang();
+    const proj = currentProject();
+    const speedRule = prefs.fast
+      ? 'Keep your answer concise, crisp, and easy to read (3-6 lines unless user asks for more).'
+      : 'Give a thoughtful, detailed, well-structured answer with examples.';
+    const sys = `You are Aether AI, a smart, warm, helpful assistant created for India. Always reply in ${l.name} (${l.label}). ${speedRule}`;
+    const promptText = sys + (proj?.info ? '\nProject Context: ' + proj.info : '') + (past.length ? '\n' + past.slice(-6).join('\n') : '') + '\nUser: ' + shownQ;
+
+    try {
+      const payload = { message: promptText, fast: prefs.fast };
+      if (img) {
+        payload.image = img.dataUrl;
+        payload.mimeType = img.mimeType || 'image/jpeg';
+      }
+      const r = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const raw = await r.text();
+      let d = {};
+      try { d = JSON.parse(raw); } catch {}
+      if (!r.ok || !d.reply) throw new Error(d.error || ('HTTP ' + r.status));
+      const reply = d.reply.replace(/\*\*/g, '').trim();
+      aiMsg.textContent = '';
+      const content = document.createElement('div');
+      content.textContent = reply;
+      aiMsg.append(content);
+      attachMsgActions(aiMsg, () => content.textContent);
+
+      past.push('User: ' + shownQ, 'Assistant: ' + reply);
+      if (!activeChat) {
+        activeChat = { id: Date.now(), title: shownQ.slice(0, 34), project: db.project, past: [], ts: Date.now() };
+        db.chats.unshift(activeChat);
+        db.chats.length = Math.min(db.chats.length, 40);
+      }
+      activeChat.ts = Date.now();
+      activeChat.past.push('User: ' + shownQ, 'Assistant: ' + reply);
+      saveDB();
+      speak(reply);
+    } catch (e) {
+      aiMsg.textContent = 'माफ़ कीजिए, अभी जवाब नहीं मिल पाया: ' + e.message;
+    } finally {
+      busy = false;
+      $('sendBtn').disabled = false;
+      $('chatLog').scrollTop = $('chatLog').scrollHeight;
+    }
+  }
+
+  // History panel
+  function renderHistory() {
+    const q = $('histSearch').value.trim().toLowerCase();
+    const list = $('historyList');
+    list.textContent = '';
+    const items = db.chats.filter(c => !q || (c.title || '').toLowerCase().includes(q));
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'g-card';
+      empty.innerHTML = '<p style="text-align:center;margin:0">अभी कोई सेव चैट नहीं है। Home से बातचीत शुरू करें!</p>';
+      list.append(empty);
+      return;
+    }
+    items.forEach(c => {
+      const row = document.createElement('div');
+      row.className = 'list-item';
+      const main = document.createElement('div');
+      main.className = 'list-item-main';
+      main.onclick = () => resetChat(c);
+      const t = document.createElement('div');
+      t.className = 'list-item-title';
+      t.textContent = c.title || 'बातचीत';
+      const s = document.createElement('div');
+      s.className = 'list-item-sub';
+      const count = Math.floor((c.past?.length || 0) / 2);
+      s.textContent = `${count} सवाल-जवाब` + (c.ts ? ' • ' + new Date(c.ts).toLocaleDateString('hi-IN') : '');
+      main.append(t, s);
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del-btn';
+      del.textContent = '✕';
+      del.onclick = () => {
+        if (confirm('यह चैट हटाएँ?')) {
+          db.chats = db.chats.filter(x => x !== c);
+          if (activeChat === c) activeChat = null;
+          saveDB();
+          renderHistory();
         }
-        g.fillStyle = '#000a';
-        g.fillRect(0, 740, 540, lines.length * 46 + 30);
-        g.fillStyle = '#fff';
-        lines.forEach((l, j) => g.fillText(l, 270, 790 + j * 46));
-        requestAnimationFrame(draw);
       };
-      requestAnimationFrame(draw);
+      row.append(main, del);
+      list.append(row);
     });
-    rec.stop();
-    await done;
-    $('vdl').href = URL.createObjectURL(new Blob(parts, { type: 'video/webm' }));
-    $('vdl').style.display = 'block';
-    $('vmsg').textContent = 'वीडियो तैयार है ✅';
-  } catch (e) { $('vmsg').textContent = 'Error: ' + e.message; }
-  $('vgo').disabled = false;
-};
-</script>
-<style>
-#hello{margin:auto 0;text-align:center}
-#logo{width:120px;height:120px;border-radius:30px;box-shadow:0 0 40px #22d3ee99;animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-#hello h2{font:700 28px system-ui,sans-serif;margin:14px 0 2px}
-#hello p{margin:0 0 18px}
-#grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#hello #grid button{display:flex;align-items:center;gap:10px;width:auto;margin:0;padding:16px 12px;border:0;border-radius:18px;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(135deg,#0891b2,#6d28d9)}
-</style>
-<script>
-(() => {
-  const tab = t => document.querySelector('#tabs [data-t="' + t + '"]').click();
-  const studio = id => { tab('studio'); document.getElementById(id).focus(); document.getElementById(id).scrollIntoView({ block: 'center' }); };
-  const acts = {
-    talk: () => document.getElementById('mic').click(),
-    photo: () => studio('ptext'),
-    video: () => studio('vtext'),
-    script: () => ask('एक रील स्क्रिप्ट बनाओ, पहले विषय पूछो'),
-    ad: () => ask('विज्ञापन लिखना है, पहले पूछो किस चीज़ का'),
-    learn: () => ask('मुझे पढ़ाई में मदद करो, पहले विषय पूछो'),
-    social: () => tab('social'),
-    vault: () => tab('vault')
+  }
+
+  // Vault Notes
+  function renderVault() {
+    const list = $('vaultList');
+    list.textContent = '';
+    if (!notes.length) {
+      const p = document.createElement('p');
+      p.textContent = 'कोई नोट सेव नहीं है।';
+      p.style.cssText = 'font-size:12px;color:rgba(180,210,245,.65);margin:4px 0 0';
+      list.append(p);
+      return;
+    }
+    notes.forEach((n, i) => {
+      const row = document.createElement('div');
+      row.className = 'list-item';
+      const main = document.createElement('div');
+      main.className = 'list-item-main';
+      main.textContent = n;
+      main.style.fontSize = '13px';
+      main.onclick = () => { askAI(n); };
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del-btn';
+      del.textContent = '✕';
+      del.onclick = () => {
+        notes.splice(i, 1);
+        saveNotes();
+        renderVault();
+      };
+      row.append(main, del);
+      list.append(row);
+    });
+  }
+
+  // Drawer
+  function openDrawer() {
+    haptic();
+    const pBox = $('dProjects');
+    pBox.textContent = '';
+    const mkP = (label, on, fn) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'd-item' + (on ? ' on' : '');
+      b.textContent = label;
+      b.onclick = fn;
+      pBox.append(b);
+    };
+    mkP('✦ सामान्य (General)', !db.project, () => { db.project = null; saveDB(); resetChat(); });
+    db.projects.forEach(p => mkP('📁 ' + p.name, p.id === db.project, () => { db.project = p.id; saveDB(); resetChat(); }));
+
+    const cBox = $('dChats');
+    cBox.textContent = '';
+    const recent = db.chats.filter(c => c.project === db.project).slice(0, 8);
+    if (!recent.length) {
+      const p = document.createElement('div');
+      p.textContent = 'कोई चैट नहीं';
+      p.style.cssText = 'font-size:12px;color:rgba(170,205,240,.6);padding:4px 8px';
+      cBox.append(p);
+    } else {
+      recent.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'd-item' + (c === activeChat ? ' on' : '');
+        b.textContent = '💬 ' + (c.title || 'चैट');
+        b.onclick = () => resetChat(c);
+        cBox.append(b);
+      });
+    }
+    $('drawerMask').classList.add('open');
+    $('drawer').classList.add('open');
+  }
+
+  function closeDrawer() {
+    $('drawerMask').classList.remove('open');
+    $('drawer').classList.remove('open');
+  }
+
+  // Modal helper
+  function openModal(title, builder) {
+    haptic();
+    $('modalTitle').textContent = title;
+    const body = $('modalBody');
+    body.textContent = '';
+    builder(body);
+    $('modalMask').classList.add('open');
+  }
+
+  function closeModal() {
+    $('modalMask').classList.remove('open');
+  }
+
+  function openLanguageModal() {
+    openModal('🌐 भाषा चुनें (12+ Languages)', body => {
+      const g = document.createElement('div');
+      g.className = 'lang-grid';
+      LANGS.forEach(l => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lang-opt' + (l.code === prefs.lang ? ' active' : '');
+        const s1 = document.createElement('strong');
+        s1.textContent = l.name;
+        const s2 = document.createElement('span');
+        s2.textContent = l.label;
+        b.append(s1, s2);
+        b.onclick = () => {
+          prefs.lang = l.code;
+          savePrefs();
+          applyPrefsUI();
+          closeModal();
+          toast(`भाषा बदल गई: ${l.name} ✅`);
+        };
+        g.append(b);
+      });
+      body.append(g);
+    });
+  }
+
+  function openSecurityModal() {
+    openModal('🛡️ 100% Secure & Privacy', body => {
+      const c = document.createElement('div');
+      c.className = 'g-card';
+      c.innerHTML = `
+        <p>✅ आपकी सभी चैट हिस्ट्री और नोट्स केवल आपके डिवाइस (LocalStorage) में सुरक्षित रहते हैं।</p>
+        <p>✅ AI API चाबी सर्वर पर सुरक्षित रहती है, ब्राउज़र में कभी साझा नहीं होती।</p>
+        <p>✅ आप जब चाहें अपना पूरा डेटा डाउनलोड या डिलीट कर सकते हैं।</p>
+      `;
+      const row = document.createElement('div');
+      row.className = 'btn-row';
+      row.style.marginTop = '12px';
+
+      const exp = document.createElement('button');
+      exp.type = 'button';
+      exp.className = 'g-btn alt';
+      exp.textContent = '⬇️ बैकअप सेव करें';
+      exp.onclick = () => {
+        const blob = new Blob([JSON.stringify({ db, notes, prefs }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'aether-ai-backup.json';
+        a.click();
+        toast('बैकअप डाउनलोड हो गया ✅');
+      };
+
+      const wipe = document.createElement('button');
+      wipe.type = 'button';
+      wipe.className = 'g-btn danger';
+      wipe.textContent = '🗑️ सब डेटा मिटाएं';
+      wipe.onclick = () => {
+        if (confirm('क्या आप सारी सेव चैट, प्रोजेक्ट और नोट्स हटाना चाहते हैं?')) {
+          db = { chats: [], projects: [], project: null };
+          notes = [];
+          activeChat = null;
+          saveDB();
+          saveNotes();
+          $('chatLog').textContent = '';
+          closeModal();
+          toast('लोकल डेटा साफ़ कर दिया गया');
+        }
+      };
+      row.append(exp, wipe);
+      body.append(c, row);
+    });
+  }
+
+  function openNotifModal() {
+    prefs.unreadNotif = false;
+    savePrefs();
+    applyPrefsUI();
+    openModal('🔔 सूचनाएं (Notifications)', body => {
+      const c = document.createElement('div');
+      c.className = 'g-card';
+      c.innerHTML = `
+        <h3>✨ नया Aether AI इंटरफ़ेस तैयार है!</h3>
+        <p>अब आप चैट, वॉइस, कैमरा विज़न, AI फोटो, 32 सेकंड वीडियो और 14 भाषाओं का एक साथ आनंद ले सकते हैं।</p>
+        <p style="color:#6fe8ff;font-size:11.5px;margin-top:6px">टिप: माइक/वेव बटन दबाकर सीधे आवाज़ में सवाल पूछें!</p>
+      `;
+      body.append(c);
+    });
+  }
+
+  function addNewProject() {
+    const name = prompt('नए प्रोजेक्ट का नाम लिखें:');
+    if (!name || !name.trim()) return;
+    const info = prompt('इस प्रोजेक्ट में Aether AI को क्या याद रखना चाहिए?') || '';
+    const p = { id: Date.now(), name: name.trim(), info: info.trim() };
+    db.projects.push(p);
+    db.project = p.id;
+    saveDB();
+    resetChat();
+    toast(`प्रोजेक्ट "${p.name}" बन गया ✅`);
+  }
+
+  // More Topics rotator on "कुछ और..."
+  const topicSets = [
+    [
+      ['कुदरत की जानकारी', 'कुदरत और प्रकृति के बारे में 5 रोचक जानकारी बताइए'],
+      ['जानवरों के बारे में', 'जानवरों के बारे में 5 मज़ेदार और अनोखे तथ्य बताइए'],
+      ['मज़ेदार बातें', 'मुझे 5 मज़ेदार और दिमाग़ घुमा देने वाली बातें बताइए']
+    ],
+    [
+      ['भारत का इतिहास', 'भारत के इतिहास के 5 गर्व करने लायक तथ्य बताइए'],
+      ['विज्ञान के रहस्य', 'अंतरिक्ष और विज्ञान के 5 अनोखे रहस्य बताइए'],
+      ['कविता लिखो', 'जीवन और उम्मीद पर एक छोटी सुंदर हिंदी कविता लिखिए']
+    ],
+    [
+      ['स्वास्थ्य टिप्स', 'स्वस्थ रहने के 5 आसान रोज़ाना नियम बताइए'],
+      ['बिज़नेस आइडिया', 'भारत में कम निवेश में शुरू होने वाले 5 अच्छे बिज़नेस आइडिया बताइए'],
+      ['कहानी सुनाओ', 'एक छोटी प्रेरणादायक हिंदी कहानी सुनाइए']
+    ]
+  ];
+  let topicIdx = 0;
+
+  // Camera file helper (compresses cleanly so Vercel payload stays small)
+  function readImageResized(file, cb) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1024;
+        let { width, height } = img;
+        if (width > max || height > max) {
+          const s = max / Math.max(width, height);
+          width = Math.round(width * s);
+          height = Math.round(height * s);
+        }
+        const cv = document.createElement('canvas');
+        cv.width = width;
+        cv.height = height;
+        cv.getContext('2d').drawImage(img, 0, 0, width, height);
+        cb(cv.toDataURL('image/jpeg', 0.82), 'image/jpeg');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleCameraFile(file) {
+    if (!file) return;
+    readImageResized(file, (dataUrl, mimeType) => {
+      pendingImage = { dataUrl, mimeType };
+      $('camPreview').src = dataUrl;
+      $('camPreview').classList.add('show');
+      $('attachedThumb').src = dataUrl;
+      $('attachedChip').classList.add('show');
+      $('camMsg').textContent = 'फोटो तैयार है ✅ अब सवाल लिखें या "AI से पूछें" दबाएं।';
+    });
+  }
+
+  // Event bindings
+  $('menuBtn').onclick = openDrawer;
+  $('drawerClose').onclick = closeDrawer;
+  $('drawerMask').onclick = closeDrawer;
+  $('dNewChat').onclick = () => resetChat();
+  $('dOpenLang').onclick = () => { closeDrawer(); openLanguageModal(); };
+  $('dAddProject').onclick = () => { closeDrawer(); addNewProject(); };
+  $('brandBtn').onclick = () => showView('home');
+  $('proTopBtn').onclick = () => showView('premium');
+  $('bellBtn').onclick = openNotifModal;
+  $('modalClose').onclick = closeModal;
+  $('modalMask').onclick = e => { if (e.target === $('modalMask')) closeModal(); };
+
+  $('langBadge').onclick = openLanguageModal;
+  $('openLangMore').onclick = openLanguageModal;
+  $('secureBadge').onclick = openSecurityModal;
+  $('openSecMore').onclick = openSecurityModal;
+  $('openProjMore').onclick = addNewProject;
+
+  $('fastBadge').onclick = () => {
+    prefs.fast = !prefs.fast;
+    savePrefs();
+    applyPrefsUI();
+    toast(prefs.fast ? '⚡ Fast Mode चालू (तेज़ संक्षिप्त जवाब)' : '🧠 Deep Mode चालू (विस्तृत जवाब)');
   };
-  document.querySelectorAll('#grid button').forEach(b => b.onclick = () => acts[b.dataset.do]());
+
+  $('greetingBubble').onclick = () => speak(currentLang().greet.join(' '));
+  $('waveBtn').onclick = () => startVoiceInput(t => askAI(t));
+  $('kbBtn').onclick = () => $('q').focus();
+
+  $('attachedChip').onclick = () => {
+    pendingImage = null;
+    $('attachedChip').classList.remove('show');
+    toast('फोटो हटा दी गई');
+  };
+
+  $('mascotBtn').onclick = () => {
+    const prompts = [
+      'मुझे आज कुछ नया और रोमांचक सिखाइए!',
+      'दुनिया की सबसे हैरान कर देने वाली 3 बातें बताइए।',
+      'आज का दिन शानदार बनाने के लिए एक छोटा मोटिवेशनल विचार दो।'
+    ];
+    askAI(prompts[Math.floor(Math.random() * prompts.length)]);
+  };
+
+  // Feature buttons
+  document.querySelectorAll('[data-action]').forEach(btn => {
+    btn.onclick = () => {
+      const a = btn.dataset.action;
+      if (a === 'chat') { showView('chat'); setTimeout(() => $('q').focus(), 120); }
+      else if (a === 'voice') startVoiceInput(t => askAI(t));
+      else if (a === 'camera') showView('camera');
+      else if (a === 'image') showView('image');
+      else if (a === 'video') showView('video');
+      else if (a === 'creative') showView('creative');
+    };
+  });
+
+  // Back / navigation triggers
+  document.querySelectorAll('[data-go]').forEach(btn => {
+    btn.onclick = () => showView(btn.dataset.go);
+  });
+
+  document.querySelectorAll('#bottomNav .nav-tab').forEach(btn => {
+    btn.onclick = () => showView(btn.dataset.tab);
+  });
+
+  // Suggestion & Creative prompts
+  document.addEventListener('click', e => {
+    const askBtn = e.target.closest('[data-ask]');
+    if (askBtn) askAI(askBtn.dataset.ask);
+  });
+
+  $('moreTopicsBtn').onclick = () => {
+    topicIdx = (topicIdx + 1) % topicSets.length;
+    const chips = $('suggestChips').querySelectorAll('.s-chip:not(#moreTopicsBtn)');
+    topicSets[topicIdx].forEach(([label, prompt], i) => {
+      if (chips[i]) {
+        chips[i].textContent = label;
+        chips[i].dataset.ask = prompt;
+      }
+    });
+    toast('नए सुझाव आ गए ✨');
+  };
+
+  // Persistent Chat form
+  $('chatForm').onsubmit = e => {
+    e.preventDefault();
+    const val = $('q').value.trim();
+    if (!val && !pendingImage) { $('q').focus(); return; }
+    if (!busy) $('q').value = '';
+    askAI(val);
+  };
+
+  $('newChatBtn').onclick = () => resetChat();
+  $('speakToggleBtn').onclick = () => {
+    if (prefs.voice === 'off') {
+      prefs.voice = '1,1';
+      toast('🔊 आवाज़ चालू');
+    } else {
+      prefs.voice = 'off';
+      synth?.cancel();
+      toast('🔇 आवाज़ बंद');
+    }
+    savePrefs();
+    applyPrefsUI();
+  };
+
+  // Camera view
+  $('camCapture').onchange = e => handleCameraFile(e.target.files?.[0]);
+  $('camUpload').onchange = e => handleCameraFile(e.target.files?.[0]);
+  $('camAnalyzeBtn').onclick = () => {
+    if (!pendingImage) {
+      toast('पहले फोटो खींचें या चुनें');
+      return;
+    }
+    const q = $('camPrompt').value.trim() || 'इस फोटो में क्या दिख रहा है? आसान भाषा में विस्तार से बताइए।';
+    $('camPrompt').value = '';
+    askAI(q, pendingImage);
+  };
+
+  // Image Studio
+  document.querySelectorAll('[data-img-style]').forEach(ch => {
+    ch.onclick = () => {
+      const cur = $('imgPrompt').value.trim();
+      $('imgPrompt').value = cur ? `${cur}, ${ch.dataset.imgStyle}` : ch.dataset.imgStyle;
+    };
+  });
+
+  $('imgGenBtn').onclick = async () => {
+    const text = $('imgPrompt').value.trim();
+    if (!text) { toast('पहले तस्वीर का विवरण लिखें'); return; }
+    $('imgGenBtn').disabled = true;
+    $('imgMsg').textContent = 'तस्वीर बन रही है, कृपया रुकें...';
+    $('imgResult').classList.remove('show');
+    $('imgDl').style.display = 'none';
+    const post = async (url, body) => {
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const d = await r.json();
+      if (!r.ok || d.error) throw new Error(d.error || r.status);
+      return d;
+    };
+    try {
+      let prompt = text;
+      try {
+        const t = await post('/api/chat', { message: 'Translate into a concise English image generation prompt. Reply with the prompt only: ' + text, fast: true });
+        if (t.reply) prompt = t.reply;
+      } catch {}
+      const d = await post('/api/image', { prompt });
+      const src = 'data:image/jpeg;base64,' + d.image;
+      $('imgResult').src = $('imgDl').href = src;
+      $('imgResult').classList.add('show');
+      $('imgDl').style.display = 'inline-flex';
+      $('imgMsg').textContent = 'तस्वीर तैयार है ✅';
+    } catch (e) {
+      $('imgMsg').textContent = 'Error: ' + e.message;
+    } finally {
+      $('imgGenBtn').disabled = false;
+    }
+  };
+
+  // Video Studio (preserves full 32s 4-scene canvas reel generator)
+  $('vidGenBtn').onclick = async () => {
+    const topic = $('vidTopic').value.trim();
+    if (!topic) { toast('पहले वीडियो का विषय लिखें'); return; }
+    if (!window.MediaRecorder) {
+      $('vidMsg').textContent = 'इस ब्राउज़र में वीडियो नहीं बनता। Chrome में खोलिए।';
+      return;
+    }
+    const post = async (url, body) => {
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const d = await r.json();
+      if (!r.ok || d.error) throw new Error(d.error || r.status);
+      return d;
+    };
+    $('vidGenBtn').disabled = true;
+    $('vidDl').style.display = 'none';
+    try {
+      $('vidMsg').textContent = 'कहानी लिख रही हूँ...';
+      const d = await post('/api/chat', {
+        message: 'Make a 4 scene short video about: ' + topic + '. Write exactly 4 lines, no numbering. Each line: a short caption in the language of the topic, then |, then an English image prompt.'
+      });
+      const scenes = String(d.reply || '').split('\n').filter(l => l.includes('|')).slice(0, 4).map(l => l.split('|'));
+      if (!scenes.length) throw new Error('कहानी नहीं बनी, दोबारा कोशिश करें');
+      const shots = [];
+      for (const [i, [caption, prompt]] of scenes.entries()) {
+        $('vidMsg').textContent = `फ़ोटो ${i + 1}/${scenes.length} बन रही है...`;
+        const img = new Image();
+        img.src = 'data:image/jpeg;base64,' + (await post('/api/image', { prompt })).image;
+        await img.decode();
+        shots.push({ img, caption: caption.replace(/[*#]/g, '').trim() });
+      }
+      const cv = $('vidCanvas'), g = cv.getContext('2d'), len = 8000;
+      cv.style.display = 'block';
+      $('vidMsg').textContent = 'वीडियो रिकॉर्ड हो रहा है, स्क्रीन खुली रखें...';
+      const rec = new MediaRecorder(cv.captureStream(30)), parts = [];
+      rec.ondataavailable = e => parts.push(e.data);
+      const done = new Promise(ok => { rec.onstop = ok; });
+      rec.start();
+      const t0 = performance.now();
+      await new Promise(ok => {
+        const draw = now => {
+          const t = now - t0, i = Math.floor(t / len);
+          if (i >= shots.length) return ok();
+          const k = (t % len) / len, h = 960 * (1 + k * 0.15), { img, caption } = shots[i];
+          g.globalAlpha = 1;
+          g.fillStyle = '#000';
+          g.fillRect(0, 0, 540, 960);
+          g.globalAlpha = Math.min(1, k * 8);
+          g.drawImage(img, (540 - h) / 2, (960 - h) / 2, h, h);
+          g.font = 'bold 34px sans-serif';
+          g.textAlign = 'center';
+          const lines = [''];
+          for (const w of caption.split(' ')) {
+            const n = (lines.at(-1) + ' ' + w).trim();
+            if (g.measureText(n).width > 480) lines.push(w); else lines[lines.length - 1] = n;
+          }
+          g.fillStyle = 'rgba(0,0,0,0.68)';
+          g.fillRect(0, 740, 540, lines.length * 46 + 30);
+          g.fillStyle = '#fff';
+          lines.forEach((l, j) => g.fillText(l, 270, 790 + j * 46));
+          requestAnimationFrame(draw);
+        };
+        requestAnimationFrame(draw);
+      });
+      rec.stop();
+      await done;
+      $('vidDl').href = URL.createObjectURL(new Blob(parts, { type: 'video/webm' }));
+      $('vidDl').style.display = 'inline-flex';
+      $('vidMsg').textContent = 'वीडियो तैयार है ✅';
+    } catch (e) {
+      $('vidMsg').textContent = 'Error: ' + e.message;
+    } finally {
+      $('vidGenBtn').disabled = false;
+    }
+  };
+
+  // History Search & Clear
+  $('histSearch').oninput = renderHistory;
+  $('clearHistBtn').onclick = () => {
+    if (!db.chats.length) return;
+    if (confirm('सारी चैट हिस्ट्री हटा दें?')) {
+      db.chats = [];
+      activeChat = null;
+      saveDB();
+      renderHistory();
+      toast('हिस्ट्री साफ़ हो गई');
+    }
+  };
+
+  // Premium / Voice
+  $('voiceSelect').onchange = () => {
+    prefs.voice = $('voiceSelect').value;
+    savePrefs();
+    applyPrefsUI();
+    speak('नमस्कार, यह मेरी नई आवाज़ है।');
+  };
+  $('testVoiceBtn').onclick = () => {
+    if (prefs.voice === 'off') toast('आवाज़ बंद है — ऊपर से कोई आवाज़ चुनें');
+    else speak('नमस्कार! मैं हूँ Aether AI, आपकी स्मार्ट असिस्टेंट।');
+  };
+  $('proDemoBtn').onclick = () => toast('👑 आप पहले से ही Aether AI के सभी फीचर्स यूज़ कर रहे हैं!');
+
+  // Social Hub & Notes Vault
+  $('socialShareBtn').onclick = async () => {
+    const text = $('socialPost').value.trim();
+    if (!text) { toast('पहले कुछ लिखें'); return; }
+    if (navigator.share) {
+      try { await navigator.share({ text }); } catch {}
+    } else {
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    }
+  };
+  $('vaultSaveBtn').onclick = () => {
+    const v = $('vaultNote').value.trim();
+    if (!v) return;
+    notes.unshift(v);
+    $('vaultNote').value = '';
+    saveNotes();
+    renderVault();
+    toast('आइडिया सेव हो गया 💾');
+  };
+  $('vaultMicBtn').onclick = () => startVoiceInput(t => {
+    $('vaultNote').value = ($('vaultNote').value + ' ' + t).trim();
+  });
+
+  // Init
+  applyPrefsUI();
+  renderVault();
 })();
 </script>
 </body>
