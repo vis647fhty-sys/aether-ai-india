@@ -1,6 +1,6 @@
 // Aether AI - email/password login (Supabase)
-const SUPABASE_URL = 'https://mbtllyarekdsbzqsvscx.supabase.co';
-const SUPABASE_KEY = 'YAHAN_PUBLISHABLE_KEY_PASTE_KAREIN'; // sb_publishable_... (secret key kabhi nahi)
+const SUPABASE_URL = https://mbtllyarekdsbzqsvscx.supabase.co
+const SUPABASE_KEY = sb_publishable_tJjODDt6gTpzHf_iJVgGBg_U-uPcLh1
 
 (function () {
   const box = document.createElement('div');
