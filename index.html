@@ -182,5 +182,114 @@ $('mic').onclick = () => {
   rec.start();
 };
 </script>
+<style>
+#tabs{display:flex;gap:4px;margin:0 12px 10px;padding:6px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+#tabs button{flex:1;border:0;font-size:13px;transition:.2s}
+#tabs .on{background:var(--accent);color:#fff;transform:translateY(-3px);box-shadow:0 4px 14px #4f46e580}
+.pg{position:fixed;inset:0 0 76px;background:var(--bg);overflow:auto;padding:20px;z-index:3;display:none;animation:in .25s ease}
+.pg button,.pg a,.pg textarea{display:block;width:100%;margin:8px 0;padding:14px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:inherit;text-decoration:none}
+.pg p{color:var(--soft)}
+@keyframes in{from{opacity:0;transform:translateX(20px)}}
+button:active{transform:scale(.96)}
+</style>
+<section class="pg" id="studio"><h2>AI Studio</h2>
+<button data-q="Give me 5 short video ideas for my audience">💡 वीडियो के आइडिया</button>
+<button data-q="Write a 30 second reel script. Ask me the topic first">🎬 रील स्क्रिप्ट</button>
+<button data-q="Write a caption with hashtags. Ask me the topic first">✍️ कैप्शन और हैशटैग</button>
+<h2>AI फ़ोटो</h2>
+<textarea id="ptext" rows="3" placeholder="कैसी फ़ोटो चाहिए? जैसे: पहाड़ों में सुबह का गाँव"></textarea>
+<button id="pgo">🖼️ फ़ोटो बनाओ</button>
+<p id="pmsg"></p><img id="pimg" alt="बनी हुई फ़ोटो" style="max-width:100%;border-radius:16px;display:none">
+<a id="pdl" download="aether-photo.jpg" style="display:none">⬇️ डाउनलोड करें</a>
+<p>वीडियो बनाना अभी जुड़ा नहीं है।</p></section>
+<section class="pg" id="social"><h2>Social Hub</h2>
+<textarea id="post" rows="4" placeholder="अपनी पोस्ट लिखिए"></textarea>
+<button id="share">📤 WhatsApp / Facebook पर भेजें</button>
+<a href="/comments.html">📷 Instagram कमेंट (सेटअप चाहिए)</a>
+<p>ऑटो-पोस्ट, शेड्यूल और आँकड़े अभी जुड़े नहीं हैं।</p></section>
+<section class="pg" id="vault"><h2>आइडिया पैड</h2>
+<textarea id="note" rows="3" placeholder="आइडिया लिखिए"></textarea>
+<button id="say">🎤 बोलकर लिखें</button><button id="keep">💾 सेव करें</button>
+<div id="notes"></div></section>
+<nav id="tabs"><button class="on" data-t="">🏠<br>Home</button><button data-t="studio">✨<br>Studio</button><button data-t="social">🌐<br>Social</button><button data-t="vault">🗂️<br>Vault</button></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let notes = [];
+  try { notes = JSON.parse(localStorage.getItem('aether-notes')) || []; } catch (e) {}
+  const store = () => { try { localStorage.setItem('aether-notes', JSON.stringify(notes)); } catch (e) {} };
+  const show = () => {
+    $('notes').textContent = '';
+    notes.forEach((n, i) => {
+      const b = document.createElement('button');
+      b.textContent = n + '  ✕';
+      b.onclick = () => { if (confirm('यह नोट हटाएँ?')) { notes.splice(i, 1); store(); show(); } };
+      $('notes').append(b);
+    });
+  };
+  const tabs = document.querySelectorAll('#tabs button');
+  const go = t => {
+    navigator.vibrate?.(15);
+    document.querySelectorAll('.pg').forEach(p => p.style.display = p.id === t ? 'block' : 'none');
+    tabs.forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  };
+  tabs.forEach(b => b.onclick = () => go(b.dataset.t));
+  document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { go(''); ask(b.dataset.q); });
+  $('share').onclick = async () => {
+    const text = $('post').value.trim();
+    if (!text) return;
+    if (navigator.share) { try { await navigator.share({ text }); } catch (e) {} }
+    else location.href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  };
+  $('keep').onclick = () => { const v = $('note').value.trim(); if (!v) return; notes.unshift(v); $('note').value = ''; store(); show(); };
+  $('say').onclick = () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return alert('Chrome में खोलिए');
+    const r = new SR();
+    r.lang = 'hi-IN';
+    r.onresult = e => $('note').value += e.results[0][0].transcript + ' ';
+    r.start();
+  };
+  show();
+})();
+</script>
+<style>
+:root{--bg:#070b18;--card:#121a30;--text:#f4f6ff;--soft:#9aa6c4;--line:#27324f;--accent:#6366f1;color-scheme:dark}
+body,.pg{background:radial-gradient(circle at 15% 10%,#06b6d430,transparent 40%),radial-gradient(circle at 90% 30%,#8b5cf630,transparent 45%),#070b18}
+header{background:transparent}
+#title{background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+form,#tabs{background:#ffffff12;backdrop-filter:blur(14px);border-color:#ffffff26}
+#tabs{border-radius:30px;box-shadow:0 8px 30px #0008}
+#tabs button{background:transparent;border-radius:22px}
+#tabs .on,.go{background:linear-gradient(135deg,#06b6d4,#8b5cf6);border:0;box-shadow:0 0 18px #6366f1aa}
+.pg button,.pg a,.pg textarea,#hello button{background:#ffffff0f;border-color:#ffffff22}
+.m,#hello{animation:up .35s ease}
+#hello button:active,.pg button:active{box-shadow:0 0 20px #22d3eeaa}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+</style>
+<script>
+document.getElementById('pgo').onclick = async () => {
+  const $ = id => document.getElementById(id);
+  const text = $('ptext').value.trim();
+  if (!text) return;
+  const post = async (url, body) => {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json();
+    if (!r.ok || d.error) throw new Error(d.error || r.status);
+    return d;
+  };
+  $('pgo').disabled = true;
+  $('pmsg').textContent = 'फ़ोटो बन रही है…';
+  try {
+    let prompt = text;
+    try { prompt = (await post('/api/chat', { message: 'Translate into a short English image prompt. Reply with the prompt only: ' + text })).reply || text; } catch (e) {}
+    const d = await post('/api/image', { prompt });
+    $('pimg').src = $('pdl').href = 'data:image/jpeg;base64,' + d.image;
+    $('pimg').style.display = $('pdl').style.display = 'block';
+    $('pmsg').textContent = '';
+  } catch (e) { $('pmsg').textContent = 'Error: ' + e.message; }
+  $('pgo').disabled = false;
+};
+</script>
 </body>
 </html>
