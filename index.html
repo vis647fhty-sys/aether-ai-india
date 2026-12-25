@@ -793,10 +793,10 @@ body.not-home .mascot-widget {
   z-index: 2;
   background: linear-gradient(180deg, #ffe970 0%, #ffc81e 100%);
   color: #16181f;
-  font-size: 8.6px;
+  font-size: 8.2px;
   font-weight: 800;
   line-height: 1.12;
-  padding: 3.5px 7px;
+  padding: 3.5px 8px;
   border-radius: 10px;
   text-align: center;
   border: 1.5px solid #fff3ad;
@@ -964,11 +964,11 @@ nav#bottomNav {
   display: none;
   flex-direction: column;
   overflow: hidden;
-  animation: fadeSlide 0.22s ease;
 }
 
 .view-panel.active {
   display: flex;
+  animation: fadeSlide 0.2s ease;
 }
 
 @keyframes fadeSlide {
@@ -1496,6 +1496,55 @@ nav#bottomNav {
 
 .preview-img.show { display: block; }
 
+#camLiveWrap {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+#camLiveWrap.show { display: flex; }
+
+#camVideo {
+  width: 100%;
+  max-height: 290px;
+  border-radius: 16px;
+  border: 1.8px solid var(--cyan);
+  background: #000;
+  object-fit: cover;
+  box-shadow: 0 0 18px rgba(34, 229, 255, 0.32);
+}
+
+.mascot-widget.pop {
+  animation: mascotPop 0.55s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes mascotPop {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.16) rotate(-8deg) translateY(-6px); }
+  55% { transform: scale(1.12) rotate(8deg) translateY(-10px); }
+  80% { transform: scale(0.96) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.mascot-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1.3px solid rgba(56, 186, 255, 0.55);
+  background: rgba(6, 26, 78, 0.72);
+}
+
+.mascot-hero img {
+  width: 64px;
+  height: auto;
+  filter: drop-shadow(0 0 12px rgba(34, 229, 255, 0.5));
+  animation: mascotBounce 2.8s ease-in-out infinite;
+}
+
 .status-note {
   font-size: 12.5px;
   color: #8be6ff;
@@ -1762,12 +1811,26 @@ nav#bottomNav {
         <h3>देखकर बताएं (AI फोटो विश्लेषक)</h3>
         <p>कैमरे से फोटो खींचें या गैलरी से चुनें। Aether AI फोटो देखकर हिंदी या आपकी चुनी हुई भाषा में जवाब देगी।</p>
         <div class="btn-row">
-          <label class="g-btn" for="camCapture">📷 कैमरा खोलें</label>
+          <button type="button" class="g-btn" id="camLiveBtn">📷 लाइव कैमरा खोलें</button>
           <label class="g-btn alt" for="camUpload">🖼️ गैलरी से चुनें</label>
         </div>
         <input id="camCapture" type="file" accept="image/*" capture="environment" hidden>
         <input id="camUpload" type="file" accept="image/*" hidden>
+        <div id="camLiveWrap">
+          <video id="camVideo" autoplay playsinline muted></video>
+          <div class="btn-row">
+            <button type="button" class="g-btn" id="camSnapBtn">📸 फोटो खींचें</button>
+            <button type="button" class="g-btn alt" id="camFlipBtn">🔄 बदलें</button>
+            <button type="button" class="g-btn danger" id="camStopBtn" style="flex:0 0 auto;min-width:auto">✕</button>
+          </div>
+        </div>
         <img id="camPreview" class="preview-img" alt="चुनी हुई फोटो">
+        <div class="chip-wrap" style="margin-top:6px">
+          <button type="button" class="tag-chip" data-cam-q="इस फोटो में क्या दिख रहा है? आसान भाषा में बताइए।">इसमें क्या है?</button>
+          <button type="button" class="tag-chip" data-cam-q="इस फोटो में लिखे सवाल या गणित को स्टेप-बाय-स्टेप हल कीजिए।">सवाल हल करो</button>
+          <button type="button" class="tag-chip" data-cam-q="इस फोटो में लिखा सारा टेक्स्ट पढ़कर साफ लिखिए।">टेक्स्ट पढ़ो</button>
+          <button type="button" class="tag-chip" data-cam-q="इस फोटो में जो लिखा है उसका हिंदी/अंग्रेजी में अनुवाद कीजिए।">अनुवाद करो</button>
+        </div>
         <textarea id="camPrompt" class="g-textarea" rows="2" placeholder="इस फोटो के बारे में क्या पूछना चाहते हैं? (जैसे: इसमें क्या है / इसका हल बताओ)"></textarea>
         <button type="button" class="g-btn" id="camAnalyzeBtn">✨ AI से पूछें</button>
         <div class="status-note" id="camMsg"></div>
@@ -2150,6 +2213,7 @@ nav#bottomNav {
 
   function showView(name) {
     haptic();
+    if (name !== 'camera' && typeof stopLiveCamera === 'function') stopLiveCamera();
     document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
     const target = $(tabMap[name] || 'homeView');
     if (target) target.classList.add('active');
@@ -2684,13 +2748,69 @@ nav#bottomNav {
     toast('फोटो हटा दी गई');
   };
 
+  const mascotLines = [
+    ["Let's Explore", "Together! ❤️"],
+    ["Naya Seekhein", "Saath Mein! ✨"],
+    ["Main Taiyaar", "Hoon! 🚀"],
+    ["Chalo Khelte", "Hain! 🎲"]
+  ];
+  let mascotIdx = 0;
+
   $('mascotBtn').onclick = () => {
-    const prompts = [
-      'मुझे आज कुछ नया और रोमांचक सिखाइए!',
-      'दुनिया की सबसे हैरान कर देने वाली 3 बातें बताइए।',
-      'आज का दिन शानदार बनाने के लिए एक छोटा मोटिवेशनल विचार दो।'
-    ];
-    askAI(prompts[Math.floor(Math.random() * prompts.length)]);
+    const mb = $('mascotBtn');
+    mb.classList.remove('pop');
+    void mb.offsetWidth;
+    mb.classList.add('pop');
+    mascotIdx = (mascotIdx + 1) % mascotLines.length;
+    const pill = mb.querySelector('.mascot-pill');
+    if (pill) {
+      pill.textContent = '';
+      pill.append(document.createTextNode(mascotLines[mascotIdx][0]), document.createElement('br'), document.createTextNode(mascotLines[mascotIdx][1]));
+    }
+    speak('नमस्ते दोस्त! बताओ आज क्या मज़ेदार करें?');
+    openModal('🤖 Aether Buddy (Mini Toy)', body => {
+      const hero = document.createElement('div');
+      hero.className = 'mascot-hero';
+      const im = document.createElement('img');
+      im.src = 'assets/mascot.webp';
+      im.alt = 'Aether Buddy';
+      const txt = document.createElement('div');
+      const h = document.createElement('div');
+      h.style.cssText = 'font-size:14.5px;font-weight:700;color:#ffe270;margin-bottom:2px';
+      h.textContent = 'नमस्ते दोस्त! मैं तैयार हूँ 👋';
+      const p = document.createElement('div');
+      p.style.cssText = 'font-size:12px;color:#d6ecff;line-height:1.4';
+      p.textContent = 'कोई भी मज़ेदार बटन दबाइए या सीधे आवाज़ से बात कीजिए!';
+      txt.append(h, p);
+      hero.append(im, txt);
+
+      const grid = document.createElement('div');
+      grid.className = 'tool-grid';
+      const buddyActions = [
+        ['🎲', 'मज़ेदार तथ्य', 'दुनिया के हैरान करने वाले 3 तथ्य बताइए।'],
+        ['😂', 'चुटकुला सुनाओ', 'एक साफ-सुथरा और मज़ेदार हिंदी चुटकुला सुनाइए।'],
+        ['📖', 'कहानी सुनाओ', 'एक छोटी प्रेरणादायक हिंदी कहानी सुनाइए।'],
+        ['🧠', 'पहेली पूछो', 'मुझसे एक मज़ेदार हिंदी पहेली पूछो और उत्तर मत बताना।'],
+        ['💡', 'मोटिवेशन', 'आज का दिन शानदार बनाने के लिए एक छोटा मोटिवेशनल विचार दीजिए।']
+      ];
+      buddyActions.forEach(([em, label, prompt]) => {
+        const t = document.createElement('button');
+        t.type = 'button';
+        t.className = 'tool-tile';
+        t.innerHTML = `<span class="t-emoji">${em}</span><span class="t-name">${label}</span>`;
+        t.onclick = () => { closeModal(); askAI(prompt); };
+        grid.append(t);
+      });
+      const talk = document.createElement('button');
+      talk.type = 'button';
+      talk.className = 'tool-tile';
+      talk.style.borderColor = '#22e57b';
+      talk.innerHTML = `<span class="t-emoji">🎤</span><span class="t-name">मुझसे बात करो</span>`;
+      talk.onclick = () => { closeModal(); startVoiceInput(q => askAI(q)); };
+      grid.append(talk);
+
+      body.append(hero, grid);
+    });
   };
 
   // Feature buttons
@@ -2756,7 +2876,81 @@ nav#bottomNav {
     applyPrefsUI();
   };
 
-  // Camera view
+  // Camera view (live getUserMedia + native capture fallback)
+  let camStream = null;
+  let camFacing = 'environment';
+
+  function stopLiveCamera() {
+    if (camStream) {
+      camStream.getTracks().forEach(t => t.stop());
+      camStream = null;
+    }
+    const vid = $('camVideo');
+    if (vid) vid.srcObject = null;
+    $('camLiveWrap')?.classList.remove('show');
+  }
+
+  async function startLiveCamera() {
+    stopLiveCamera();
+    if (!navigator.mediaDevices?.getUserMedia) {
+      $('camMsg').textContent = 'लाइव कैमरा उपलब्ध नहीं — फोन कैमरा खुल रहा है...';
+      $('camCapture').click();
+      return;
+    }
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: camFacing } },
+        audio: false
+      });
+      const vid = $('camVideo');
+      vid.srcObject = camStream;
+      await vid.play();
+      $('camPreview').classList.remove('show');
+      $('camLiveWrap').classList.add('show');
+      $('camMsg').textContent = 'कैमरा चालू है ✅ "फोटो खींचें" दबाएं।';
+    } catch {
+      $('camMsg').textContent = 'कैमरा अनुमति नहीं मिली — फोन कैमरा या गैलरी चुनें।';
+      $('camCapture').click();
+    }
+  }
+
+  $('camLiveBtn').onclick = startLiveCamera;
+  $('camStopBtn').onclick = () => { stopLiveCamera(); $('camMsg').textContent = ''; };
+  $('camFlipBtn').onclick = () => {
+    camFacing = camFacing === 'environment' ? 'user' : 'environment';
+    startLiveCamera();
+  };
+  $('camSnapBtn').onclick = () => {
+    const vid = $('camVideo');
+    if (!vid.videoWidth) return;
+    const max = 1024;
+    let w = vid.videoWidth, h = vid.videoHeight;
+    if (w > max || h > max) {
+      const s = max / Math.max(w, h);
+      w = Math.round(w * s);
+      h = Math.round(h * s);
+    }
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    cv.getContext('2d').drawImage(vid, 0, 0, w, h);
+    const dataUrl = cv.toDataURL('image/jpeg', 0.85);
+    pendingImage = { dataUrl, mimeType: 'image/jpeg' };
+    $('camPreview').src = dataUrl;
+    $('camPreview').classList.add('show');
+    $('attachedThumb').src = dataUrl;
+    $('attachedChip').classList.add('show');
+    stopLiveCamera();
+    $('camMsg').textContent = 'फोटो खिंच गई ✅ अब "AI से पूछें" दबाएं।';
+  };
+
+  document.querySelectorAll('[data-cam-q]').forEach(ch => {
+    ch.onclick = () => {
+      $('camPrompt').value = ch.dataset.camQ;
+      if (pendingImage) $('camAnalyzeBtn').click();
+      else toast('पहले फोटो खींचें या चुनें');
+    };
+  });
+
   $('camCapture').onchange = e => handleCameraFile(e.target.files?.[0]);
   $('camUpload').onchange = e => handleCameraFile(e.target.files?.[0]);
   $('camAnalyzeBtn').onclick = () => {
