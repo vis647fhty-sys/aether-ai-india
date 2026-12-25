@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "Aether AI",
+  "short_name": "Aether AI",
+  "description": "Aether AI - Your Personal AI Assistant",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#020a22",
+  "theme_color": "#020a22",
+  "dir": "ltr"
+}
