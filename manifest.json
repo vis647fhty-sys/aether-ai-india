@@ -1,3 +1,4 @@
+
 {
   "id": "/",
   "name": "Aether AI",
@@ -9,5 +10,13 @@
   "orientation": "any",
   "background_color": "#020a22",
   "theme_color": "#020a22",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
   "dir": "ltr"
 }
