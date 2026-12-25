@@ -69,11 +69,19 @@ form{flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radiu
 </header>
 <main id="log">
   <div id="hello">
-    <h2>नमस्ते 🙏<br>आज क्या करना है?</h2>
-    <p>जो चाहिए, लिखिए या बोलकर बताइए</p>
-    <button type="button">मेरी दुकान के लिए विज्ञापन लिखो</button>
-    <button type="button">एक रील की स्क्रिप्ट बना दो</button>
-    <button type="button">आसान भाषा में अंग्रेज़ी सिखाओ</button>
+    <img id="logo" alt="Aether AI" src="data:image/webp;base64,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">
+    <h2>Aether AI</h2>
+    <p>भारत की सोच, भविष्य की तकनीक</p>
+    <div id="grid">
+      <button type="button" data-do="talk">🎤<span>बोलकर पूछें</span></button>
+      <button type="button" data-do="photo">🖼️<span>फ़ोटो</span></button>
+      <button type="button" data-do="video">🎬<span>वीडियो</span></button>
+      <button type="button" data-do="script">📝<span>रील स्क्रिप्ट</span></button>
+      <button type="button" data-do="ad">📣<span>विज्ञापन</span></button>
+      <button type="button" data-do="learn">📚<span>पढ़ाई</span></button>
+      <button type="button" data-do="social">🌐<span>शेयर</span></button>
+      <button type="button" data-do="vault">🗂️<span>नोट्स</span></button>
+    </div>
   </div>
 </main>
 <form id="f">
@@ -168,7 +176,6 @@ async function ask(q) {
 }
 if (project()) reset();
 $('f').onsubmit = e => { e.preventDefault(); const q = $('q').value.trim(); if (!busy) $('q').value = ''; ask(q); };
-document.querySelectorAll('#hello button').forEach(b => b.onclick = () => ask(b.textContent));
 $('mic').onclick = () => {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return add('माइक के लिए ऐप को Chrome में खोलिए।');
@@ -196,12 +203,17 @@ button:active{transform:scale(.96)}
 <button data-q="Give me 5 short video ideas for my audience">💡 वीडियो के आइडिया</button>
 <button data-q="Write a 30 second reel script. Ask me the topic first">🎬 रील स्क्रिप्ट</button>
 <button data-q="Write a caption with hashtags. Ask me the topic first">✍️ कैप्शन और हैशटैग</button>
+<h2>AI वीडियो (32 सेकंड)</h2>
+<textarea id="vtext" rows="2" placeholder="वीडियो किस बारे में? जैसे: मेरा गाँव"></textarea>
+<button id="vgo">🎬 वीडियो बनाओ</button>
+<p id="vmsg"></p><canvas id="cv" width="540" height="960" style="width:100%;border-radius:16px;display:none"></canvas>
+<a id="vdl" download="aether-video.webm" style="display:none">⬇️ वीडियो डाउनलोड करें</a>
 <h2>AI फ़ोटो</h2>
 <textarea id="ptext" rows="3" placeholder="कैसी फ़ोटो चाहिए? जैसे: पहाड़ों में सुबह का गाँव"></textarea>
 <button id="pgo">🖼️ फ़ोटो बनाओ</button>
 <p id="pmsg"></p><img id="pimg" alt="बनी हुई फ़ोटो" style="max-width:100%;border-radius:16px;display:none">
 <a id="pdl" download="aether-photo.jpg" style="display:none">⬇️ डाउनलोड करें</a>
-<p>वीडियो बनाना अभी जुड़ा नहीं है।</p></section>
+</section>
 <section class="pg" id="social"><h2>Social Hub</h2>
 <textarea id="post" rows="4" placeholder="अपनी पोस्ट लिखिए"></textarea>
 <button id="share">📤 WhatsApp / Facebook पर भेजें</button>
@@ -290,6 +302,116 @@ document.getElementById('pgo').onclick = async () => {
   } catch (e) { $('pmsg').textContent = 'Error: ' + e.message; }
   $('pgo').disabled = false;
 };
+</script>
+<style>
+:root{--bg:#f8faf9;--card:#fff;--text:#1f2937;--soft:#6b7280;--line:#e2e8e6;--accent:#0f766e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#17201f;--card:#202b2a;--text:#eef4f3;--soft:#9fb0ae;--line:#33423f;--accent:#14b8a6;color-scheme:dark}}
+body,.pg{background:var(--bg)}
+#title{background:none;color:var(--text);-webkit-background-clip:initial;background-clip:initial}
+form,#tabs{background:var(--card);backdrop-filter:none;border-color:var(--line)}
+#tabs{box-shadow:none;border-radius:16px}
+#tabs .on,.go{background:var(--accent);box-shadow:none;transform:none}
+.pg button,.pg a,.pg textarea,#hello button{background:var(--card);border-color:var(--line)}
+#hello button:active,.pg button:active{box-shadow:none}
+</style>
+<style>
+:root{--bg:#020a12;--card:#06182a;--text:#d9f8ff;--soft:#6fb6c9;--line:#0e6f8a;--accent:#0891b2;color-scheme:dark}
+body,.pg{background:repeating-linear-gradient(0deg,#22d3ee0d 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,#22d3ee0d 0 1px,transparent 1px 32px),#020a12}
+#title{color:#67e8f9;background:none;letter-spacing:2px;text-shadow:0 0 12px #22d3ee}
+form,#tabs,.pg button,.pg textarea,.pg a,#hello button{border-color:#0e6f8a;box-shadow:0 0 10px #22d3ee33}
+</style>
+<script>
+document.getElementById('vgo').onclick = async () => {
+  const $ = id => document.getElementById(id), topic = $('vtext').value.trim();
+  if (!topic) return;
+  if (!window.MediaRecorder) { $('vmsg').textContent = 'इस ब्राउज़र में वीडियो नहीं बनता। Chrome में खोलिए।'; return; }
+  const post = async (url, body) => {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json();
+    if (!r.ok || d.error) throw new Error(d.error || r.status);
+    return d;
+  };
+  $('vgo').disabled = true;
+  try {
+    $('vmsg').textContent = 'कहानी लिख रहा हूँ…';
+    const d = await post('/api/chat', { message: 'Make a 4 scene short video about: ' + topic + '. Write exactly 4 lines, no numbering. Each line: a short caption in the language of the topic, then |, then an English image prompt.' });
+    const scenes = d.reply.split('\n').filter(l => l.includes('|')).slice(0, 4).map(l => l.split('|'));
+    if (!scenes.length) throw new Error('कहानी नहीं बनी, दोबारा दबाइए');
+    const shots = [];
+    for (const [i, [caption, prompt]] of scenes.entries()) {
+      $('vmsg').textContent = 'फ़ोटो ' + (i + 1) + '/' + scenes.length;
+      const img = new Image();
+      img.src = 'data:image/jpeg;base64,' + (await post('/api/image', { prompt })).image;
+      await img.decode();
+      shots.push({ img, caption: caption.replace(/[*#]/g, '').trim() });
+    }
+    const cv = $('cv'), g = cv.getContext('2d'), len = 8000;
+    cv.style.display = 'block';
+    $('vmsg').textContent = 'वीडियो रिकॉर्ड हो रहा है, स्क्रीन खुली रखिए…';
+    const rec = new MediaRecorder(cv.captureStream(30)), parts = [];
+    rec.ondataavailable = e => parts.push(e.data);
+    const done = new Promise(ok => rec.onstop = ok);
+    rec.start();
+    const t0 = performance.now();
+    await new Promise(ok => {
+      const draw = now => {
+        const t = now - t0, i = Math.floor(t / len);
+        if (i >= shots.length) return ok();
+        const k = (t % len) / len, h = 960 * (1 + k * 0.15), { img, caption } = shots[i];
+        g.globalAlpha = 1;
+        g.fillStyle = '#000';
+        g.fillRect(0, 0, 540, 960);
+        g.globalAlpha = Math.min(1, k * 8);
+        g.drawImage(img, (540 - h) / 2, (960 - h) / 2, h, h);
+        g.font = 'bold 34px sans-serif';
+        g.textAlign = 'center';
+        const lines = [''];
+        for (const w of caption.split(' ')) {
+          const n = (lines.at(-1) + ' ' + w).trim();
+          if (g.measureText(n).width > 480) lines.push(w); else lines[lines.length - 1] = n;
+        }
+        g.fillStyle = '#000a';
+        g.fillRect(0, 740, 540, lines.length * 46 + 30);
+        g.fillStyle = '#fff';
+        lines.forEach((l, j) => g.fillText(l, 270, 790 + j * 46));
+        requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+    });
+    rec.stop();
+    await done;
+    $('vdl').href = URL.createObjectURL(new Blob(parts, { type: 'video/webm' }));
+    $('vdl').style.display = 'block';
+    $('vmsg').textContent = 'वीडियो तैयार है ✅';
+  } catch (e) { $('vmsg').textContent = 'Error: ' + e.message; }
+  $('vgo').disabled = false;
+};
+</script>
+<style>
+#hello{margin:auto 0;text-align:center}
+#logo{width:120px;height:120px;border-radius:30px;box-shadow:0 0 40px #22d3ee99;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+#hello h2{font:700 28px system-ui,sans-serif;margin:14px 0 2px}
+#hello p{margin:0 0 18px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#hello #grid button{display:flex;align-items:center;gap:10px;width:auto;margin:0;padding:16px 12px;border:0;border-radius:18px;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(135deg,#0891b2,#6d28d9)}
+</style>
+<script>
+(() => {
+  const tab = t => document.querySelector('#tabs [data-t="' + t + '"]').click();
+  const studio = id => { tab('studio'); document.getElementById(id).focus(); document.getElementById(id).scrollIntoView({ block: 'center' }); };
+  const acts = {
+    talk: () => document.getElementById('mic').click(),
+    photo: () => studio('ptext'),
+    video: () => studio('vtext'),
+    script: () => ask('एक रील स्क्रिप्ट बनाओ, पहले विषय पूछो'),
+    ad: () => ask('विज्ञापन लिखना है, पहले पूछो किस चीज़ का'),
+    learn: () => ask('मुझे पढ़ाई में मदद करो, पहले विषय पूछो'),
+    social: () => tab('social'),
+    vault: () => tab('vault')
+  };
+  document.querySelectorAll('#grid button').forEach(b => b.onclick = () => acts[b.dataset.do]());
+})();
 </script>
 </body>
 </html>
